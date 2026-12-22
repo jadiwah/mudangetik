@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flashcard Al-Ma'tsurat — Doa &amp; Dzikir Berwarna</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-mesh:
+        radial-gradient(at 10% 10%, rgba(254, 215, 170, 0.55) 0px, transparent 50%),
+        radial-gradient(at 90% 15%, rgba(186, 230, 253, 0.6) 0px, transparent 50%),
+        radial-gradient(at 80% 85%, rgba(221, 214, 254, 0.55) 0px, transparent 50%),
+        radial-gradient(at 15% 85%, rgba(167, 243, 208, 0.55) 0px, transparent 50%),
+        #fffdf9;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg-mesh);
+      background-attachment: fixed;
+      color: #1e293b;
+      min-height: 100vh;
+      margin: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 3D Flashcard Flip */
+    .card-scene {
+      perspective: 1400px;
+      width: 100%;
+    }
+    .card-inner {
+      position: relative;
+      width: 100%;
+      min-height: 390px;
+      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+    .card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .card-face {
+      position: relative;
+      width: 100%;
+      min-height: 390px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.75rem;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 22px 45px -16px rgba(15, 23, 42, 0.25), 0 0 0 1px rgba(255,255,255,0.45) inset;
+    }
+    .card-back {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(180deg);
+      overflow-y: auto;
+    }
+
+    /* Subtle Islamic geometric pattern overlay */
+    .geo-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.12;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.1'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30 Z'/%3E%3Ccircle cx='30' cy='30' r='12'/%3E%3Cpath d='M30 8 L52 30 L30 52 L8 30 Z'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 64px 64px;
+    }
+
+    .verse-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.45em;
+      height: 1.45em;
+      padding: 0 0.3em;
+      margin: 0 0.18em;
+      border-radius: 9999px;
+      font-size: 0.72em;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.28);
+      border: 1.5px solid rgba(255, 255, 255, 0.7);
+      color: #fff;
+      vertical-align: middle;
+      line-height: 1;
+    }
+
+    .scrollbar-thin::-webkit-scrollbar { height: 6px; width: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.28); border-radius: 999px; }
+
+    @keyframes pop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.07); }
+      100% { transform: scale(1); }
+    }
+    .animate-pop { animation: pop 0.24s ease-out; }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-slide { animation: slideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    /* Custom subtle glass header */
+    .glass {
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .chip-active {
+      color: #fff !important;
+      background: linear-gradient(135deg, #0d9488, #2563eb) !important;
+      border-color: transparent !important;
+      box-shadow: 0 6px 16px -6px rgba(37, 99, 235, 0.55);
+    }
+
+    .dzikir-text {
+      line-height: 1.85;
+      letter-spacing: 0.005em;
+    }
+
+    @media (max-width: 640px) {
+      .card-inner, .card-face { min-height: 360px; }
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <div class="max-w-5xl mx-auto px-3 sm:px-5 pt-4 pb-10">
+
+    <!-- Top Brand & Controls Bar -->
+    <header class="glass rounded-3xl px-4 py-3 sm:px-6 sm:py-4 shadow-sm mb-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-white shadow-md shrink-0"
+               style="background: linear-gradient(135deg, #f97316, #ec4899, #8b5cf6);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+              <path d="M19 3v4"/>
+              <path d="M21 5h-4"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-teal-700 via-indigo-700 to-fuchsia-600 bg-clip-text text-transparent">
+              Al-Ma'tsurat Flashcard
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-600 font-medium">
+              31 doa &amp; dzikir harian berwarna — mode baca &amp; hitung tasbih
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+          <!-- View Toggle -->
+          <div class="inline-flex bg-slate-100 p-1 rounded-2xl border border-slate-200/80">
+            <button id="btnViewCard" type="button"
+              class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-white text-indigo-700 shadow-sm">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/></svg>
+              <span>Kartu</span>
+            </button>
+            <button id="btnViewGrid" type="button"
+              class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              <span>Semua</span>
+            </button>
+          </div>
+
+          <!-- Font Size Controls -->
+          <div class="inline-flex items-center bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
+            <button id="btnFontDown" type="button" title="Perkecil huruf"
+              class="px-2.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100 transition">A-</button>
+            <span class="h-4 w-px bg-slate-200"></span>
+            <button id="btnFontUp" type="button" title="Perbesar huruf"
+              class="px-2.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100 transition">A+</button>
+          </div>
+
+          <!-- Sound Toggle -->
+          <button id="btnSound" type="button" title="Suara ketuk tasbih"
+            class="p-2 rounded-2xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition">
+            <svg id="iconSoundOn" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <svg id="iconSoundOff" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          </button>
+
+          <!-- Reset Button -->
+          <button id="btnResetOpen" type="button" title="Ulang progres harian"
+            class="px-3 py-1.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-600 text-xs font-semibold hover:bg-rose-100 transition">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Overall Progress Bar -->
+      <div class="mt-3.5 pt-3 border-t border-slate-200/70">
+        <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+          <span class="text-slate-600">Progres Dzikir Hari Ini</span>
+          <span id="overallProgressText" class="text-teal-700 font-bold">0 / 31 selesai (0%)</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-200/70 rounded-full overflow-hidden">
+          <div id="overallProgressBar" class="h-full rounded-full transition-all duration-500"
+               style="width: 0%; background: linear-gradient(90deg, #10b981, #06b6d4, #6366f1, #ec4899);"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Search & Category Filter Chips -->
+    <section class="mb-5 space-y-2.5">
+      <div class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center">
+        <div class="relative flex-1">
+          <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="searchInput" type="search" placeholder="Cari judul, kode (A–V), atau bacaan dzikir..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white/85 border border-slate-200/90 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-400 shadow-xs" />
+        </div>
+        <button id="btnShuffle" type="button"
+          class="px-4 py-2.5 rounded-2xl bg-white/85 border border-slate-200/90 text-sm font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 transition flex items-center justify-center gap-2 shrink-0 shadow-xs">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+          <span id="shuffleLabel">Urutan Asli</span>
+        </button>
+      </div>
+
+      <div id="filterChips" class="flex gap-2 overflow-x-auto pb-1 scrollbar-thin">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- EMPTY STATE -->
+    <div id="emptyState" class="hidden glass rounded-3xl p-10 text-center my-6">
+      <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </div>
+      <h2 class="text-base font-bold text-slate-800 mb-1">Tidak ada kartu yang cocok</h2>
+      <p class="text-sm text-slate-600 mb-4">Coba ganti filter kategori atau kata kunci pencarian.</p>
+      <button id="btnClearFilters" type="button"
+        class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition">
+        Tampilkan Semua Dzikir
+      </button>
+    </div>
+
+    <!-- FLASHCARD MODE -->
+    <main id="cardModeView" class="space-y-4">
+      <!-- Card Index Bar -->
+      <div class="flex items-center justify-between px-1 text-xs sm:text-sm font-semibold text-slate-600">
+        <span id="cardCounterPosition">Kartu 1 dari 31</span>
+        <span class="text-slate-500">Ketuk kartu / tekan <kbd class="px-1.5 py-0.5 rounded bg-white border border-slate-300 text-[11px] font-bold">Spasi</kbd> untuk balik</span>
+      </div>
+
+      <!-- 3D Flip Card -->
+      <div class="card-scene">
+        <div id="flashcard" class="card-inner animate-slide" role="button" tabindex="0" aria-label="Balik flashcard doa dan dzikir">
+
+          <!-- FRONT FACE -->
+          <div id="cardFront" class="card-face text-white p-5 sm:p-8">
+            <div class="geo-pattern"></div>
+
+            <!-- Card Top Metadata -->
+            <div class="relative z-10 flex items-start justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="frontNumber" class="px-2.5 py-1 rounded-full bg-white/25 backdrop-blur-sm border border-white/40 text-xs font-extrabold tracking-wide">#1</span>
+                <span id="frontCode" class="hidden px-2.5 py-1 rounded-full bg-amber-300 text-slate-900 text-xs font-extrabold shadow-xs">A</span>
+                <span id="frontCategory" class="px-2.5 py-1 rounded-full bg-black/20 backdrop-blur-sm text-xs font-bold">Pembuka</span>
+                <span id="frontTarget" class="px-2.5 py-1 rounded-full bg-white text-slate-900 text-xs font-extrabold shadow-sm">Dibaca 1x</span>
+              </div>
+
+              <button id="btnFavFront" type="button" title="Tandai favorit"
+                class="p-2 rounded-full bg-white/20 hover:bg-white/35 border border-white/35 transition shrink-0">
+                <svg id="favIconFront" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              </button>
+            </div>
+
+            <!-- Card Main Body -->
+            <div class="relative z-10 my-5 sm:my-6">
+              <h2 id="frontTitle" class="text-xl sm:text-2xl font-extrabold tracking-tight drop-shadow-sm mb-1">Ta'awudz</h2>
+              <p id="frontSubtitle" class="text-xs sm:text-sm text-white/85 font-medium mb-4 hidden"></p>
+              <div id="frontText" class="dzikir-text font-semibold text-white drop-shadow-sm whitespace-pre-line"></div>
+              <div id="frontExtraBox" class="hidden mt-4 p-3.5 rounded-2xl bg-black/18 border border-white/25 backdrop-blur-xs">
+                <p id="frontExtraLabel" class="text-[11px] uppercase tracking-wider font-extrabold text-amber-200 mb-1"></p>
+                <p id="frontExtraText" class="text-sm font-medium text-white/95 leading-relaxed"></p>
+              </div>
+            </div>
+
+            <!-- Card Bottom Hint -->
+            <div class="relative z-10 flex items-center justify-between pt-3 border-t border-white/25 text-xs font-semibold text-white/90">
+              <span class="flex items-center gap-1.5">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+                <span>Ketuk kartu untuk melihat arti &amp; catatan</span>
+              </span>
+              <span id="frontDoneBadge" class="hidden px-2.5 py-0.5 rounded-full bg-emerald-300 text-emerald-950 font-extrabold text-[11px]">✓ Selesai</span>
+            </div>
+          </div>
+
+          <!-- BACK FACE -->
+          <div id="cardBack" class="card-face card-back bg-white p-5 sm:p-8 border-2 border-white">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="backPill" class="px-3 py-1 rounded-full text-xs font-extrabold text-white">Arti &amp; Catatan</span>
+                <span id="backTitle" class="text-sm sm:text-base font-extrabold text-slate-800"></span>
+              </div>
+              <button id="btnFlipBack" type="button"
+                class="px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition shrink-0">
+                Balik Depan
+              </button>
+            </div>
+
+            <div class="my-6 flex-1 flex flex-col justify-center">
+              <p class="text-[11px] uppercase tracking-wider font-extrabold text-slate-400 mb-2">Terjemahan / Makna (sesuai PDF)</p>
+              <blockquote id="backMeaning" class="text-base sm:text-xl font-semibold text-slate-800 leading-relaxed pl-4 border-l-4 border-indigo-400"></blockquote>
+              <p id="backNote" class="mt-4 text-xs sm:text-sm text-slate-600 bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5 leading-relaxed"></p>
+            </div>
+
+            <div class="flex items-center justify-between pt-3 border-t border-slate-200 text-xs font-semibold text-slate-500">
+              <span>Sumber: Catatan Alma'tsurat.pdf</span>
+              <span id="backRepeatInfo" class="font-bold text-indigo-600"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Dzikir Counter & Navigation Bar -->
+      <div class="glass rounded-3xl p-3.5 sm:p-4 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+        <!-- Prev / Next -->
+        <div class="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-start">
+          <button id="btnPrev" type="button"
+            class="px-4 py-2.5 rounded-2xl bg-white border border-slate-200 text-slate-700 font-bold text-sm hover:bg-slate-50 active:scale-95 transition flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg>
+            <span>Sebelumnya</span>
+          </button>
+          <button id="btnFlipBtn" type="button"
+            class="sm:hidden px-3.5 py-2.5 rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-700 font-bold text-sm">
+            Balik
+          </button>
+          <button id="btnNext" type="button"
+            class="px-4 py-2.5 rounded-2xl bg-white border border-slate-200 text-slate-700 font-bold text-sm hover:bg-slate-50 active:scale-95 transition flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed">
+            <span>Berikutnya</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+
+        <!-- Tasbih / Counter Controls -->
+        <div class="flex items-center gap-2 w-full sm:w-auto justify-center">
+          <button id="btnCountReset" type="button" title="Ulang hitungan kartu ini"
+            class="p-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-600 transition">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+
+          <button id="btnTasbih" type="button"
+            class="flex-1 sm:flex-none min-w-[180px] px-5 py-2.5 rounded-2xl text-white font-extrabold text-sm shadow-md active:scale-95 transition flex items-center justify-center gap-2.5"
+            style="background: linear-gradient(135deg, #059669, #0d9488);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+            <span id="tasbihLabel">Hitung: 0 / 1</span>
+          </button>
+
+          <button id="btnMarkDone" type="button" title="Tandai langsung selesai"
+            class="px-3.5 py-2.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold text-xs sm:text-sm hover:bg-emerald-100 transition">
+            ✓
+          </button>
+        </div>
+      </div>
+
+      <!-- Mini Dot Strip Navigator -->
+      <div class="glass rounded-2xl px-3 py-2.5 overflow-x-auto scrollbar-thin">
+        <div id="cardStrip" class="flex items-center gap-1.5 min-w-max">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </main>
+
+    <!-- GRID VIEW (All 31 Colorful Cards at a Glance) -->
+    <section id="gridModeView" class="hidden">
+      <div class="flex items-center justify-between mb-3 px-1">
+        <p id="gridSummary" class="text-sm font-semibold text-slate-600">Menampilkan 31 kartu dzikir</p>
+        <p class="text-xs text-slate-500">Klik kartu mana saja untuk membuka mode flashcard</p>
+      </div>
+      <div id="cardGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+  </div>
+
+  <!-- In-Page Reset Confirmation Modal (no confirm()) -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 animate-slide">
+      <h3 class="text-lg font-extrabold text-slate-800 mb-2">Reset Progres Dzikir?</h3>
+      <p class="text-sm text-slate-600 mb-5">Semua hitungan tasbih dan tanda selesai hari ini akan dikembalikan ke 0. Daftar favorit tetap tersimpan.</p>
+      <div class="flex gap-2 justify-end">
+        <button id="btnResetCancel" type="button"
+          class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold hover:bg-slate-200 transition">Batal</button>
+        <button id="btnResetConfirm" type="button"
+          class="px-4 py-2 rounded-xl bg-rose-600 text-white text-sm font-bold hover:bg-rose-700 transition">Ya, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2">
+    <div id="toastInner" class="px-4 py-2.5 rounded-full bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-xl"></div>
+  </div>
+
+  <script>
+    // Complete 31-item dataset transcribed faithfully from Alma'tsurat.pdf
+    const DZIKIR_DATA = [
+      {
+        id: 1, code: "", title: "Ta'awudz", subtitle: "Pembuka Dzikir",
+        category: "quran", catLabel: "Pembuka",
+        target: 1, targetText: "Dibaca 1x",
+        gradient: "linear-gradient(135deg, #0f766e 0%, #0891b2 55%, #06b6d4 100%)",
+        accent: "#0891b2",
+        text: "A'udzubillah is sami'il alimi minassyaithoonirrojim",
+        meaning: "“Aku berlindung kepada Allah yang Maha Mendengar lagi Maha Mengetahui dari syaithan yang terkutuk.”",
+        note: "Bacaan pembuka sebelum memulai rangkaian ayat Al-Qur'an dan dzikir Al-Ma'tsurat."
+      },
+      {
+        id: 2, code: "", title: "Q.S Al Fatihah: 1-7", subtitle: "Surat Pembuka",
+        category: "quran", catLabel: "Al-Qur'an",
+        target: 1, targetText: "Dibaca 1x",
+        gradient: "linear-gradient(135deg, #4f46e5 0%, #2563eb 55%, #0ea5e9 100%)",
+        accent: "#2563eb",
+        text: "Bismillahirrohmanirrohim (1) Alhamdulillahirobbil 'aalamin (2) Arrohmanir rohim (3) Maaliki yaumiddiin (4) Iyyaka na'budu wa iyya ka nasta'iin (5) Ihdinash shiroothol mustaqim (6) Shiroothol ladzina an'amta 'alaihim ghoiril magh dhuu bi 'alaihim wa ladh dhool liin (7)",
+        meaning: "",
+        note: "Teks terjemahan tidak ditulis pada catatan tangan di Alma'tsurat.pdf (terdapat bacaan latin ayat 1–7 dan anjuran dibaca 1x)."
+      },
+      {
+        id: 3, code: "", title: "Al-Baqarah ayat 1-5", subtitle: "Awal Surat Al-Baqarah",
+        category: "quran", catLabel: "Al-Qur'an",
+        target: 1, targetText: "Dibaca 1x",
+        gradient: "linear-gradient(135deg, #059669 0%, #10b981 55%, #34d399 100%)",
+        accent: "#059669",
+        text: "Bismillahirrohmanirrohim\nAlif Laam Miim (1) Dzalikal kitaabu laa roiba fiihi hudallilmuttaqiin (2) Al ladziina yu'minuna bil ghoibi wa yuqiimunassholaata wa mimma rozaqnahum yum fiquun (3) Walladzina yu'minuna bimaa unzila ilaika wamaa unzila ming qoblika wa bil aakhiroti hum yuuqinuun (4) Ulaa ika 'ala hudam mirrobbihim wa ulaa ika humul muflihuun (5)",
+        meaning: "",
+        note: "Teks terjemahan tidak ditulis pada catatan Alma'tsurat.pdf (ayat 1–5, dibaca 1x)."
+      },
+      {
+        id: 4, code: "", title: "Al-Baqarah ayat 255-257", subtitle: "Ayat Kursi & dua ayat sesudahnya",
+        category: "quran", catLabel: "Al-Qur'an",
+        target: 1, targetText: "Dibaca 1x",
+        gradient: "linear-gradient(135deg, #7c3aed 0%, #9333ea 55%, #c026d3 100%)",
+        accent: "#7c3aed",
+        text: "Allahu laa ilaaha illa huwal hayyul qoyyumu laa takhudzuhu sinatuw wala naumun lahu maa fissamawati wa maa fil ardhi mandzalladzi yasyfa'u 'indahu illa bi idznihi ya'lamu maa baina aidiihiim wa maa kholfahum wa laa yuhiithuuna bisyai-in min 'ilmihi illa bi maa syaa-a wasi'a kursiyuhus samawati wal ardhi wa la yauudhu hifzuhuma wahuwal 'aliyyul 'azhiim (255)\nLa ikroha fid-diini qot tabayyanar rusydu minal ghoyyi famay yakfur bith thooghuti wa yu'minu billahi faqodis tamsaka bil 'urwatil wutsqoo lan fishooma laha wallohu samii'un 'aliim (256)\nAllahu waliyyul ladzina aamanuu yukhrijuhum minazh-zhulumati ilan-nuuri walladzina kafaruu awliyaa-uhumuth-thooghutu yukhri-junahum minan-nuuri ilazh-zhulumati ulaika ashabun narihum fihaa khooliduun. (257)",
+        meaning: "",
+        note: "Pada catatan PDF ditandai sebagai (Ayat Kursi) untuk ayat 255, dilanjutkan ayat 256–257. Terjemahan belum dicantumkan di PDF."
+      },
+      {
+        id: 5, code: "", title: "Al-Baqarah ayat 284-286", subtitle: "Akhir Surat Al-Baqarah",
+        category: "quran", catLabel: "Al-Qur'an",
+        target: 1, targetText: "Dibaca 1x",
+        gradient: "linear-gradient(135deg, #be123c 0%, #e11d48 55%, #fb7185 100%)",
+        accent: "#e11d48",
+        text: "Lillahi maa fis-samawati wama fil ardhi wain tubduu ma fii anfusikum aw tukhfuuhu yuhaasibkum bihillahu fayaghfiru limayyasyaaa wa yu'adzibu may-yasyaa-u wallohu 'alaa kulli syai-in qodir (284)\nAamanar rosuulu bima unzila ilaihi mir-robbihi wal mu'minuuna kullun aamana billahi wa malaaikatihi wa kutubihi wa rusulihi laa nufariqu baina ahadim-mir rusulihi wa qoluu sami'na wa atho'naa ghufronaka robbana wa ilaikal mashiiru (285)\nLaa yukallifullohu nafsan illa wus'ahaa lahaa maa kasabat wa 'alaiha maktasabat, robbana laa tuaakhidznaa in nasiina aw akhto'naa, robbana walaa tahmil 'alainaa ishron kama hamaltahu 'alal-ladzina min qoblina, robbana wa laa tuhammilnaa maa laa thooqotalana bihi wa'fu anna waghfirlana anta maulana fanshurna 'alal qoumil kafirin (286)",
+        meaning: "",
+        note: "Tiga ayat penutup Surat Al-Baqarah (284–286), dibaca 1x. Terjemahan belum dicantumkan di PDF."
+      },
+      {
+        id: 6, code: "", title: "Al-Ikhlas", subtitle: "Al-Mu'awwidzat",
+        category: "quran", catLabel: "Al-Qur'an",
+        target: 3, targetText: "Dibaca 3x",
+        gradient: "linear-gradient(135deg, #ea580c 0%, #f97316 55%, #fb923c 100%)",
+        accent: "#ea580c",
+        text: "Qul huwallahu ahad (1) Allahush-shomad (2) Lam yalid walam yuulad (3) Walam yakul-lahuu kufuwan ahad (4)",
+        meaning: "",
+        note: "Surat Al-Ikhlas ayat 1–4, dibaca 3x. Terjemahan belum dicantumkan di PDF."
+      },
+      {
+        id: 7, code: "", title: "Al-Falaq", subtitle: "Al-Mu'awwidzat",
+        category: "quran", catLabel: "Al-Qur'an",
+        target: 3, targetText: "Dibaca 3x",
+        gradient: "linear-gradient(135deg, #0d9488 0%, #14b8a6 55%, #2dd4bf 100%)",
+        accent: "#0d9488",
+        text: "Qul a'udzu birobbil-falaq (1) Min syarri maa kholaq (2) Wa min syarri ghoosiqin idzaa waqob (3) Wamin syarrinnaffaatsati fil 'uqod (4) Wa min syarri haasidin idzaa hasad (5)",
+        meaning: "",
+        note: "Surat Al-Falaq ayat 1–5, dibaca 3x. Terjemahan belum dicantumkan di PDF."
+      },
+      {
+        id: 8, code: "", title: "An-Naas", subtitle: "Al-Mu'awwidzat",
+        category: "quran", catLabel: "Al-Qur'an",
+        target: 3, targetText: "Dibaca 3x",
+        gradient: "linear-gradient(135deg, #0284c7 0%, #38bdf8 60%, #818cf8 100%)",
+        accent: "#0284c7",
+        text: "Qul a'udzu birobbin-naas (1) Malikin-naas (2) Ilaahin-naas (3) Minsyarril-waswaasil-khon-naas (4) Alladzi yuwaswisu fii shuduurin-naas (5) Minal jinnati wan-naas.",
+        meaning: "",
+        note: "Surat An-Naas ayat 1–6 (di PDF diberi penomoran 1–5 sebelum kalimat terakhir), dibaca 3x. Terjemahan belum dicantumkan di PDF."
+      },
+      {
+        id: 9, code: "A", title: "Al-Ma'tsurat", subtitle: "Dzikir Pagi — Kode A",
+        category: "pagi", catLabel: "Pagi",
+        target: 3, targetText: "Pagi 3x",
+        gradient: "linear-gradient(135deg, #d97706 0%, #f59e0b 55%, #f97316 100%)",
+        accent: "#d97706",
+        text: "Ash-bahnaa wa ash-bahal mulku lillahi walhamdu lillahi la syariika lahu, laa ilaaha ilaa huwa wa ilaihi-nusyuur.",
+        meaning: "“Kami berpagi hari dan berpagi hari pula kerajaan milik Allah. Segala puji bagi Allah, tiada sekutu bagi-Nya, tiada Tuhan melainkan Dia, dan kepada-Nya tempat kembali.”",
+        note: "Dzikir waktu pagi, dibaca 3x."
+      },
+      {
+        id: 10, code: "B", title: "Al-Ma'tsurat", subtitle: "Dzikir Pagi — Kode B",
+        category: "pagi", catLabel: "Pagi",
+        target: 3, targetText: "Pagi 3x",
+        gradient: "linear-gradient(135deg, #f97316 0%, #fb7185 60%, #ec4899 100%)",
+        accent: "#f43f5e",
+        text: "Ash-bahnaa 'alaa fithrotil islam wa 'alaa kalimatil ikhlaashi, wa 'alaa diini nabiyyina muhammadin shollallohu 'alaihi wa sallama wa 'alaa milati abiina ibroohima wa ma kaana minal musyrikin",
+        meaning: "“Di waktu pagi kami memegang agama Islam, kalimat ikhlas, agama Nabi kita Muhammad SAW, dan agama ayah kami Ibrahim, yang berdiri di atas jalan yang lurus, muslim dan tidak tergolong orang musyrik.”",
+        note: "Dzikir waktu pagi, dibaca 3x."
+      },
+      {
+        id: 11, code: "C", title: "Al-Ma'tsurat", subtitle: "Dzikir Pagi — Kode C",
+        category: "pagi", catLabel: "Pagi",
+        target: 3, targetText: "Pagi 3x",
+        gradient: "linear-gradient(135deg, #ca8a04 0%, #eab308 55%, #f97316 100%)",
+        accent: "#ca8a04",
+        text: "Allahumma inni ash-batu minka fii ni'matin wa 'aafiyatin wa sitrin, fa atimma 'alayya ni'mataka wa 'aafiyataka wa sitroka fid-dunyaa wal-akhiroh",
+        meaning: "“Ya Allah, sesungguhnya aku berpagi hari dari-Mu dalam kenikmatan, kesehatan, dan perlindungan. Maka sempurnakanlah untukku kenikmatan, kesehatan, dan perlindungan-Mu itu, di dunia dan akhirat.”",
+        note: "Dzikir waktu pagi, dibaca 3x."
+      },
+      {
+        id: 12, code: "D", title: "Al-Ma'tsurat", subtitle: "Dzikir Pagi — Kode D",
+        category: "pagi", catLabel: "Pagi",
+        target: 3, targetText: "Pagi 3x",
+        gradient: "linear-gradient(135deg, #ea580c 0%, #f59e0b 55%, #eab308 100%)",
+        accent: "#ea580c",
+        text: "Allahumma maa ashbaha bii min ni'matin aw bi ahadin min kholqika faminka wahdaka laa syariika laka falakal-hamdu walakasy-syukr.",
+        meaning: "“Ya Allah, kenikmatan yang aku atau salah seorang dari makhluk-Mu berpagi hari dengannya, adalah dari-Mu semata, tiada sekutu bagi-Mu. Maka bagi-Mu segala puji dan rasa syukur.”",
+        note: "Dzikir waktu pagi, dibaca 3x."
+      },
+      {
+        id: 13, code: "E", title: "Al-Ma'tsurat", subtitle: "Pagi & Sore — Kode E",
+        category: "pagi_sore", catLabel: "Pagi & Sore",
+        target: 3, targetText: "Pagi & Sore 3x",
+        gradient: "linear-gradient(135deg, #4338ca 0%, #6366f1 55%, #8b5cf6 100%)",
+        accent: "#6366f1",
+        text: "Yaa robbi lakal hamdu kamaa yambaghii liijalaali wajhika wa 'azhiimi sulthonik.",
+        meaning: "“Ya Tuhanku, segala puji bagi-Mu sebagaimana seyogyanya kemuliaan wajah-Mu dan keagungan kekuasaan-Mu.”",
+        note: "Dibaca di waktu pagi dan sore masing-masing 3x."
+      },
+      {
+        id: 14, code: "F", title: "Al-Ma'tsurat", subtitle: "Pagi & Sore — Kode F",
+        category: "pagi_sore", catLabel: "Pagi & Sore",
+        target: 3, targetText: "Pagi & Sore 3x",
+        gradient: "linear-gradient(135deg, #0f766e 0%, #059669 55%, #16a34a 100%)",
+        accent: "#059669",
+        text: "Rodhitu billahi robbaa, wabil-islaamidiina, wabimuhammadin nabiyaw wa rosuula",
+        meaning: "“Aku rela dengan Allah sebagai Tuhan, Islam sebagai agama, dan Muhammad sebagai Nabi dan Rasul.”",
+        note: "Dibaca di waktu pagi dan sore masing-masing 3x."
+      },
+      {
+        id: 15, code: "G", title: "Al-Ma'tsurat", subtitle: "Pagi & Sore — Kode G",
+        category: "pagi_sore", catLabel: "Pagi & Sore",
+        target: 3, targetText: "Pagi & Sore 3x",
+        gradient: "linear-gradient(135deg, #0891b2 0%, #0284c7 55%, #2563eb 100%)",
+        accent: "#0284c7",
+        text: "Subhaanallahi wabihamdihi 'adada kholqihi waridhoo nafsihi wazinata 'arsyihi wa midaada kalimaatih",
+        meaning: "“Maha Suci Allah dan pujian bagi-Nya sebanyak bilangan makhluk-Nya, serela diri-Nya, setimbangan 'Arasy-Nya dan sebanyak tinta (bagi) kata-kataNya.”",
+        note: "Dibaca di waktu pagi dan sore masing-masing 3x."
+      },
+      {
+        id: 16, code: "H", title: "Al-Ma'tsurat", subtitle: "Pagi & Sore — Kode H",
+        category: "pagi_sore", catLabel: "Pagi & Sore",
+        target: 3, targetText: "Pagi & Sore 3x",
+        gradient: "linear-gradient(135deg, #9333ea 0%, #c026d3 55%, #db2777 100%)",
+        accent: "#c026d3",
+        text: "Bismillahil-ladzii laa yadhuru ma'asmihi syai-un fil-ardhi walaa fis-samaai wahuwas-samii'ul 'aliim",
+        meaning: "“Dengan nama Allah, yang bersama nama-Nya tidak celaka sesuatupun yang ada di bumi dan di langit. Dan dialah yang Maha Mendengar lagi Maha Mengetahui.”",
+        note: "Dibaca di waktu pagi dan sore masing-masing 3x."
+      },
+      {
+        id: 17, code: "I", title: "Al-Ma'tsurat", subtitle: "Pagi & Sore — Kode I",
+        category: "pagi_sore", catLabel: "Pagi & Sore",
+        target: 3, targetText: "Pagi & Sore 3x",
+        gradient: "linear-gradient(135deg, #db2777 0%, #e11d48 55%, #f97316 100%)",
+        accent: "#db2777",
+        text: "Allahumma inna na'uudzobika min an nusyrika bika syaian na'lamuhu wa nastaghfiruka lima laa na'lamuh.",
+        meaning: "“Ya Allah sesungguhnya kami berlindung kepada-Mu dari menyekutukan Engkau dengan sesuatu yang kami ketahui, dan kami mohon ampun kepada-Mu untuk sesuatu yang tidak kami ketahui.”",
+        note: "Dibaca di waktu pagi dan sore masing-masing 3x."
+      },
+      {
+        id: 18, code: "J", title: "Al-Ma'tsurat", subtitle: "Pagi & Sore — Kode J",
+        category: "pagi_sore", catLabel: "Pagi & Sore",
+        target: 3, targetText: "Pagi & Sore 3x",
+        gradient: "linear-gradient(135deg, #0d9488 0%, #0ea5e9 55%, #6366f1 100%)",
+        accent: "#0ea5e9",
+        text: "A'uudzubikalimatillahit-taamaaati min syarri maa kholaq",
+        meaning: "“Aku berlindung dengan kalimatullah yang sempurna, dari kejahatan (makhluk) yang Dia ciptakan.”",
+        note: "Dibaca di waktu pagi dan sore masing-masing 3x."
+      },
+      {
+        id: 19, code: "K", title: "Al-Ma'tsurat", subtitle: "Pagi & Sore — Kode K",
+        category: "pagi_sore", catLabel: "Pagi & Sore",
+        target: 3, targetText: "Pagi & Sore 3x",
+        gradient: "linear-gradient(135deg, #6d28d9 0%, #7c3aed 50%, #ec4899 100%)",
+        accent: "#7c3aed",
+        text: "Allahumma inni a'uudzubika minal hammi wal hazan, wa a'uudzubika minal 'ajzi wal kasali, wa a'uudzubika minal jubni wal bukhli, wa a'uudzubika min gholabatid-daini wa qohrir rijaal.",
+        meaning: "“Ya Allah, aku berlindung kepada-Mu dari rasa gelisah dan sedih, dari kelemahan dan kemalasan, dari sifat pengecut dan bakhil, dan tekanan hutang dan kesewenang-wenangan orang.”",
+        note: "Dibaca di waktu pagi dan sore masing-masing 3x."
+      },
+      {
+        id: 20, code: "L", title: "Al-Ma'tsurat", subtitle: "Pagi & Sore — Kode L",
+        category: "pagi_sore", catLabel: "Pagi & Sore",
+        target: 3, targetText: "Pagi & Sore 3x",
+        gradient: "linear-gradient(135deg, #16a34a 0%, #10b981 55%, #06b6d4 100%)",
+        accent: "#10b981",
+        text: "Allahumma 'aafiini fii badani. Allahumma 'aafini fi sam'ii. Allahumma 'aafini fi bashori",
+        meaning: "“Ya Allah berikanlah kesehatan bagi badanku, bagi pendengaranku, bagi penglihatanku.”",
+        note: "Dibaca di waktu pagi dan sore masing-masing 3x."
+      },
+      {
+        id: 21, code: "M", title: "Al-Ma'tsurat", subtitle: "Pagi & Sore — Kode M",
+        category: "pagi_sore", catLabel: "Pagi & Sore",
+        target: 3, targetText: "Pagi & Sore 3x",
+        gradient: "linear-gradient(135deg, #b91c1c 0%, #e11d48 55%, #d946ef 100%)",
+        accent: "#b91c1c",
+        text: "Allahumma inni a'uudzubika minal kufri wal faqri. Allahumma inni a'uudzubika min 'adzaabil qobri, laa ilaaha ila anta",
+        meaning: "“Ya Allah sungguh aku berlindung kepada-Mu dari kekufuran dan kefaqiran. Ya Allah sungguh aku berlindung kepada-Mu dari azab kubur, tidak ada ilah kecuali Engkau.”",
+        note: "Dibaca di waktu pagi dan sore masing-masing 3x."
+      },
+      {
+        id: 22, code: "N", title: "Sayyidul Istighfar", subtitle: "Al-Ma'tsurat — Kode N",
+        category: "pagi_sore", catLabel: "Pagi & Sore",
+        target: 3, targetText: "Pagi & Sore 3x",
+        gradient: "linear-gradient(135deg, #334155 0%, #4f46e5 55%, #7c3aed 100%)",
+        accent: "#4f46e5",
+        text: "Sayyidul Istighfar (3x)",
+        meaning: "",
+        note: "Di catatan tangan Alma'tsurat.pdf hanya tertulis judul “Sayyidul Istighfar (3x)” tanpa menuliskan teks bacaan lengkapnya."
+      },
+      {
+        id: 23, code: "O", title: "Al-Ma'tsurat", subtitle: "Pagi & Sore — Kode O",
+        category: "pagi_sore", catLabel: "Pagi & Sore",
+        target: 3, targetText: "Pagi & Sore 3x",
+        gradient: "linear-gradient(135deg, #0369a1 0%, #0891b2 55%, #10b981 100%)",
+        accent: "#0369a1",
+        text: "Astaghfirullahaladziim alladzi laa ilaaha illaa huwal hayul qoyyumu wa atuubu ilaihi",
+        meaning: "“Aku mohon ampun kepada Allah, yang tiada Tuhan kecuali Dia, Yang Maha Hidup kekal dan senantiasa mengurus (makhluk-Nya) dan kepada-Nya aku bertaubat.”",
+        note: "Dibaca di waktu pagi dan sore masing-masing 3x."
+      },
+      {
+        id: 24, code: "P", title: "Sholawat", subtitle: "Al-Ma'tsurat — Kode P",
+        category: "pagi_sore", catLabel: "Pagi & Sore",
+        target: 10, targetText: "Dibaca 10x",
+        gradient: "linear-gradient(135deg, #be185d 0%, #ec4899 55%, #f59e0b 100%)",
+        accent: "#ec4899",
+        text: "Allahumma sholli 'alaa sayyidina muhammadin wa 'alaa ali sayyidina muhammad, kamaa shollaita 'alaa sayyidina ibrohiima wa 'alaa ali sayyidina ibroohim, wa barik 'alaa sayyidina muhammadin wa 'alaa alii sayyidina muhammad, kamaa barokta 'alaa sayyidina ibroohima wa 'alaa aali sayyidina ibroohim, fil 'aalamina innaka hamidun majid",
+        meaning: "",
+        note: "Sholawat Ibrahimiyah (Kode P), dibaca 10x. Terjemahan belum dicantumkan di PDF."
+      },
+      {
+        id: 25, code: "Q", title: "Al-Ma'tsurat", subtitle: "Tasbih, Tahmid, Tahlil, Takbir — Kode Q",
+        category: "pagi_sore", catLabel: "Pagi & Sore",
+        target: 100, targetText: "Dibaca 100x",
+        gradient: "linear-gradient(135deg, #047857 0%, #059669 45%, #0284c7 100%)",
+        accent: "#047857",
+        text: "Subhaanallahi wal hamdulillahi wa laa ilaaha illallahu wallahu akbar",
+        meaning: "“Maha suci Allah, segala puji bagi Allah, tiada Tuhan melainkan Allah dan Allah Maha Besar.”",
+        note: "Dibaca 100x. Pada PDF, tepat di bawah kartu ini juga terdapat sisipan pengantar Doa Robithoh (3x): “Allahumma inaa hadzaa idbaru lailika wa iqbalu nahaarika wa ashwatuu du'aatika, faghfirlii”."
+      },
+      {
+        id: 26, code: "R", title: "Al-Ma'tsurat", subtitle: "Pagi & Sore — Kode R",
+        category: "pagi_sore", catLabel: "Pagi & Sore",
+        target: 10, targetText: "Pagi & Sore 10x",
+        gradient: "linear-gradient(135deg, #1d4ed8 0%, #4f46e5 55%, #9333ea 100%)",
+        accent: "#1d4ed8",
+        text: "Laa ilaaha illallahu wahdahu laa syariikallah, lahul mulku walahul hamdu wa huwa 'alaa kulli syai-in qodiir",
+        meaning: "",
+        note: "Pada catatan PDF tergabung dengan Kode S, dibaca 10x pagi & sore. Terjemahan belum dicantumkan di PDF."
+      },
+      {
+        id: 27, code: "S", title: "Al-Ma'tsurat", subtitle: "Kafaratul Majlis — Kode S",
+        category: "pagi_sore", catLabel: "Pagi & Sore",
+        target: 3, targetText: "Pagi & Sore 3x",
+        gradient: "linear-gradient(135deg, #c2410c 0%, #ea580c 55%, #f59e0b 100%)",
+        accent: "#c2410c",
+        text: "Subhaanakallahuma wa bihamdika asyhadu alla ilaaha illaa anta astaghfiruka wa atuubu ilaik",
+        meaning: "",
+        note: "Dibaca 3x pagi & sore. Terjemahan belum dicantumkan di PDF."
+      },
+      {
+        id: 28, code: "T", title: "Al-Ma'tsurat", subtitle: "Sholawat & Doa bagi Sahabat — Kode T",
+        category: "pagi_sore", catLabel: "Pagi & Sore",
+        target: 1, targetText: "Pagi & Sore 1x",
+        gradient: "linear-gradient(135deg, #7e22ce 0%, #a21caf 55%, #e11d48 100%)",
+        accent: "#a21caf",
+        text: "Allahumma sholli 'alaa sayyidina muhammadin 'abdika wa nabiyyika wa rosuulikan nabiyil ummiyi wa 'alaa aalihi wa shohbihi wa sallim tasliiman 'adada maa ahaatho bihi 'ilmuka wa khoththo bihi qolamuka wa ahshoohu kitabuka, wardhollohuma 'an saadatina abii bakrin wa 'umaro wa 'utsmaana wa 'aliyy, wa 'anishshohaabati ajmaiin, wa 'anit taabi'iina wa taabi'iihim bi ihsanin ilaa yaumid-diin",
+        meaning: "",
+        note: "Dibaca 1x pagi & sore. Terjemahan belum dicantumkan di PDF."
+      },
+      {
+        id: 29, code: "U", title: "Al-Ma'tsurat", subtitle: "Penutup — Kode U",
+        category: "penutup", catLabel: "Penutup",
+        target: 1, targetText: "Dibaca 1x",
+        gradient: "linear-gradient(135deg, #0f766e 0%, #1d4ed8 100%)",
+        accent: "#0f766e",
+        text: "Subhaana robbika robbil 'izzati 'amma yashifuun, wa salaamun 'alal mursalin, wal-hamdu lillahi robbil 'aalamiin.",
+        meaning: "",
+        note: "Penutup rangkaian dzikir (Kode U). Terjemahan belum dicantumkan di PDF."
+      },
+      {
+        id: 30, code: "V", title: "Ali Imran (26-27)", subtitle: "Penutup — Kode V",
+        category: "penutup", catLabel: "Penutup",
+        target: 1, targetText: "Dibaca 1x",
+        gradient: "linear-gradient(135deg, #4338ca 0%, #0ea5e9 55%, #14b8a6 100%)",
+        accent: "#4338ca",
+        text: "Qulillahumma maalikal mulki tu'til mulka man tasyaa, wa tanzi'ul mulka miman tasya, wa tu'izzu man tasyaa-u wa tudzilu man tasyaa, biyadikal khoiru innaka 'alaa kulli syai-in qodiir (26)\nTuulijul-laila fin nahaari wa tuulijun-naharo fil-laili, wa tukhrijul mayyita minal hayyi wa tarzuqu man tasyaa-u bighoiri hisaab (27)",
+        meaning: "",
+        note: "Q.S. Ali Imran ayat 26–27 (Kode V), dibaca 1x. Terjemahan belum dicantumkan di PDF."
+      },
+      {
+        id: 31, code: "", title: "Doa Robithoh", subtitle: "Doa Pengikat Hati",
+        category: "penutup", catLabel: "Penutup",
+        target: 1, targetText: "Dibaca 1x",
+        gradient: "linear-gradient(135deg, #581c87 0%, #7c3aed 45%, #f59e0b 100%)",
+        accent: "#7c3aed",
+        extraLabel: "Pengantar Doa Robithoh (3x — tertulis di bawah No. 25 PDF):",
+        extraText: "Allahumma inaa hadzaa idbaru lailika wa iqbalu nahaarika wa ashwatuu du'aatika, faghfirlii",
+        text: "Allahumma innaka ta'lamu anna hadzihil qulub, qodijtama-at, 'alaa mahabbatik wal taqat 'alaa tha'atik, wa ta ahadat ala nushrati syari'atik. Fa watsiqillahumma rabithatha, wa adim wuddaha, wah dihaa subulaha wamla'haa binuurikal ladzi laa yakhbu wasysyroh shuduroha bi faidil imaanibih wa jamilil tawakkuli 'alaik wa ahyiha bi ma'rifatik, wa amitha 'alaa syahaadati fii sabiilik, innaka ni'mal maula wa ni'man nashiir. Allahumma amiin wa shollillahuma 'alaa sayyidina muhammadin wa 'alaa aalihi wa shohbihi wa sallam.",
+        meaning: "",
+        note: "Doa penutup (No. 31) yang disertai pengantar Doa Robithoh (dibaca 3x, tercantum di bawah No. 25 pada Alma'tsurat.pdf). Terjemahan belum dicantumkan di PDF."
+      }
+    ];
+
+    const FILTERS = [
+      { id: "all", label: "Semua" },
+      { id: "quran", label: "Pembuka & Qur'an" },
+      { id: "pagi", label: "Pagi" },
+      { id: "pagi_sore", label: "Pagi & Sore" },
+      { id: "penutup", label: "Penutup" },
+      { id: "done", label: "Selesai" },
+      { id: "fav", label: "Favorit" }
+    ];
+
+    const STORAGE_KEY = "almatsurat_flashcard_v1";
+    let state = {
+      counts: {},      // { id: number }
+      favs: {},        // { id: boolean }
+      filter: "all",
+      search: "",
+      shuffled: false,
+      order: DZIKIR_DATA.map(d => d.id),
+      currentId: 1,
+      flipped: false,
+      view: "card",    // "card" | "grid"
+      fontSize: 19,    // px
+      soundOn: true
+    };
+
+    // Load saved state safely
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (saved && typeof saved === "object") {
+        if (saved.counts) state.counts = saved.counts;
+        if (saved.favs) state.favs = saved.favs;
+        if (typeof saved.fontSize === "number") state.fontSize = Math.min(28, Math.max(14, saved.fontSize));
+        if (typeof saved.soundOn === "boolean") state.soundOn = saved.soundOn;
+      }
+    } catch (_) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          counts: state.counts,
+          favs: state.favs,
+          fontSize: state.fontSize,
+          soundOn: state.soundOn
+        }));
+      } catch (_) {}
+    }
+
+    // Subtle synthesized chime via Web Audio API
+    let audioCtx = null;
+    function playChime(isDone) {
+      if (!state.soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        if (isDone) {
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.12);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.connect(gain).connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        } else {
+          osc.frequency.setValueAtTime(440, now);
+          gain.gain.setValueAtTime(0.045, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+          osc.connect(gain).connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.11);
+        }
+      } catch (_) {}
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      document.getElementById("toastInner").textContent = msg;
+      el.classList.remove("opacity-0", "translate-y-2");
+      el.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add("opacity-0", "translate-y-2");
+        el.classList.remove("opacity-100", "translate-y-0");
+      }, 2100);
+    }
+
+    function isItemDone(item) {
+      return (state.counts[item.id] || 0) >= item.target;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatVerseBadges(str) {
+      return escapeHtml(str).replace(/\((\d+)\)/g, '<span class="verse-badge">$1</span>');
+    }
+
+    function getFilteredItems() {
+      const q = state.search.trim().toLowerCase();
+      const items = state.order.map(id => DZIKIR_DATA.find(d => d.id === id)).filter(Boolean);
+      return items.filter(item => {
+        if (state.filter === "done" && !isItemDone(item)) return false;
+        if (state.filter === "fav" && !state.favs[item.id]) return false;
+        if (["quran", "pagi", "pagi_sore", "penutup"].includes(state.filter) && item.category !== state.filter) return false;
+        if (q) {
+          const hay = `${item.id} ${item.code} ${item.title} ${item.subtitle} ${item.text} ${item.meaning} ${item.catLabel}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderFilterChips() {
+      const wrap = document.getElementById("filterChips");
+      const doneTotal = DZIKIR_DATA.filter(isItemDone).length;
+      const favTotal = DZIKIR_DATA.filter(d => state.favs[d.id]).length;
+
+      wrap.innerHTML = FILTERS.map(f => {
+        let count = DZIKIR_DATA.length;
+        if (f.id === "done") count = doneTotal;
+        else if (f.id === "fav") count = favTotal;
+        else if (f.id !== "all") count = DZIKIR_DATA.filter(d => d.category === f.id).length;
+
+        const active = state.filter === f.id ? "chip-active" : "bg-white/85 text-slate-700 border-slate-200 hover:bg-white";
+        return `
+          <button type="button" data-filter="${f.id}"
+            class="px-3.5 py-1.5 rounded-full border text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-1.5 shrink-0 ${active}">
+            <span>${f.label}</span>
+            <span class="px-1.5 py-0.2 rounded-full text-[11px] font-bold ${state.filter === f.id ? "bg-white/25 text-white" : "bg-slate-100 text-slate-600"}">${count}</span>
+          </button>
+        `;
+      }).join("");
+
+      wrap.querySelectorAll("[data-filter]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.filter = btn.dataset.filter;
+          state.flipped = false;
+          render();
+        });
+      });
+    }
+
+    function renderOverallProgress() {
+      const doneCount = DZIKIR_DATA.filter(isItemDone).length;
+      const pct = Math.round((doneCount / DZIKIR_DATA.length) * 100);
+      document.getElementById("overallProgressText").textContent = `${doneCount} / ${DZIKIR_DATA.length} selesai (${pct}%)`;
+      document.getElementById("overallProgressBar").style.width = `${pct}%`;
+    }
+
+    function renderSoundIcon() {
+      document.getElementById("iconSoundOn").classList.toggle("hidden", !state.soundOn);
+      document.getElementById("iconSoundOff").classList.toggle("hidden", state.soundOn);
+    }
+
+    function renderCardView(items) {
+      const cardEl = document.getElementById("flashcard");
+      let idx = items.findIndex(d => d.id === state.currentId);
+      if (idx === -1) {
+        idx = 0;
+        state.currentId = items[0].id;
+      }
+      const item = items[idx];
+      const count = state.counts[item.id] || 0;
+      const done = count >= item.target;
+      const isFav = !!state.favs[item.id];
+
+      document.getElementById("cardCounterPosition").textContent = `Kartu ${idx + 1} dari ${items.length}`;
+
+      // Apply flip state
+      cardEl.classList.toggle("is-flipped", state.flipped);
+
+      // Front Styling & Content
+      const front = document.getElementById("cardFront");
+      front.style.background = item.gradient;
+
+      document.getElementById("frontNumber").textContent = `#${item.id}`;
+      const codeEl = document.getElementById("frontCode");
+      if (item.code) {
+        codeEl.textContent = `Kode ${item.code}`;
+        codeEl.classList.remove("hidden");
+      } else {
+        codeEl.classList.add("hidden");
+      }
+      document.getElementById("frontCategory").textContent = item.catLabel;
+      document.getElementById("frontTarget").textContent = item.targetText;
+
+      document.getElementById("frontTitle").textContent = item.title;
+      const subEl = document.getElementById("frontSubtitle");
+      if (item.subtitle) {
+        subEl.textContent = item.subtitle;
+        subEl.classList.remove("hidden");
+      } else {
+        subEl.classList.add("hidden");
+      }
+
+      const textEl = document.getElementById("frontText");
+      const lengthFactor = item.text.length > 420 ? -2.5 : item.text.length > 220 ? -1 : 0;
+      textEl.style.fontSize = `${Math.max(13, state.fontSize + lengthFactor)}px`;
+      textEl.innerHTML = formatVerseBadges(item.text);
+
+      const extraBox = document.getElementById("frontExtraBox");
+      if (item.extraText) {
+        document.getElementById("frontExtraLabel").textContent = item.extraLabel || "Tambahan";
+        document.getElementById("frontExtraText").textContent = item.extraText;
+        extraBox.classList.remove("hidden");
+      } else {
+        extraBox.classList.add("hidden");
+      }
+
+      document.getElementById("frontDoneBadge").classList.toggle("hidden", !done);
+      const favIcon = document.getElementById("favIconFront");
+      favIcon.setAttribute("fill", isFav ? "#fde047" : "none");
+      favIcon.setAttribute("stroke", isFav ? "#fde047" : "currentColor");
+
+      // Back Content
+      const backPill = document.getElementById("backPill");
+      backPill.style.background = item.gradient;
+      document.getElementById("backTitle").textContent = `#${item.id}${item.code ? " [" + item.code + "]" : ""} ${item.title}`;
+      const meaningEl = document.getElementById("backMeaning");
+      meaningEl.style.borderColor = item.accent;
+      if (item.meaning) {
+        meaningEl.textContent = item.meaning;
+        meaningEl.classList.remove("italic", "text-slate-500");
+        meaningEl.classList.add("text-slate-800");
+      } else {
+        meaningEl.textContent = "Terjemahan belum tertulis pada catatan Alma'tsurat.pdf.";
+        meaningEl.classList.add("italic", "text-slate-500");
+        meaningEl.classList.remove("text-slate-800");
+      }
+      document.getElementById("backNote").textContent = item.note;
+      document.getElementById("backRepeatInfo").textContent = item.targetText;
+
+      // Prev / Next disabled states
+      document.getElementById("btnPrev").disabled = idx <= 0;
+      document.getElementById("btnNext").disabled = idx >= items.length - 1;
+
+      // Tasbih counter button
+      const tasbihBtn = document.getElementById("btnTasbih");
+      const tasbihLabel = document.getElementById("tasbihLabel");
+      tasbihLabel.textContent = done
+        ? `✓ Selesai (${count} / ${item.target})`
+        : `Hitung: ${count} / ${item.target}`;
+      tasbihBtn.style.background = done
+        ? "linear-gradient(135deg, #10b981, #059669)"
+        : item.gradient;
+
+      // Mini card strip
+      const strip = document.getElementById("cardStrip");
+      strip.innerHTML = items.map(it => {
+        const isCurrent = it.id === item.id;
+        const itDone = isItemDone(it);
+        const bg = itDone
+          ? "bg-emerald-500 text-white border-emerald-600"
+          : isCurrent
+            ? "text-white border-transparent shadow-sm scale-105"
+            : "bg-white text-slate-600 border-slate-200 hover:border-indigo-300";
+        const style = isCurrent && !itDone ? `style="background:${it.gradient}"` : "";
+        return `
+          <button type="button" data-jump="${it.id}" ${style}
+            title="#${it.id} ${escapeHtml(it.title)}"
+            class="w-8 h-8 rounded-xl border text-xs font-extrabold transition shrink-0 flex items-center justify-center ${bg}">
+            ${it.code || it.id}
+          </button>
+        `;
+      }).join("");
+
+      strip.querySelectorAll("[data-jump]").forEach(b => {
+        b.addEventListener("click", () => {
+          state.currentId = Number(b.dataset.jump);
+          state.flipped = false;
+          render();
+        });
+      });
+
+      const activeChip = strip.querySelector(`[data-jump="${item.id}"]`);
+      if (activeChip) {
+        activeChip.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+    }
+
+    function renderGridView(items) {
+      document.getElementById("gridSummary").textContent = `Menampilkan ${items.length} kartu dzikir`;
+      const grid = document.getElementById("cardGrid");
+
+      grid.innerHTML = items.map(item => {
+        const count = state.counts[item.id] || 0;
+        const done = count >= item.target;
+        const isFav = !!state.favs[item.id];
+        const preview = item.text.replace(/\n/g, " ").slice(0, 125) + (item.text.length > 125 ? "…" : "");
+
+        return `
+          <article data-open-card="${item.id}" role="button" tabindex="0"
+            style="background: ${item.gradient};"
+            class="relative overflow-hidden rounded-3xl p-5 text-white shadow-md hover:shadow-xl hover:-translate-y-0.5 transition cursor-pointer flex flex-col justify-between min-h-[210px]">
+            <div class="geo-pattern"></div>
+
+            <div class="relative z-10 flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-2 py-0.5 rounded-full bg-white/25 text-[11px] font-extrabold">#${item.id}</span>
+                ${item.code ? `<span class="px-2 py-0.5 rounded-full bg-amber-300 text-slate-900 text-[11px] font-extrabold">${item.code}</span>` : ""}
+                <span class="px-2 py-0.5 rounded-full bg-black/20 text-[11px] font-bold">${item.targetText}</span>
+              </div>
+              <span class="text-sm">${isFav ? "💛" : ""}</span>
+            </div>
+
+            <div class="relative z-10 flex-1">
+              <h3 class="text-base font-extrabold leading-snug mb-1.5 drop-shadow-sm">${escapeHtml(item.title)}</h3>
+              <p class="text-xs text-white/90 leading-relaxed line-clamp-3 font-medium">${escapeHtml(preview)}</p>
+            </div>
+
+            <div class="relative z-10 flex items-center justify-between pt-3 mt-3 border-t border-white/25 text-[11px] font-bold">
+              <span>${item.catLabel}</span>
+              <span class="${done ? "bg-emerald-300 text-emerald-950" : "bg-white/25 text-white"} px-2 py-0.5 rounded-full">
+                ${done ? "✓ Selesai" : `${count} / ${item.target}`}
+              </span>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-open-card]").forEach(card => {
+        const openIt = () => {
+          state.currentId = Number(card.dataset.openCard);
+          state.view = "card";
+          state.flipped = false;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+        card.addEventListener("click", openIt);
+        card.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openIt(); }
+        });
+      });
+    }
+
+    function render() {
+      renderOverallProgress();
+      renderFilterChips();
+      renderSoundIcon();
+
+      // View toggle button styling
+      const btnCard = document.getElementById("btnViewCard");
+      const btnGrid = document.getElementById("btnViewGrid");
+      if (state.view === "card") {
+        btnCard.className = "px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-white text-indigo-700 shadow-sm";
+        btnGrid.className = "px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900";
+      } else {
+        btnGrid.className = "px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-white text-indigo-700 shadow-sm";
+        btnCard.className = "px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900";
+      }
+
+      document.getElementById("shuffleLabel").textContent = state.shuffled ? "Diacak" : "Urutan Asli";
+
+      const items = getFilteredItems();
+      const emptyEl = document.getElementById("emptyState");
+      const cardView = document.getElementById("cardModeView");
+      const gridView = document.getElementById("gridModeView");
+
+      if (items.length === 0) {
+        emptyEl.classList.remove("hidden");
+        cardView.classList.add("hidden");
+        gridView.classList.add("hidden");
+        return;
+      }
+
+      emptyEl.classList.add("hidden");
+      if (state.view === "card") {
+        cardView.classList.remove("hidden");
+        gridView.classList.add("hidden");
+        renderCardView(items);
+      } else {
+        cardView.classList.add("hidden");
+        gridView.classList.remove("hidden");
+        renderGridView(items);
+      }
+    }
+
+    function flipCard() {
+      state.flipped = !state.flipped;
+      document.getElementById("flashcard").classList.toggle("is-flipped", state.flipped);
+    }
+
+    function moveCard(delta) {
+      const items = getFilteredItems();
+      if (items.length === 0) return;
+      const idx = items.findIndex(d => d.id === state.currentId);
+      const nextIdx = Math.min(items.length - 1, Math.max(0, idx + delta));
+      if (nextIdx !== idx) {
+        state.currentId = items[nextIdx].id;
+        state.flipped = false;
+        const fc = document.getElementById("flashcard");
+        fc.classList.remove("animate-slide");
+        void fc.offsetWidth;
+        fc.classList.add("animate-slide");
+        render();
+      }
+    }
+
+    function incrementTasbih() {
+      const item = DZIKIR_DATA.find(d => d.id === state.currentId);
+      if (!item) return;
+      const prev = state.counts[item.id] || 0;
+      const next = prev + 1;
+      state.counts[item.id] = next;
+      saveState();
+
+      const btn = document.getElementById("btnTasbih");
+      btn.classList.remove("animate-pop");
+      void btn.offsetWidth;
+      btn.classList.add("animate-pop");
+
+      const justDone = prev < item.target && next >= item.target;
+      playChime(justDone);
+      if (justDone) showToast(`Alhamdulillah, #${item.id} ${item.title} selesai!`);
+      render();
+    }
+
+    // Bind Events
+    document.getElementById("flashcard").addEventListener("click", (e) => {
+      if (e.target.closest("button")) return;
+      flipCard();
+    });
+    document.getElementById("flashcard").addEventListener("keydown", (e) => {
+      if (e.key === " " || e.key === "Enter") {
+        e.preventDefault();
+        flipCard();
+      }
+    });
+    document.getElementById("btnFlipBack").addEventListener("click", (e) => { e.stopPropagation(); flipCard(); });
+    document.getElementById("btnFlipBtn").addEventListener("click", flipCard);
+
+    document.getElementById("btnFavFront").addEventListener("click", (e) => {
+      e.stopPropagation();
+      const id = state.currentId;
+      state.favs[id] = !state.favs[id];
+      saveState();
+      showToast(state.favs[id] ? "Ditambahkan ke favorit" : "Dihapus dari favorit");
+      render();
+    });
+
+    document.getElementById("btnPrev").addEventListener("click", () => moveCard(-1));
+    document.getElementById("btnNext").addEventListener("click", () => moveCard(1));
+    document.getElementById("btnTasbih").addEventListener("click", incrementTasbih);
+
+    document.getElementById("btnCountReset").addEventListener("click", () => {
+      state.counts[state.currentId] = 0;
+      saveState();
+      showToast("Hitungan kartu diulang ke 0");
+      render();
+    });
+
+    document.getElementById("btnMarkDone").addEventListener("click", () => {
+      const item = DZIKIR_DATA.find(d => d.id === state.currentId);
+      if (!item) return;
+      const done = isItemDone(item);
+      state.counts[item.id] = done ? 0 : item.target;
+      saveState();
+      playChime(!done);
+      showToast(done ? "Tanda selesai dihapus" : `Kartu #${item.id} ditandai selesai`);
+      render();
+    });
+
+    document.getElementById("btnViewCard").addEventListener("click", () => { state.view = "card"; render(); });
+    document.getElementById("btnViewGrid").addEventListener("click", () => { state.view = "grid"; render(); });
+
+    document.getElementById("btnFontUp").addEventListener("click", () => {
+      state.fontSize = Math.min(28, state.fontSize + 2);
+      saveState();
+      render();
+    });
+    document.getElementById("btnFontDown").addEventListener("click", () => {
+      state.fontSize = Math.max(14, state.fontSize - 2);
+      saveState();
+      render();
+    });
+
+    document.getElementById("btnSound").addEventListener("click", () => {
+      state.soundOn = !state.soundOn;
+      saveState();
+      renderSoundIcon();
+      showToast(state.soundOn ? "Suara ketuk aktif" : "Suara ketuk dimatikan");
+    });
+
+    document.getElementById("btnShuffle").addEventListener("click", () => {
+      state.shuffled = !state.shuffled;
+      if (state.shuffled) {
+        const arr = DZIKIR_DATA.map(d => d.id);
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        state.order = arr;
+        showToast("Urutan kartu diacak");
+      } else {
+        state.order = DZIKIR_DATA.map(d => d.id);
+        showToast("Kembali ke urutan asli 1–31");
+      }
+      state.flipped = false;
+      render();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      state.flipped = false;
+      render();
+    });
+
+    document.getElementById("btnClearFilters").addEventListener("click", () => {
+      state.filter = "all";
+      state.search = "";
+      document.getElementById("searchInput").value = "";
+      render();
+    });
+
+    // Reset Modal
+    const resetModal = document.getElementById("resetModal");
+    document.getElementById("btnResetOpen").addEventListener("click", () => resetModal.classList.remove("hidden"));
+    document.getElementById("btnResetCancel").addEventListener("click", () => resetModal.classList.add("hidden"));
+    document.getElementById("btnResetConfirm").addEventListener("click", () => {
+      state.counts = {};
+      saveState();
+      resetModal.classList.add("hidden");
+      showToast("Semua progres dzikir direset ke 0");
+      render();
+    });
+    resetModal.addEventListener("click", (e) => {
+      if (e.target === resetModal) resetModal.classList.add("hidden");
+    });
+
+    // Keyboard Shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT" || !resetModal.classList.contains("hidden")) return;
+      if (state.view !== "card") return;
+      if (e.key === "ArrowRight") moveCard(1);
+      else if (e.key === "ArrowLeft") moveCard(-1);
+      else if (e.key === " ") { e.preventDefault(); flipCard(); }
+      else if (e.key === "Enter") { e.preventDefault(); incrementTasbih(); }
+    });
+
+    // Touch swipe for mobile flashcard navigation
+    let touchStartX = 0;
+    const cardScene = document.querySelector(".card-scene");
+    cardScene.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    cardScene.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(dx) > 65) {
+        if (dx < 0) moveCard(1);
+        else moveCard(-1);
+      }
+    }, { passive: true });
+
+    // Initial render
+    render();
+  </script>
+</body>
+</html>
