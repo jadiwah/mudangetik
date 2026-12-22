@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flashcard Dzikir Setelah Sholat Fardhu</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-cream: #faf6ef;
+      --gold: #d4af37;
+      --gold-light: #f2d675;
+      --ivory: #f5f0e6;
+      --ivory-muted: rgba(245, 240, 230, 0.78);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.11) 0%, transparent 38%),
+        radial-gradient(circle at 88% 12%, rgba(245, 158, 11, 0.13) 0%, transparent 36%),
+        radial-gradient(circle at 82% 85%, rgba(99, 102, 241, 0.11) 0%, transparent 40%),
+        radial-gradient(circle at 15% 88%, rgba(236, 72, 153, 0.09) 0%, transparent 38%);
+      min-height: 100vh;
+    }
+
+    .arabic-text {
+      font-family: 'Amiri', 'Traditional Arabic', 'Scheherazade New', serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+      line-height: 2.05;
+      letter-spacing: 0;
+    }
+
+    /* Subtle Islamic geometric diamond lattice */
+    .pattern-overlay {
+      background-image:
+        linear-gradient(135deg, rgba(255,255,255,0.09) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(255,255,255,0.09) 25%, transparent 25%),
+        linear-gradient(45deg, rgba(255,255,255,0.09) 25%, transparent 25%),
+        linear-gradient(315deg, rgba(255,255,255,0.09) 25%, transparent 25%);
+      background-position: 18px 0, 18px 0, 0 0, 0 0;
+      background-size: 36px 36px;
+      background-repeat: repeat;
+    }
+
+    /* Navy Glow Gold Glasscard — khusus tampilan peringatan */
+    .navy-glow-glasscard {
+      background: linear-gradient(155deg, rgba(13, 27, 56, 0.88), rgba(7, 15, 34, 0.94));
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(242, 214, 117, 0.45);
+      box-shadow:
+        0 0 0 1px rgba(212, 175, 55, 0.18),
+        0 0 42px -4px rgba(59, 130, 246, 0.42),
+        0 0 28px -8px rgba(212, 175, 55, 0.48),
+        0 26px 55px -16px rgba(2, 6, 23, 0.85),
+        inset 0 1px 0 rgba(242, 214, 117, 0.28);
+      color: var(--ivory);
+    }
+
+    .pattern-gold {
+      background-image:
+        linear-gradient(135deg, rgba(212, 175, 55, 0.08) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(212, 175, 55, 0.08) 25%, transparent 25%),
+        linear-gradient(45deg, rgba(212, 175, 55, 0.08) 25%, transparent 25%),
+        linear-gradient(315deg, rgba(212, 175, 55, 0.08) 25%, transparent 25%);
+      background-position: 18px 0, 18px 0, 0 0, 0 0;
+      background-size: 36px 36px;
+      background-repeat: repeat;
+    }
+
+    .text-ivory {
+      color: var(--ivory);
+    }
+
+    .text-ivory-muted {
+      color: var(--ivory-muted);
+    }
+
+    .text-gold {
+      color: var(--gold-light);
+    }
+
+    .gold-gradient-btn {
+      background: linear-gradient(135deg, #f2d675 0%, #d4af37 52%, #b88c22 100%);
+      color: #091326;
+      box-shadow: 0 10px 26px -8px rgba(212, 175, 55, 0.55);
+    }
+
+    .gold-gradient-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    /* 3D Flip Card */
+    .perspective-1200 {
+      perspective: 1200px;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+      position: absolute;
+      inset: 0;
+    }
+
+    @keyframes counterPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    .counter-pop {
+      animation: counterPop 0.22s ease-out;
+    }
+
+    @keyframes modalIn {
+      0% { opacity: 0; transform: translateY(14px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-animate {
+      animation: modalIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(15, 23, 42, 0.16);
+      border-radius: 9999px;
+    }
+
+    .no-select {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-emerald-200 selection:text-emerald-950">
+  <div id="app" class="max-w-4xl mx-auto px-4 py-5 sm:py-8 flex flex-col min-h-screen">
+
+    <!-- Header -->
+    <header class="flex flex-wrap items-center justify-between gap-3 mb-5">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-lg shadow-emerald-600/20 flex items-center justify-center shrink-0">
+          <i data-lucide="sparkles" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 leading-tight">
+            Dzikir Setelah Sholat Fardhu
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500 font-medium">
+            14 Flashcard Interaktif &amp; Penghitung Tasbih
+          </p>
+        </div>
+      </div>
+
+      <!-- Mode Switcher & Utility Controls -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <div class="inline-flex bg-white/80 backdrop-blur border border-slate-200/80 rounded-xl p-1 shadow-sm">
+          <button
+            id="btnModeFlashcard"
+            type="button"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-slate-900 text-white shadow-sm"
+          >
+            <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+            <span>Flashcard</span>
+          </button>
+          <button
+            id="btnModeGrid"
+            type="button"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900"
+          >
+            <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+            <span>Semua (14)</span>
+          </button>
+        </div>
+
+        <button
+          id="btnSoundToggle"
+          type="button"
+          title="Suara ketukan tasbih"
+          class="p-2 rounded-xl bg-white/80 backdrop-blur border border-slate-200/80 text-slate-700 hover:bg-white shadow-sm transition"
+          aria-label="Toggle suara"
+        >
+          <i id="soundIcon" data-lucide="volume-2" class="w-4 h-4"></i>
+        </button>
+
+        <button
+          id="btnResetAll"
+          type="button"
+          title="Reset semua hitungan & timer"
+          class="p-2 rounded-xl bg-white/80 backdrop-blur border border-slate-200/80 text-slate-700 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 shadow-sm transition"
+          aria-label="Reset semua hitungan"
+        >
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Timer & Overall Progress Strip -->
+    <section class="bg-white/80 backdrop-blur border border-white rounded-2xl p-4 sm:px-5 shadow-sm mb-5 space-y-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Live Timer Display -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-md shadow-amber-500/25 flex items-center justify-center shrink-0">
+            <i data-lucide="timer" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p class="text-[11px] uppercase tracking-wider font-bold text-slate-400">Durasi Dzikir</p>
+            <div class="flex items-center gap-2">
+              <span id="timerDisplay" class="font-mono text-xl sm:text-2xl font-extrabold text-slate-900 tracking-wider">00:00</span>
+              <span id="timerStatusPill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500 border border-slate-200">
+                Siap mulai
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timer Controls -->
+        <div class="flex items-center gap-2">
+          <button
+            id="btnTimerToggle"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-sm transition flex items-center gap-1.5"
+          >
+            <i id="timerToggleIcon" data-lucide="play" class="w-3.5 h-3.5"></i>
+            <span id="timerToggleLabel">Mulai Timer</span>
+          </button>
+          <button
+            id="btnExitDzikir"
+            type="button"
+            title="Selesai atau keluar dari sesi dzikir"
+            class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-rose-50 border border-slate-200 hover:border-rose-200 text-slate-700 hover:text-rose-600 font-bold text-xs transition flex items-center gap-1.5"
+          >
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <span>Keluar</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="border-t border-slate-100 pt-3">
+        <div class="flex items-center justify-between gap-2 text-xs font-semibold mb-2">
+          <div class="flex items-center gap-2 text-slate-700">
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-emerald-100 text-emerald-700">
+              <i data-lucide="check" class="w-3 h-3"></i>
+            </span>
+            <span id="progressLabel">0 dari 14 kartu selesai</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="totalTapBadge" class="text-slate-500">0 ketukan</span>
+            <span id="progressPercent" class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold">0%</span>
+          </div>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div
+            id="overallProgressBar"
+            class="h-full bg-gradient-to-r from-emerald-500 via-teal-500 to-amber-400 rounded-full transition-all duration-500"
+            style="width: 0%"
+          ></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toolbar for Flashcard View -->
+    <div id="flashcardToolbar" class="flex flex-wrap items-center justify-between gap-2 mb-4">
+      <div class="flex items-center gap-2">
+        <button
+          id="btnToggleShowLatin"
+          type="button"
+          class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/85 border border-slate-200/80 text-slate-700 hover:bg-white shadow-sm transition flex items-center gap-1.5"
+        >
+          <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+          <span id="latinToggleLabel">Sembunyikan Latin &amp; Arti</span>
+        </button>
+      </div>
+      <div class="flex items-center gap-1.5 bg-white/85 border border-slate-200/80 rounded-xl px-2 py-1 shadow-sm">
+        <span class="text-[11px] font-semibold text-slate-500 px-1">Ukuran Arab</span>
+        <button
+          id="btnFontDown"
+          type="button"
+          class="w-7 h-7 rounded-lg hover:bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center transition"
+          aria-label="Perkecil teks Arab"
+        >A-</button>
+        <button
+          id="btnFontUp"
+          type="button"
+          class="w-7 h-7 rounded-lg hover:bg-slate-100 text-slate-700 font-bold text-sm flex items-center justify-center transition"
+          aria-label="Perbesar teks Arab"
+        >A+</button>
+      </div>
+    </div>
+
+    <!-- FLASHCARD VIEW -->
+    <main id="flashcardView" class="flex-1 flex flex-col">
+      <!-- Quick Jump Dots -->
+      <div id="cardDots" class="flex items-center gap-1.5 overflow-x-auto pb-2 mb-3 no-select"></div>
+
+      <!-- 3D Card Stage -->
+      <div class="perspective-1200 w-full flex-1 flex flex-col justify-center">
+        <div id="flipInner" class="flip-inner min-h-[395px] sm:min-h-[435px]">
+
+          <!-- FRONT FACE (COLORFUL) -->
+          <div
+            id="cardFront"
+            class="flip-face w-full min-h-[395px] sm:min-h-[435px] rounded-3xl p-6 sm:p-8 text-white shadow-2xl relative overflow-hidden flex flex-col justify-between transition-all duration-300"
+          >
+            <div class="pattern-overlay absolute inset-0 pointer-events-none"></div>
+            <div class="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-white/15 blur-2xl pointer-events-none"></div>
+            <div class="absolute -bottom-20 -left-16 w-56 h-56 rounded-full bg-black/10 blur-2xl pointer-events-none"></div>
+
+            <!-- Card Top Bar -->
+            <div class="relative z-10 flex items-start justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2 mb-1.5">
+                  <span id="frontNumberBadge" class="px-2.5 py-0.5 rounded-full bg-white/25 backdrop-blur text-[11px] font-extrabold tracking-wide uppercase">
+                    Kartu 01 / 14
+                  </span>
+                  <span id="frontCategory" class="text-[11px] font-bold uppercase tracking-wider text-white/85">
+                    Istighfar
+                  </span>
+                </div>
+                <h2 id="frontTitle" class="text-lg sm:text-xl font-extrabold leading-snug drop-shadow-sm">
+                  Istighfar Pembuka
+                </h2>
+              </div>
+
+              <button
+                id="btnFlipToBack"
+                type="button"
+                class="shrink-0 px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 backdrop-blur border border-white/25 text-xs font-bold transition flex items-center gap-1.5"
+              >
+                <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
+                <span>Balik</span>
+              </button>
+            </div>
+
+            <!-- Arabic Content -->
+            <div class="relative z-10 my-6 flex flex-col items-center justify-center text-center">
+              <p id="frontArabic" class="arabic-text font-bold drop-shadow-sm w-full px-1"></p>
+
+              <div id="frontInlineHelper" class="mt-4 max-w-2xl space-y-2 border-t border-white/20 pt-3.5 w-full">
+                <p id="frontLatinInline" class="text-xs sm:text-sm italic font-medium text-white/95 leading-relaxed"></p>
+                <p id="frontMeaningInline" class="text-xs sm:text-sm text-white/85 leading-relaxed"></p>
+              </div>
+            </div>
+
+            <!-- Card Footer: Tasbih Counter -->
+            <div class="relative z-10 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/20">
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-black/20 backdrop-blur text-xs font-bold flex items-center gap-1.5">
+                  <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
+                  <span id="frontTargetText">Dibaca 3×</span>
+                </span>
+                <span id="frontDoneBadge" class="hidden px-2.5 py-1 rounded-full bg-white text-emerald-700 text-xs font-extrabold items-center gap-1 shadow-sm">
+                  <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                  <span>Selesai</span>
+                </span>
+              </div>
+
+              <div class="flex items-center gap-2 ml-auto">
+                <button
+                  id="btnResetCard"
+                  type="button"
+                  title="Ulangi hitungan kartu ini"
+                  class="p-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 transition"
+                  aria-label="Reset hitungan kartu"
+                >
+                  <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                </button>
+                <button
+                  id="btnTapCounter"
+                  type="button"
+                  class="no-select px-5 py-2.5 rounded-2xl bg-white text-slate-900 hover:bg-white/95 active:scale-95 shadow-xl shadow-black/15 font-extrabold text-sm transition flex items-center gap-2.5"
+                >
+                  <span id="counterRingWrap" class="relative w-6 h-6 flex items-center justify-center">
+                    <svg class="w-6 h-6 -rotate-90" viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="9.5" stroke="rgba(15,23,42,0.12)" stroke-width="3" fill="none"></circle>
+                      <circle id="counterRing" cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="59.69" stroke-dashoffset="59.69"></circle>
+                    </svg>
+                    <span id="counterIconDot" class="absolute w-1.5 h-1.5 rounded-full bg-current"></span>
+                  </span>
+                  <span id="counterText">Hitung 0 / 3</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- BACK FACE -->
+          <div
+            id="cardBack"
+            class="flip-face flip-back w-full min-h-[395px] sm:min-h-[435px] rounded-3xl p-6 sm:p-8 bg-white border-2 border-slate-100 shadow-2xl flex flex-col justify-between overflow-y-auto"
+          >
+            <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-100">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <span id="backNumberBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold text-white">
+                    Kartu 01 / 14
+                  </span>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                    Transliterasi &amp; Arti
+                  </span>
+                </div>
+                <h2 id="backTitle" class="text-lg sm:text-xl font-extrabold text-slate-900">
+                  Istighfar Pembuka
+                </h2>
+              </div>
+
+              <button
+                id="btnFlipToFront"
+                type="button"
+                class="shrink-0 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center gap-1.5"
+              >
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                <span>Lihat Arab</span>
+              </button>
+            </div>
+
+            <div class="my-5 space-y-4">
+              <div class="rounded-2xl bg-slate-50 border border-slate-100 p-4">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Bacaan Latin</p>
+                <p id="backLatin" class="text-base sm:text-lg font-semibold italic text-slate-800 leading-relaxed"></p>
+              </div>
+
+              <div class="rounded-2xl p-4 border" id="backMeaningBox">
+                <p class="text-[11px] font-bold uppercase tracking-wider mb-1.5" id="backMeaningLabel">Arti / Terjemahan</p>
+                <p id="backMeaning" class="text-sm sm:text-base text-slate-700 leading-relaxed font-medium"></p>
+              </div>
+
+              <div id="backNoteBox" class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-500 bg-amber-50/70 border border-amber-100 rounded-xl p-3">
+                <i data-lucide="info" class="w-4 h-4 text-amber-500 shrink-0 mt-0.5"></i>
+                <p id="backNote"></p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-3 border-t border-slate-100 text-xs text-slate-500">
+              <span id="backTargetInfo" class="font-semibold">Jumlah bacaan: 3×</span>
+              <span class="hidden sm:inline">Tekan <kbd class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[10px]">Spasi</kbd> untuk membalik kartu</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Navigation Controls -->
+      <div class="mt-6 flex items-center justify-between gap-3">
+        <button
+          id="btnPrev"
+          type="button"
+          class="px-4 sm:px-5 py-3 rounded-2xl bg-white border border-slate-200 shadow-sm hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-slate-800 font-bold text-sm transition flex items-center gap-2"
+        >
+          <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          <span>Sebelumnya</span>
+        </button>
+
+        <button
+          id="btnMarkDone"
+          type="button"
+          class="px-4 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 text-emerald-800 font-bold text-xs sm:text-sm transition flex items-center gap-1.5"
+        >
+          <i data-lucide="check-check" class="w-4 h-4"></i>
+          <span id="markDoneLabel">Tandai Selesai</span>
+        </button>
+
+        <button
+          id="btnNext"
+          type="button"
+          class="px-4 sm:px-5 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed text-white shadow-lg shadow-slate-900/15 font-bold text-sm transition flex items-center gap-2"
+        >
+          <span>Berikutnya</span>
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <p class="text-center text-[11px] text-slate-400 mt-4">
+        Gunakan tombol panah <span class="font-semibold">← / →</span> untuk pindah kartu • <span class="font-semibold">Spasi</span> untuk membalik • <span class="font-semibold">Enter</span> untuk menghitung dzikir
+      </p>
+    </main>
+
+    <!-- GRID VIEW (ALL 14 COLORFUL CARDS) -->
+    <section id="gridView" class="hidden flex-1">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <p class="text-xs sm:text-sm text-slate-600 font-medium">
+          Klik salah satu kartu berwarna untuk membuka mode fokus &amp; penghitung tasbih.
+        </p>
+        <div id="filterPills" class="flex items-center gap-1.5 flex-wrap"></div>
+      </div>
+      <div id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-8"></div>
+    </section>
+
+    <!-- Toast Notification -->
+    <div
+      id="toast"
+      class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300"
+    >
+      <div class="px-5 py-3 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-2xl flex items-center gap-2">
+        <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
+        <span id="toastText">Alhamdulillah!</span>
+      </div>
+    </div>
+
+    <!-- 1-Minute Inactivity Warning Modal (NAVY GLOW GLASSCARD) -->
+    <div
+      id="idleOneMinModal"
+      class="fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-md hidden items-center justify-center p-4"
+    >
+      <div class="modal-animate navy-glow-glasscard rounded-3xl p-7 max-w-md w-full text-center relative overflow-hidden">
+        <div class="pattern-gold absolute inset-0 pointer-events-none opacity-75"></div>
+        <div class="absolute -top-20 -right-16 w-48 h-48 rounded-full bg-blue-500/25 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-20 -left-16 w-48 h-48 rounded-full bg-amber-400/20 blur-3xl pointer-events-none"></div>
+        <div class="relative z-10">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-400/15 border border-amber-300/45 text-gold flex items-center justify-center mb-4">
+            <i data-lucide="hourglass" class="w-8 h-8"></i>
+          </div>
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/40 text-gold text-[11px] font-extrabold uppercase tracking-wider mb-3">
+            Pengingat 1 Menit
+          </span>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-ivory leading-snug mb-3">
+            “Baru 1 menit, buru-buru banget sih mau kemana?”
+          </h3>
+          <p class="text-xs sm:text-sm text-ivory-muted mb-6 leading-relaxed">
+            Sejenak saja untuk menenangkan hati setelah sholat. Yuk lanjutkan bacaan dzikirmu perlahan.
+          </p>
+          <button
+            id="btnResumeFromOneMin"
+            type="button"
+            class="w-full py-3 rounded-2xl gold-gradient-btn font-extrabold text-sm transition flex items-center justify-center gap-2"
+          >
+            <i data-lucide="heart" class="w-4 h-4"></i>
+            <span>Lanjutkan Dzikir</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3-Minute Exit Reflection Modal (NAVY GLOW GLASSCARD) -->
+    <div
+      id="exitThreeMinModal"
+      class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-md hidden items-center justify-center p-4"
+    >
+      <div class="modal-animate navy-glow-glasscard rounded-3xl p-7 max-w-md w-full text-center relative overflow-hidden">
+        <div class="pattern-gold absolute inset-0 pointer-events-none opacity-80"></div>
+        <div class="absolute -top-24 -right-14 w-56 h-56 rounded-full bg-blue-500/30 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-14 w-56 h-56 rounded-full bg-amber-400/25 blur-3xl pointer-events-none"></div>
+        <div class="relative z-10">
+          <div class="w-16 h-16 mx-auto rounded-2xl gold-gradient-btn flex items-center justify-center mb-4">
+            <i data-lucide="sparkles" class="w-8 h-8"></i>
+          </div>
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/45 text-gold text-[11px] font-extrabold uppercase tracking-wider mb-3">
+            Refleksi 3 Menit
+          </span>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-ivory leading-snug mb-3">
+            “Cuma 3 menit, permintaanmu beribu-ribu tapi doamu terburu-buru”
+          </h3>
+          <p id="exitTimerNote" class="text-xs sm:text-sm text-ivory-muted mb-6 leading-relaxed">
+            Luangkan sedikit waktu lagi untuk menyempurnakan dzikir dan doamu dengan penuh harap.
+          </p>
+          <div class="flex flex-col sm:flex-row items-center gap-2.5">
+            <button
+              id="btnStayThreeMin"
+              type="button"
+              class="w-full py-3 rounded-2xl gold-gradient-btn font-extrabold text-sm transition flex items-center justify-center gap-2"
+            >
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              <span>Tetap Berdzikir</span>
+            </button>
+            <button
+              id="btnConfirmLeaveThreeMin"
+              type="button"
+              class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-amber-300/30 text-ivory font-bold text-sm transition"
+            >
+              Tutup
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Custom Confirm Reset Modal -->
+    <div
+      id="resetModal"
+      class="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-sm hidden items-center justify-center p-4"
+    >
+      <div class="modal-animate bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl border border-slate-100">
+        <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mb-4">
+          <i data-lucide="rotate-ccw" class="w-6 h-6"></i>
+        </div>
+        <h3 class="text-lg font-extrabold text-slate-900 mb-1.5">Reset hitungan &amp; timer?</h3>
+        <p class="text-sm text-slate-600 mb-5">
+          Semua progres tasbih, status selesai pada ke-14 kartu, dan durasi timer akan dikembalikan ke nol.
+        </p>
+        <div class="flex items-center justify-end gap-2">
+          <button
+            id="btnCancelReset"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition"
+          >Batal</button>
+          <button
+            id="btnConfirmReset"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition shadow-lg shadow-rose-600/20"
+          >Ya, Reset</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const DZIKIR_CARDS = [
+      {
+        id: 1,
+        category: 'Istighfar',
+        title: 'Istighfar Pembuka',
+        target: 3,
+        arabic: 'أَسْتَغْفِرُ اللهَ الْعَظِيْمَ الَّذِيْ لَا إِلٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّوْمُ وَأَتُوْبُ إِلَيْهِ',
+        latin: "Astaghfirullāhal-'aẓīm, allażī lā ilāha illā huwal-ḥayyul-qayyūm wa atūbu ilaih.",
+        meaning: 'Aku memohon ampun kepada Allah Yang Maha Agung, yang tiada Tuhan selain Dia, Yang Maha Hidup lagi Maha Mengurus (makhluk-Nya), dan aku bertaubat kepada-Nya.',
+        note: 'Urutan pertama sesuai lembar bacaan. Dibaca 3 kali dengan khusyuk setelah salam.',
+        gradient: 'from-emerald-500 via-emerald-600 to-teal-700',
+        accentHex: '#059669',
+        softBg: 'bg-emerald-50',
+        softBorder: 'border-emerald-200',
+        softText: 'text-emerald-700'
+      },
+      {
+        id: 2,
+        category: 'Istighfar',
+        title: 'Istighfar untuk Diri & Kaum Muslimin',
+        target: 1,
+        arabic: 'أَسْتَغْفِرُ اللهَ الْعَظِيْمَ لِيْ وَلِوَالِدَيَّ وَلِأَصْحَابِ الْحُقُوْقِ الْوَاجِبَاتِ عَلَيَّ وَلِجَمِيْعِ الْمُسْلِمِيْنَ وَالْمُسْلِمَاتِ وَالْمُؤْمِنِيْنَ وَالْمُؤْمِنَاتِ الْأَحْيَاءِ مِنْهُمْ وَالْأَمْوَاتِ',
+        latin: "Astaghfirullāhal-'aẓīm, lī wa liwālidayya wa li-aṣḥābil-ḥuqūqil-wājibāti 'alayya wa lijamī'il-muslimīna wal-muslimāt wal-mu'minīna wal-mu'mināt al-aḥyā'i minhum wal-amwāt.",
+        meaning: 'Aku memohon ampun kepada Allah Yang Maha Agung untuk diriku, kedua orang tuaku, orang-orang yang memiliki hak wajib atasku, serta seluruh kaum muslimin dan muslimat, mukminin dan mukminat, baik yang masih hidup maupun yang telah wafat.',
+        note: 'Memohonkan ampunan yang luas mencakup keluarga dan sesama muslim.',
+        gradient: 'from-teal-500 via-cyan-600 to-sky-700',
+        accentHex: '#0d9488',
+        softBg: 'bg-teal-50',
+        softBorder: 'border-teal-200',
+        softText: 'text-teal-700'
+      },
+      {
+        id: 3,
+        category: 'Tauhid',
+        title: 'Kalimat Tauhid (Tahlil Panjang)',
+        target: 3,
+        arabic: 'لَا إِلٰهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِيْ وَيُمِيْتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرٌ',
+        latin: "Lā ilāha illallāhu waḥdahū lā syarīka lah, lahul-mulku wa lahul-ḥamdu yuḥyī wa yumītu wa huwa 'alā kulli syai'in qadīr.",
+        meaning: 'Tiada Tuhan selain Allah Yang Maha Esa, tiada sekutu bagi-Nya. Milik-Nya segala kerajaan dan bagi-Nya segala puji. Dialah yang menghidupkan dan mematikan, dan Dia Maha Kuasa atas segala sesuatu.',
+        note: 'Dibaca 3 kali pada urutan ini.',
+        gradient: 'from-sky-500 via-blue-600 to-indigo-700',
+        accentHex: '#2563eb',
+        softBg: 'bg-blue-50',
+        softBorder: 'border-blue-200',
+        softText: 'text-blue-700'
+      },
+      {
+        id: 4,
+        category: 'Doa',
+        title: 'Perlindungan dari Api Neraka',
+        target: 3,
+        arabic: 'اَللّٰهُمَّ أَجِرْنَا مِنَ النَّارِ',
+        latin: 'Allāhumma ajirnā minan-nār.',
+        meaning: 'Ya Allah, lindungilah kami dari api neraka.',
+        note: 'Dibaca 3 kali sebagai penutup bagian halaman pertama pada teks asli.',
+        gradient: 'from-rose-500 via-pink-600 to-fuchsia-700',
+        accentHex: '#e11d48',
+        softBg: 'bg-rose-50',
+        softBorder: 'border-rose-200',
+        softText: 'text-rose-700'
+      },
+      {
+        id: 5,
+        category: 'Doa',
+        title: 'Doa Salam (Keselamatan)',
+        target: 1,
+        arabic: 'اَللّٰهُمَّ أَنْتَ السَّلَامُ، وَمِنْكَ السَّلَامُ، وَإِلَيْكَ يَعُوْدُ السَّلَامُ فَحَيِّنَا رَبَّنَا بِالسَّلَامِ وَأَدْخِلْنَا الْجَنَّةَ دَارَ السَّلَامِ تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ، إِلٰهَنَا يَا رَبَّنَا أَنْتَ مَوْلَانَا',
+        latin: "Allāhumma antas-salām, wa minkas-salām, wa ilaika ya'ūdus-salām, faḥayyinā rabbanā bis-salām wa adkhilnal-jannata dāras-salām, tabārakta rabbanā wa ta'ālaita yā żal-jalāli wal-ikrām. Ilāhanā yā rabbanā anta maulānā.",
+        meaning: 'Ya Allah, Engkaulah Sang Pemberi keselamatan, dari-Mu keselamatan berasal, dan kepada-Mu keselamatan kembali. Hidupkanlah kami wahai Tuhan kami dengan keselamatan dan masukkanlah kami ke dalam surga negeri keselamatan. Maha Suci Engkau wahai Tuhan kami dan Maha Tinggi, wahai Pemilik keagungan dan kemuliaan. Wahai Tuhan kami, Engkaulah pelindung kami.',
+        note: 'Pembuka bagian kedua yang langsung mengantarkan ke bacaan tasbih 33×.',
+        gradient: 'from-indigo-500 via-violet-600 to-purple-700',
+        accentHex: '#7c3aed',
+        softBg: 'bg-violet-50',
+        softBorder: 'border-violet-200',
+        softText: 'text-violet-700'
+      },
+      {
+        id: 6,
+        category: 'Tasbih',
+        title: 'Tasbih',
+        target: 33,
+        arabic: 'سُبْحَانَ اللهِ',
+        latin: 'Subḥānallāh',
+        meaning: 'Maha Suci Allah.',
+        note: 'Ketuk tombol hitung (atau tekan Enter) sebanyak 33 kali.',
+        gradient: 'from-amber-400 via-amber-500 to-orange-600',
+        accentHex: '#d97706',
+        softBg: 'bg-amber-50',
+        softBorder: 'border-amber-200',
+        softText: 'text-amber-700'
+      },
+      {
+        id: 7,
+        category: 'Tasbih',
+        title: 'Tahmid',
+        target: 33,
+        arabic: 'اَلْحَمْدُ لِلّٰهِ',
+        latin: 'Alḥamdulillāh',
+        meaning: 'Segala puji bagi Allah.',
+        note: 'Ketuk tombol hitung sebanyak 33 kali sebagai ungkapan syukur.',
+        gradient: 'from-lime-500 via-green-600 to-emerald-700',
+        accentHex: '#16a34a',
+        softBg: 'bg-green-50',
+        softBorder: 'border-green-200',
+        softText: 'text-green-700'
+      },
+      {
+        id: 8,
+        category: 'Tasbih',
+        title: 'Takbir',
+        target: 33,
+        arabic: 'اَللهُ أَكْبَرُ',
+        latin: 'Allāhu Akbar',
+        meaning: 'Allah Maha Besar.',
+        note: 'Ketuk tombol hitung sebanyak 33 kali untuk melengkapi rangkaian 99 bacaan.',
+        gradient: 'from-orange-500 via-red-500 to-rose-600',
+        accentHex: '#ea580c',
+        softBg: 'bg-orange-50',
+        softBorder: 'border-orange-200',
+        softText: 'text-orange-700'
+      },
+      {
+        id: 9,
+        category: 'Tauhid',
+        title: 'Penyempurna & Hauqalah',
+        target: 1,
+        arabic: 'لَا إِلٰهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِيْ وَيُمِيْتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرٌ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ الْعَلِيِّ الْعَظِيْمِ',
+        latin: "Lā ilāha illallāhu waḥdahū lā syarīka lah, lahul-mulku wa lahul-ḥamdu yuḥyī wa yumītu wa huwa 'alā kulli syai'in qadīr, wa lā ḥaula wa lā quwwata illā billāhil-'aliyyil-'aẓīm.",
+        meaning: 'Tiada Tuhan selain Allah Yang Maha Esa, tiada sekutu bagi-Nya. Milik-Nya segala kerajaan dan bagi-Nya segala puji. Dialah yang menghidupkan dan mematikan, dan Dia Maha Kuasa atas segala sesuatu. Tiada daya dan tiada upaya melainkan dengan pertolongan Allah Yang Maha Tinggi lagi Maha Agung.',
+        note: 'Penggenap setelah Tasbih, Tahmid, dan Takbir masing-masing 33 kali.',
+        gradient: 'from-cyan-500 via-teal-600 to-emerald-700',
+        accentHex: '#0891b2',
+        softBg: 'bg-cyan-50',
+        softBorder: 'border-cyan-200',
+        softText: 'text-cyan-700'
+      },
+      {
+        id: 10,
+        category: 'Istighfar',
+        title: 'Istighfar Ringkas',
+        target: 3,
+        arabic: 'أَسْتَغْفِرُ اللهَ الْعَظِيْمَ',
+        latin: "Astaghfirullāhal-'aẓīm",
+        meaning: 'Aku memohon ampun kepada Allah Yang Maha Agung.',
+        note: 'Dibaca 3 kali sebelum memasuki bacaan Afḍalu Dzikri.',
+        gradient: 'from-emerald-600 via-teal-600 to-slate-700',
+        accentHex: '#0f766e',
+        softBg: 'bg-teal-50',
+        softBorder: 'border-teal-200',
+        softText: 'text-teal-700'
+      },
+      {
+        id: 11,
+        category: 'Tauhid',
+        title: 'Afdhalu Dzikri',
+        target: 1,
+        arabic: 'أَفْضَلُ ذِكْرٍ فَاعْلَمْ أَنَّهُ',
+        latin: "Afḍalu żikrin fa'lam annahū...",
+        meaning: 'Ketahuilah bahwa sebaik-baik dzikir adalah...',
+        note: 'Kalimat pengantar menuju bacaan tahlil (Lā ilāha illallāh).',
+        gradient: 'from-purple-500 via-fuchsia-600 to-pink-600',
+        accentHex: '#9333ea',
+        softBg: 'bg-purple-50',
+        softBorder: 'border-purple-200',
+        softText: 'text-purple-700'
+      },
+      {
+        id: 12,
+        category: 'Tauhid',
+        title: 'Tahlil',
+        target: 3,
+        arabic: 'لَا إِلٰهَ إِلَّا اللهُ',
+        latin: 'Lā ilāha illallāh',
+        meaning: 'Tiada Tuhan selain Allah.',
+        note: 'Dibaca 3 kali dengan penuh penghayatan.',
+        gradient: 'from-blue-500 via-indigo-600 to-violet-700',
+        accentHex: '#4f46e5',
+        softBg: 'bg-indigo-50',
+        softBorder: 'border-indigo-200',
+        softText: 'text-indigo-700'
+      },
+      {
+        id: 13,
+        category: 'Tauhid',
+        title: 'Penutup Kalimat Tauhid',
+        target: 1,
+        arabic: 'لَا إِلٰهَ إِلَّا اللهُ مُحَمَّدٌ رَسُوْلُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ',
+        latin: "Lā ilāha illallāhu Muḥammadur-rasūlullāhi ṣallallāhu 'alaihi wa sallam.",
+        meaning: 'Tiada Tuhan selain Allah, Muhammad adalah utusan Allah, semoga shalawat dan salam tercurah kepada beliau.',
+        note: 'Menyempurnakan rangkaian tahlil sebelum berdoa.',
+        gradient: 'from-yellow-500 via-amber-600 to-orange-700',
+        accentHex: '#b45309',
+        softBg: 'bg-amber-50',
+        softBorder: 'border-amber-200',
+        softText: 'text-amber-800'
+      },
+      {
+        id: 14,
+        category: 'Doa',
+        title: 'Doa Penutup',
+        target: 1,
+        arabic: 'دُعَاءٌ',
+        latin: "Du'ā'",
+        meaning: 'Silakan angkat tangan dan panjatkan doa terbaik sesuai hajat masing-masing.',
+        note: 'Tandai selesai setelah Anda menutup rangkaian dzikir dengan doa.',
+        gradient: 'from-pink-500 via-rose-500 to-orange-500',
+        accentHex: '#db2777',
+        softBg: 'bg-pink-50',
+        softBorder: 'border-pink-200',
+        softText: 'text-pink-700'
+      }
+    ];
+
+    const STORAGE_KEY = 'dzikir_sholat_flashcard_v3';
+    const FONT_SIZES = [
+      { label: 'Kecil', cls: 'text-2xl sm:text-3xl' },
+      { label: 'Sedang', cls: 'text-3xl sm:text-4xl' },
+      { label: 'Besar', cls: 'text-4xl sm:text-[2.65rem]' },
+      { label: 'Sangat Besar', cls: 'text-[2.45rem] sm:text-5xl' }
+    ];
+
+    const ONE_MIN_SECONDS = 60;
+    const THREE_MIN_SECONDS = 180;
+
+    let state = {
+      currentIndex: 0,
+      isFlipped: false,
+      mode: 'flashcard',
+      filterCategory: 'Semua',
+      showInlineHelper: true,
+      fontSizeIndex: 1,
+      soundEnabled: true,
+      counts: {},
+      celebratedAll: false,
+      elapsedSeconds: 0,
+      timerRunning: false,
+      sessionStarted: false,
+      lastActivityAt: Date.now(),
+      oneMinWarningShown: false,
+      threeMinExitShown: false
+    };
+
+    let audioCtx = null;
+    let toastTimer = null;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const saved = JSON.parse(raw);
+          if (saved && typeof saved === 'object') {
+            state.counts = saved.counts || {};
+            if (typeof saved.showInlineHelper === 'boolean') state.showInlineHelper = saved.showInlineHelper;
+            if (typeof saved.fontSizeIndex === 'number') state.fontSizeIndex = Math.max(0, Math.min(FONT_SIZES.length - 1, saved.fontSizeIndex));
+            if (typeof saved.soundEnabled === 'boolean') state.soundEnabled = saved.soundEnabled;
+          }
+        }
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          counts: state.counts,
+          showInlineHelper: state.showInlineHelper,
+          fontSizeIndex: state.fontSizeIndex,
+          soundEnabled: state.soundEnabled
+        }));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    function formatDuration(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function markActivity() {
+      state.lastActivityAt = Date.now();
+      state.oneMinWarningShown = false;
+    }
+
+    function updateTimerUI() {
+      const display = document.getElementById('timerDisplay');
+      const pill = document.getElementById('timerStatusPill');
+      const label = document.getElementById('timerToggleLabel');
+      const icon = document.getElementById('timerToggleIcon');
+
+      if (display) display.textContent = formatDuration(state.elapsedSeconds);
+      if (label) label.textContent = state.timerRunning ? 'Jeda Timer' : (state.elapsedSeconds > 0 ? 'Lanjutkan' : 'Mulai Timer');
+      if (icon) icon.setAttribute('data-lucide', state.timerRunning ? 'pause' : 'play');
+
+      if (pill) {
+        if (state.timerRunning) {
+          pill.textContent = 'Sedang berlangsung';
+          pill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
+        } else if (state.elapsedSeconds > 0) {
+          pill.textContent = 'Dijeda';
+          pill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200';
+        } else {
+          pill.textContent = 'Siap mulai';
+          pill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500 border border-slate-200';
+        }
+      }
+      if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function isAnyModalOpen() {
+      return ['idleOneMinModal', 'exitThreeMinModal', 'resetModal'].some((id) => {
+        const el = document.getElementById(id);
+        return el && !el.classList.contains('hidden');
+      });
+    }
+
+    function startTimer(fromUserAction = false) {
+      if (fromUserAction) markActivity();
+      if (state.timerRunning) return;
+      state.timerRunning = true;
+      state.sessionStarted = true;
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (!state.timerRunning) return;
+        state.elapsedSeconds += 1;
+        updateTimerUI();
+
+        const { doneCards, totalCards } = getCompletedStats();
+        const idleSeconds = Math.floor((Date.now() - state.lastActivityAt) / 1000);
+        if (
+          doneCards < totalCards &&
+          idleSeconds >= ONE_MIN_SECONDS &&
+          !state.oneMinWarningShown &&
+          !isAnyModalOpen()
+        ) {
+          state.oneMinWarningShown = true;
+          playClickSound(true);
+          openModal('idleOneMinModal');
+        }
+      }, 1000);
+      updateTimerUI();
+    }
+
+    function pauseTimer() {
+      state.timerRunning = false;
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      updateTimerUI();
+    }
+
+    function triggerThreeMinExitModal() {
+      const { doneCards, totalCards } = getCompletedStats();
+      if (state.elapsedSeconds >= THREE_MIN_SECONDS && doneCards < totalCards && !state.threeMinExitShown) {
+        state.threeMinExitShown = true;
+        pauseTimer();
+        const note = document.getElementById('exitTimerNote');
+        if (note) {
+          note.textContent = `Timer mencatat ${formatDuration(state.elapsedSeconds)} (${doneCards}/${totalCards} kartu selesai). Luangkan sedikit waktu lagi untuk menyempurnakan doamu.`;
+        }
+        playClickSound(true);
+        openModal('exitThreeMinModal');
+      }
+    }
+
+    function playClickSound(isComplete) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = isComplete ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(isComplete ? 660 : 520, now);
+        osc.frequency.exponentialRampToValueAtTime(isComplete ? 880 : 320, now + (isComplete ? 0.14 : 0.055));
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + (isComplete ? 0.2 : 0.07));
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + (isComplete ? 0.22 : 0.08));
+      } catch (e) {
+        // Audio optional
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toastText');
+      if (!toast || !text) return;
+      text.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    function fireConfetti(gentle) {
+      if (typeof confetti !== 'function') return;
+      confetti({
+        particleCount: gentle ? 35 : 95,
+        spread: gentle ? 55 : 85,
+        origin: { y: 0.65 },
+        colors: ['#10b981', '#f59e0b', '#6366f1', '#ec4899', '#06b6d4']
+      });
+    }
+
+    function getCount(card) {
+      return state.counts[card.id] || 0;
+    }
+
+    function isCardDone(card) {
+      return getCount(card) >= card.target;
+    }
+
+    function getCompletedStats() {
+      let doneCards = 0;
+      let totalTaps = 0;
+      for (const card of DZIKIR_CARDS) {
+        const c = getCount(card);
+        totalTaps += c;
+        if (c >= card.target) doneCards++;
+      }
+      return { doneCards, totalTaps, totalCards: DZIKIR_CARDS.length };
+    }
+
+    function updateProgressBar() {
+      const { doneCards, totalTaps, totalCards } = getCompletedStats();
+      const pct = Math.round((doneCards / totalCards) * 100);
+      document.getElementById('progressLabel').textContent = `${doneCards} dari ${totalCards} kartu selesai`;
+      document.getElementById('totalTapBadge').textContent = `${totalTaps} ketukan`;
+      document.getElementById('progressPercent').textContent = `${pct}%`;
+      document.getElementById('overallProgressBar').style.width = `${pct}%`;
+
+      if (doneCards === totalCards && !state.celebratedAll) {
+        state.celebratedAll = true;
+        pauseTimer();
+        fireConfetti(false);
+        showToast(`MasyaAllah, seluruh dzikir selesai dalam ${formatDuration(state.elapsedSeconds)}!`);
+      } else if (doneCards < totalCards) {
+        state.celebratedAll = false;
+      }
+    }
+
+    function renderDots() {
+      const container = document.getElementById('cardDots');
+      container.innerHTML = '';
+      DZIKIR_CARDS.forEach((card, idx) => {
+        const active = idx === state.currentIndex;
+        const done = isCardDone(card);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.title = `${card.id}. ${card.title}`;
+        btn.className = `shrink-0 h-8 min-w-[2rem] px-2 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1 border ${
+          active
+            ? 'bg-slate-900 text-white border-slate-900 shadow-md scale-105'
+            : done
+              ? 'bg-emerald-100 text-emerald-800 border-emerald-200 hover:bg-emerald-200'
+              : 'bg-white/80 text-slate-600 border-slate-200 hover:bg-white'
+        }`;
+        btn.innerHTML = done && !active
+          ? `<span>${card.id}</span><span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>`
+          : `<span>${card.id}</span>`;
+        btn.addEventListener('click', () => {
+          markActivity();
+          state.currentIndex = idx;
+          state.isFlipped = false;
+          render();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderFlashcard() {
+      const card = DZIKIR_CARDS[state.currentIndex];
+      const count = getCount(card);
+      const done = count >= card.target;
+      const numStr = String(card.id).padStart(2, '0');
+      const totalStr = String(DZIKIR_CARDS.length).padStart(2, '0');
+
+      const flipInner = document.getElementById('flipInner');
+      flipInner.classList.toggle('is-flipped', state.isFlipped);
+
+      const front = document.getElementById('cardFront');
+      front.className = `flip-face w-full min-h-[395px] sm:min-h-[435px] rounded-3xl p-6 sm:p-8 text-white shadow-2xl relative overflow-hidden flex flex-col justify-between transition-all duration-300 bg-gradient-to-br ${card.gradient}`;
+
+      document.getElementById('frontNumberBadge').textContent = `Kartu ${numStr} / ${totalStr}`;
+      document.getElementById('frontCategory').textContent = card.category;
+      document.getElementById('frontTitle').textContent = card.title;
+
+      const arabicEl = document.getElementById('frontArabic');
+      arabicEl.textContent = card.arabic;
+      arabicEl.className = `arabic-text font-bold drop-shadow-sm w-full px-1 ${FONT_SIZES[state.fontSizeIndex].cls}`;
+
+      const helper = document.getElementById('frontInlineHelper');
+      helper.classList.toggle('hidden', !state.showInlineHelper);
+      document.getElementById('frontLatinInline').textContent = card.latin;
+      document.getElementById('frontMeaningInline').textContent = `“${card.meaning}”`;
+      document.getElementById('latinToggleLabel').textContent = state.showInlineHelper
+        ? 'Sembunyikan Latin & Arti'
+        : 'Tampilkan Latin & Arti';
+
+      document.getElementById('frontTargetText').textContent = card.target === 1 ? 'Dibaca 1×' : `Dibaca ${card.target}×`;
+      const doneBadge = document.getElementById('frontDoneBadge');
+      doneBadge.classList.toggle('hidden', !done);
+      doneBadge.classList.toggle('inline-flex', done);
+
+      const counterBtn = document.getElementById('btnTapCounter');
+      counterBtn.style.color = card.accentHex;
+      const circumference = 2 * Math.PI * 9.5;
+      const ratio = Math.min(1, card.target > 0 ? count / card.target : 1);
+      const ring = document.getElementById('counterRing');
+      ring.style.strokeDasharray = circumference.toFixed(2);
+      ring.style.strokeDashoffset = (circumference * (1 - ratio)).toFixed(2);
+      document.getElementById('counterText').textContent = done
+        ? `Selesai (${count}/${card.target})`
+        : `Hitung ${count} / ${card.target}`;
+
+      const backBadge = document.getElementById('backNumberBadge');
+      backBadge.textContent = `Kartu ${numStr} / ${totalStr}`;
+      backBadge.style.backgroundColor = card.accentHex;
+      document.getElementById('backTitle').textContent = card.title;
+      document.getElementById('backLatin').textContent = card.latin;
+      document.getElementById('backMeaning').textContent = card.meaning;
+
+      const meaningBox = document.getElementById('backMeaningBox');
+      meaningBox.className = `rounded-2xl p-4 border ${card.softBg} ${card.softBorder}`;
+      const meaningLabel = document.getElementById('backMeaningLabel');
+      meaningLabel.className = `text-[11px] font-bold uppercase tracking-wider mb-1.5 ${card.softText}`;
+
+      document.getElementById('backNote').textContent = card.note;
+      document.getElementById('backTargetInfo').textContent = `Jumlah bacaan: ${card.target}× • Saat ini: ${count}/${card.target}`;
+
+      document.getElementById('btnPrev').disabled = state.currentIndex === 0;
+      document.getElementById('btnNext').disabled = state.currentIndex === DZIKIR_CARDS.length - 1;
+      document.getElementById('markDoneLabel').textContent = done ? 'Sudah Selesai' : 'Tandai Selesai';
+
+      renderDots();
+    }
+
+    function renderFilterPills() {
+      const categories = ['Semua', 'Istighfar', 'Tauhid', 'Doa', 'Tasbih'];
+      const wrap = document.getElementById('filterPills');
+      wrap.innerHTML = '';
+      categories.forEach((cat) => {
+        const active = state.filterCategory === cat;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = cat;
+        btn.className = `px-3 py-1 rounded-full text-xs font-bold transition border ${
+          active
+            ? 'bg-slate-900 text-white border-slate-900'
+            : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+        }`;
+        btn.addEventListener('click', () => {
+          state.filterCategory = cat;
+          renderGrid();
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderGrid() {
+      renderFilterPills();
+      const grid = document.getElementById('cardsGrid');
+      grid.innerHTML = '';
+      const filtered = state.filterCategory === 'Semua'
+        ? DZIKIR_CARDS
+        : DZIKIR_CARDS.filter((c) => c.category === state.filterCategory);
+
+      filtered.forEach((card) => {
+        const realIdx = DZIKIR_CARDS.findIndex((x) => x.id === card.id);
+        const count = getCount(card);
+        const done = count >= card.target;
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.className = `text-left rounded-3xl p-5 text-white bg-gradient-to-br ${card.gradient} shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition relative overflow-hidden flex flex-col justify-between min-h-[195px]`;
+        el.innerHTML = `
+          <div class="pattern-overlay absolute inset-0 pointer-events-none opacity-60"></div>
+          <div class="relative z-10 flex items-center justify-between gap-2 w-full mb-3">
+            <span class="px-2 py-0.5 rounded-full bg-white/25 text-[10px] font-extrabold uppercase">${String(card.id).padStart(2, '0')} • ${card.category}</span>
+            <span class="px-2.5 py-0.5 rounded-full ${done ? 'bg-white text-emerald-700' : 'bg-black/20 text-white'} text-[11px] font-extrabold">
+              ${done ? '✓ Selesai' : `${count}/${card.target}×`}
+            </span>
+          </div>
+          <div class="relative z-10 w-full">
+            <h3 class="font-extrabold text-sm text-white/95 mb-2">${card.title}</h3>
+            <p class="arabic-text text-xl font-bold leading-loose line-clamp-2 text-right">${card.arabic}</p>
+          </div>
+          <div class="relative z-10 mt-3 pt-2.5 border-t border-white/20 flex items-center justify-between text-[11px] text-white/85 w-full">
+            <span class="truncate pr-2 italic">${card.latin}</span>
+            <span class="shrink-0 font-bold">Buka →</span>
+          </div>
+        `;
+        el.addEventListener('click', () => {
+          markActivity();
+          state.currentIndex = realIdx;
+          state.isFlipped = false;
+          state.mode = 'flashcard';
+          render();
+        });
+        grid.appendChild(el);
+      });
+    }
+
+    function renderModeUI() {
+      const isFlash = state.mode === 'flashcard';
+      document.getElementById('flashcardView').classList.toggle('hidden', !isFlash);
+      document.getElementById('flashcardToolbar').classList.toggle('hidden', !isFlash);
+      document.getElementById('gridView').classList.toggle('hidden', isFlash);
+
+      const btnFlash = document.getElementById('btnModeFlashcard');
+      const btnGrid = document.getElementById('btnModeGrid');
+      if (isFlash) {
+        btnFlash.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-slate-900 text-white shadow-sm';
+        btnGrid.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900';
+      } else {
+        btnGrid.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-slate-900 text-white shadow-sm';
+        btnFlash.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900';
+      }
+
+      const soundIcon = document.getElementById('soundIcon');
+      soundIcon.setAttribute('data-lucide', state.soundEnabled ? 'volume-2' : 'volume-x');
+      if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+    }
+
+    function render() {
+      renderModeUI();
+      updateTimerUI();
+      updateProgressBar();
+      if (state.mode === 'flashcard') {
+        renderFlashcard();
+      } else {
+        renderGrid();
+      }
+      if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+    }
+
+    function incrementCurrentCard() {
+      markActivity();
+      if (!state.timerRunning) startTimer(true);
+
+      const card = DZIKIR_CARDS[state.currentIndex];
+      const prev = getCount(card);
+      const next = prev + 1;
+      state.counts[card.id] = next;
+      const justFinished = prev < card.target && next >= card.target;
+      playClickSound(justFinished);
+      saveState();
+
+      const btn = document.getElementById('btnTapCounter');
+      btn.classList.remove('counter-pop');
+      void btn.offsetWidth;
+      btn.classList.add('counter-pop');
+
+      if (justFinished) {
+        if (card.target >= 33) fireConfetti(true);
+        showToast(`Alhamdulillah! ${card.title} selesai (${card.target}×)`);
+      }
+
+      render();
+    }
+
+    function markCurrentDone() {
+      markActivity();
+      const card = DZIKIR_CARDS[state.currentIndex];
+      if (isCardDone(card)) {
+        state.counts[card.id] = 0;
+        showToast(`Hitungan ${card.title} direset`);
+      } else {
+        if (!state.timerRunning) startTimer(true);
+        state.counts[card.id] = card.target;
+        playClickSound(true);
+        if (card.target >= 33) fireConfetti(true);
+        showToast(`Alhamdulillah! ${card.title} selesai`);
+      }
+      saveState();
+      render();
+    }
+
+    function bindEvents() {
+      document.getElementById('btnModeFlashcard').addEventListener('click', () => {
+        state.mode = 'flashcard';
+        render();
+      });
+      document.getElementById('btnModeGrid').addEventListener('click', () => {
+        state.mode = 'grid';
+        render();
+      });
+
+      document.getElementById('btnSoundToggle').addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        saveState();
+        renderModeUI();
+        showToast(state.soundEnabled ? 'Suara ketukan aktif' : 'Suara dimatikan');
+      });
+
+      document.getElementById('btnTimerToggle').addEventListener('click', () => {
+        if (state.timerRunning) {
+          pauseTimer();
+          showToast('Timer dijeda');
+        } else {
+          startTimer(true);
+          showToast('Timer dzikir berjalan');
+        }
+      });
+
+      document.getElementById('btnExitDzikir').addEventListener('click', () => {
+        const { doneCards, totalCards } = getCompletedStats();
+        if (state.elapsedSeconds >= THREE_MIN_SECONDS && doneCards < totalCards) {
+          const note = document.getElementById('exitTimerNote');
+          if (note) {
+            note.textContent = `Timer mencatat ${formatDuration(state.elapsedSeconds)} (${doneCards}/${totalCards} kartu selesai). Luangkan sedikit waktu lagi untuk menyempurnakan doamu.`;
+          }
+          pauseTimer();
+          state.threeMinExitShown = true;
+          openModal('exitThreeMinModal');
+        } else {
+          pauseTimer();
+          showToast(`Sesi dijeda pada ${formatDuration(state.elapsedSeconds)}`);
+        }
+      });
+
+      document.getElementById('btnToggleShowLatin').addEventListener('click', () => {
+        state.showInlineHelper = !state.showInlineHelper;
+        saveState();
+        renderFlashcard();
+      });
+
+      document.getElementById('btnFontDown').addEventListener('click', () => {
+        if (state.fontSizeIndex > 0) {
+          state.fontSizeIndex--;
+          saveState();
+          renderFlashcard();
+        }
+      });
+      document.getElementById('btnFontUp').addEventListener('click', () => {
+        if (state.fontSizeIndex < FONT_SIZES.length - 1) {
+          state.fontSizeIndex++;
+          saveState();
+          renderFlashcard();
+        }
+      });
+
+      document.getElementById('btnFlipToBack').addEventListener('click', () => {
+        markActivity();
+        state.isFlipped = true;
+        renderFlashcard();
+      });
+      document.getElementById('btnFlipToFront').addEventListener('click', () => {
+        markActivity();
+        state.isFlipped = false;
+        renderFlashcard();
+      });
+
+      document.getElementById('btnTapCounter').addEventListener('click', incrementCurrentCard);
+      document.getElementById('btnResetCard').addEventListener('click', () => {
+        markActivity();
+        const card = DZIKIR_CARDS[state.currentIndex];
+        state.counts[card.id] = 0;
+        saveState();
+        showToast(`Hitungan ${card.title} dikembalikan ke 0`);
+        render();
+      });
+
+      document.getElementById('btnMarkDone').addEventListener('click', markCurrentDone);
+
+      document.getElementById('btnPrev').addEventListener('click', () => {
+        markActivity();
+        if (state.currentIndex > 0) {
+          state.currentIndex--;
+          state.isFlipped = false;
+          render();
+        }
+      });
+      document.getElementById('btnNext').addEventListener('click', () => {
+        markActivity();
+        if (state.currentIndex < DZIKIR_CARDS.length - 1) {
+          state.currentIndex++;
+          state.isFlipped = false;
+          render();
+        }
+      });
+
+      document.getElementById('btnResumeFromOneMin').addEventListener('click', () => {
+        markActivity();
+        closeModal('idleOneMinModal');
+        showToast('Selamat melanjutkan dzikir dengan tenang');
+      });
+
+      document.getElementById('btnStayThreeMin').addEventListener('click', () => {
+        markActivity();
+        state.threeMinExitShown = false;
+        closeModal('exitThreeMinModal');
+        startTimer(true);
+        showToast('Semoga Allah kabulkan setiap doamu');
+      });
+      document.getElementById('btnConfirmLeaveThreeMin').addEventListener('click', () => {
+        closeModal('exitThreeMinModal');
+        pauseTimer();
+      });
+
+      document.getElementById('btnResetAll').addEventListener('click', () => {
+        openModal('resetModal');
+      });
+      document.getElementById('btnCancelReset').addEventListener('click', () => {
+        closeModal('resetModal');
+      });
+      document.getElementById('resetModal').addEventListener('click', (e) => {
+        if (e.target.id === 'resetModal') closeModal('resetModal');
+      });
+      document.getElementById('btnConfirmReset').addEventListener('click', () => {
+        pauseTimer();
+        state.counts = {};
+        state.elapsedSeconds = 0;
+        state.sessionStarted = false;
+        state.celebratedAll = false;
+        state.oneMinWarningShown = false;
+        state.threeMinExitShown = false;
+        state.currentIndex = 0;
+        state.isFlipped = false;
+        markActivity();
+        saveState();
+        closeModal('resetModal');
+        showToast('Hitungan & timer berhasil direset');
+        render();
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') {
+          triggerThreeMinExitModal();
+        } else if (document.visibilityState === 'visible') {
+          if (state.threeMinExitShown) {
+            const modal = document.getElementById('exitThreeMinModal');
+            if (modal && modal.classList.contains('hidden')) openModal('exitThreeMinModal');
+          }
+        }
+      });
+      document.addEventListener('mouseleave', (e) => {
+        if (e.clientY <= 0) {
+          triggerThreeMinExitModal();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (state.mode !== 'flashcard') return;
+        if (isAnyModalOpen()) return;
+        if (e.key === 'ArrowRight') {
+          markActivity();
+          if (state.currentIndex < DZIKIR_CARDS.length - 1) {
+            state.currentIndex++;
+            state.isFlipped = false;
+            render();
+          }
+        } else if (e.key === 'ArrowLeft') {
+          markActivity();
+          if (state.currentIndex > 0) {
+            state.currentIndex--;
+            state.isFlipped = false;
+            render();
+          }
+        } else if (e.key === ' ') {
+          e.preventDefault();
+          markActivity();
+          state.isFlipped = !state.isFlipped;
+          renderFlashcard();
+        } else if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') {
+          e.preventDefault();
+          incrementCurrentCard();
+        }
+      });
+    }
+
+    loadState();
+    bindEvents();
+    render();
+  </script>
+</body>
