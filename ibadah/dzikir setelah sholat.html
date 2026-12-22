@@ -268,6 +268,16 @@
         </div>
       </div>
 
+      <!-- Quick Preview Strip for Testing 3 Warning Tiers -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-slate-500">
+        <span class="font-medium">Pratinjau peringatan (navy glow):</span>
+        <div class="flex items-center gap-1.5">
+          <button id="btnPreviewT1" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition">&le; 1 mnt</button>
+          <button id="btnPreviewT2" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition">1–3 mnt</button>
+          <button id="btnPreviewT3" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition">&gt; 3 mnt</button>
+        </div>
+      </div>
+
       <!-- Progress Bar -->
       <div class="border-t border-slate-100 pt-3">
         <div class="flex items-center justify-between gap-2 text-xs font-semibold mb-2">
@@ -529,73 +539,39 @@
       </div>
     </div>
 
-    <!-- 1-Minute Inactivity Warning Modal (NAVY GLOW GLASSCARD) -->
+    <!-- Dynamic 3-Tier Reflection Warning Modal (NAVY GLOW GLASSCARD) -->
     <div
-      id="idleOneMinModal"
-      class="fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-md hidden items-center justify-center p-4"
-    >
-      <div class="modal-animate navy-glow-glasscard rounded-3xl p-7 max-w-md w-full text-center relative overflow-hidden">
-        <div class="pattern-gold absolute inset-0 pointer-events-none opacity-75"></div>
-        <div class="absolute -top-20 -right-16 w-48 h-48 rounded-full bg-blue-500/25 blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-20 -left-16 w-48 h-48 rounded-full bg-amber-400/20 blur-3xl pointer-events-none"></div>
-        <div class="relative z-10">
-          <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-400/15 border border-amber-300/45 text-gold flex items-center justify-center mb-4">
-            <i data-lucide="hourglass" class="w-8 h-8"></i>
-          </div>
-          <span class="inline-block px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/40 text-gold text-[11px] font-extrabold uppercase tracking-wider mb-3">
-            Pengingat 1 Menit
-          </span>
-          <h3 class="text-xl sm:text-2xl font-extrabold text-ivory leading-snug mb-3">
-            “Baru 1 menit, buru-buru banget sih mau kemana?”
-          </h3>
-          <p class="text-xs sm:text-sm text-ivory-muted mb-6 leading-relaxed">
-            Sejenak saja untuk menenangkan hati setelah sholat. Yuk lanjutkan bacaan dzikirmu perlahan.
-          </p>
-          <button
-            id="btnResumeFromOneMin"
-            type="button"
-            class="w-full py-3 rounded-2xl gold-gradient-btn font-extrabold text-sm transition flex items-center justify-center gap-2"
-          >
-            <i data-lucide="heart" class="w-4 h-4"></i>
-            <span>Lanjutkan Dzikir</span>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- 3-Minute Exit Reflection Modal (NAVY GLOW GLASSCARD) -->
-    <div
-      id="exitThreeMinModal"
-      class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-md hidden items-center justify-center p-4"
+      id="reflectionModal"
+      class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-md hidden items-center justify-center p-4"
     >
       <div class="modal-animate navy-glow-glasscard rounded-3xl p-7 max-w-md w-full text-center relative overflow-hidden">
         <div class="pattern-gold absolute inset-0 pointer-events-none opacity-80"></div>
         <div class="absolute -top-24 -right-14 w-56 h-56 rounded-full bg-blue-500/30 blur-3xl pointer-events-none"></div>
         <div class="absolute -bottom-24 -left-14 w-56 h-56 rounded-full bg-amber-400/25 blur-3xl pointer-events-none"></div>
         <div class="relative z-10">
-          <div class="w-16 h-16 mx-auto rounded-2xl gold-gradient-btn flex items-center justify-center mb-4">
-            <i data-lucide="sparkles" class="w-8 h-8"></i>
+          <div id="reflectionIconWrap" class="w-16 h-16 mx-auto rounded-2xl bg-amber-400/15 border border-amber-300/45 text-gold flex items-center justify-center mb-4">
+            <i id="reflectionIcon" data-lucide="hourglass" class="w-8 h-8"></i>
           </div>
-          <span class="inline-block px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/45 text-gold text-[11px] font-extrabold uppercase tracking-wider mb-3">
-            Refleksi 3 Menit
+          <span id="reflectionBadge" class="inline-block px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/45 text-gold text-[11px] font-extrabold uppercase tracking-wider mb-3">
+            Pengingat Dzikir
           </span>
-          <h3 class="text-xl sm:text-2xl font-extrabold text-ivory leading-snug mb-3">
-            “Cuma 3 menit, permintaanmu beribu-ribu tapi doamu terburu-buru”
+          <h3 id="reflectionQuote" class="text-xl sm:text-2xl font-extrabold text-ivory leading-snug mb-3">
+            “Baru 1 menit berlalu, buru-buru banget sih mau kemana”
           </h3>
-          <p id="exitTimerNote" class="text-xs sm:text-sm text-ivory-muted mb-6 leading-relaxed">
-            Luangkan sedikit waktu lagi untuk menyempurnakan dzikir dan doamu dengan penuh harap.
+          <p id="reflectionSubtext" class="text-xs sm:text-sm text-ivory-muted mb-6 leading-relaxed">
+            Sejenak saja untuk menenangkan hati setelah sholat. Yuk lanjutkan bacaan dzikirmu perlahan.
           </p>
           <div class="flex flex-col sm:flex-row items-center gap-2.5">
             <button
-              id="btnStayThreeMin"
+              id="btnReflectionStay"
               type="button"
               class="w-full py-3 rounded-2xl gold-gradient-btn font-extrabold text-sm transition flex items-center justify-center gap-2"
             >
-              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-              <span>Tetap Berdzikir</span>
+              <i data-lucide="heart" class="w-4 h-4"></i>
+              <span>Lanjutkan Dzikir</span>
             </button>
             <button
-              id="btnConfirmLeaveThreeMin"
+              id="btnReflectionClose"
               type="button"
               class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-amber-300/30 text-ivory font-bold text-sm transition"
             >
@@ -875,8 +851,10 @@
       timerRunning: false,
       sessionStarted: false,
       lastActivityAt: Date.now(),
-      oneMinWarningShown: false,
-      threeMinExitShown: false
+      lastWarningCooldownAt: 0,
+      pendingReflectionOnReturn: false,
+      historyGuardActive: false,
+      allowExitOnce: false
     };
 
     let audioCtx = null;
@@ -921,7 +899,6 @@
 
     function markActivity() {
       state.lastActivityAt = Date.now();
-      state.oneMinWarningShown = false;
     }
 
     function updateTimerUI() {
@@ -965,14 +942,83 @@
     }
 
     function isAnyModalOpen() {
-      return ['idleOneMinModal', 'exitThreeMinModal', 'resetModal'].some((id) => {
+      return ['reflectionModal', 'resetModal'].some((id) => {
         const el = document.getElementById(id);
         return el && !el.classList.contains('hidden');
       });
     }
 
+    function getReflectionPayload(seconds) {
+      if (seconds <= ONE_MIN_SECONDS) {
+        return {
+          badge: 'Kurang dari 1 Menit',
+          icon: 'hourglass',
+          quote: '“Baru 1 menit berlalu, buru-buru banget sih mau kemana”',
+          subtext: `Timer saat ini ${formatDuration(seconds)}. Sejenak saja untuk menenangkan hati setelah sholat—yuk lanjutkan dzikirmu.`,
+          highlightIcon: false
+        };
+      }
+      if (seconds < THREE_MIN_SECONDS) {
+        return {
+          badge: '1–3 Menit Berlalu',
+          icon: 'clock',
+          quote: '“Cuma 3 menit? Permintaanmu beribu-ribu tapi doamu terburu-buru”',
+          subtext: `Timer saat ini ${formatDuration(seconds)}. Luangkan sedikit waktu lagi untuk menyempurnakan dzikir dan doamu dengan penuh harap.`,
+          highlightIcon: true
+        };
+      }
+      return {
+        badge: 'Lebih dari 3 Menit',
+        icon: 'sparkles',
+        quote: '“Kalau kita memprioritaskan Allah, Allah akan memprioritaskan kita”',
+        subtext: `MasyaAllah, kamu sudah meluangkan ${formatDuration(seconds)} bersama dzikir. Tetap tenang dan sempurnakan doamu.`,
+        highlightIcon: true
+      };
+    }
+
+    function showReflectionWarning(forcedSeconds = null, bypassCooldown = false) {
+      const now = Date.now();
+      if (!bypassCooldown && now - state.lastWarningCooldownAt < 1800) return;
+      const modal = document.getElementById('reflectionModal');
+      if (!modal) return;
+      if (!bypassCooldown && !modal.classList.contains('hidden')) return;
+
+      const seconds = forcedSeconds !== null ? forcedSeconds : state.elapsedSeconds;
+      const { doneCards, totalCards } = getCompletedStats();
+      const payload = getReflectionPayload(seconds);
+
+      document.getElementById('reflectionBadge').textContent = payload.badge;
+      document.getElementById('reflectionQuote').textContent = payload.quote;
+      document.getElementById('reflectionSubtext').textContent =
+        forcedSeconds !== null
+          ? payload.subtext
+          : `${payload.subtext} (${doneCards}/${totalCards} kartu selesai)`;
+
+      const iconWrap = document.getElementById('reflectionIconWrap');
+      iconWrap.className = payload.highlightIcon
+        ? 'w-16 h-16 mx-auto rounded-2xl gold-gradient-btn flex items-center justify-center mb-4'
+        : 'w-16 h-16 mx-auto rounded-2xl bg-amber-400/15 border border-amber-300/45 text-gold flex items-center justify-center mb-4';
+      const iconEl = document.getElementById('reflectionIcon');
+      iconEl.setAttribute('data-lucide', payload.icon);
+
+      state.lastWarningCooldownAt = now;
+      playClickSound(true);
+      openModal('reflectionModal');
+    }
+
+    function armHistoryGuard() {
+      if (state.historyGuardActive) return;
+      try {
+        history.pushState({ dzikirGuard: true }, '', window.location.href);
+        state.historyGuardActive = true;
+      } catch (e) {
+        // Ignore in restricted iframe
+      }
+    }
+
     function startTimer(fromUserAction = false) {
       if (fromUserAction) markActivity();
+      armHistoryGuard();
       if (state.timerRunning) return;
       state.timerRunning = true;
       state.sessionStarted = true;
@@ -987,12 +1033,10 @@
         if (
           doneCards < totalCards &&
           idleSeconds >= ONE_MIN_SECONDS &&
-          !state.oneMinWarningShown &&
           !isAnyModalOpen()
         ) {
-          state.oneMinWarningShown = true;
-          playClickSound(true);
-          openModal('idleOneMinModal');
+          markActivity();
+          showReflectionWarning(state.elapsedSeconds, true);
         }
       }, 1000);
       updateTimerUI();
@@ -1007,18 +1051,15 @@
       updateTimerUI();
     }
 
-    function triggerThreeMinExitModal() {
+    function handleExitAttempt(fromHidden = false) {
       const { doneCards, totalCards } = getCompletedStats();
-      if (state.elapsedSeconds >= THREE_MIN_SECONDS && doneCards < totalCards && !state.threeMinExitShown) {
-        state.threeMinExitShown = true;
-        pauseTimer();
-        const note = document.getElementById('exitTimerNote');
-        if (note) {
-          note.textContent = `Timer mencatat ${formatDuration(state.elapsedSeconds)} (${doneCards}/${totalCards} kartu selesai). Luangkan sedikit waktu lagi untuk menyempurnakan doamu.`;
-        }
-        playClickSound(true);
-        openModal('exitThreeMinModal');
+      if (!state.sessionStarted || state.elapsedSeconds === 0) return;
+      if (doneCards >= totalCards) return;
+
+      if (fromHidden) {
+        state.pendingReflectionOnReturn = true;
       }
+      showReflectionWarning(state.elapsedSeconds, false);
     }
 
     function playClickSound(isComplete) {
@@ -1373,18 +1414,23 @@
 
       document.getElementById('btnExitDzikir').addEventListener('click', () => {
         const { doneCards, totalCards } = getCompletedStats();
-        if (state.elapsedSeconds >= THREE_MIN_SECONDS && doneCards < totalCards) {
-          const note = document.getElementById('exitTimerNote');
-          if (note) {
-            note.textContent = `Timer mencatat ${formatDuration(state.elapsedSeconds)} (${doneCards}/${totalCards} kartu selesai). Luangkan sedikit waktu lagi untuk menyempurnakan doamu.`;
-          }
-          pauseTimer();
-          state.threeMinExitShown = true;
-          openModal('exitThreeMinModal');
+        if (state.elapsedSeconds > 0 && doneCards < totalCards) {
+          showReflectionWarning(state.elapsedSeconds, true);
         } else {
           pauseTimer();
-          showToast(`Sesi dijeda pada ${formatDuration(state.elapsedSeconds)}`);
+          showToast(`Sesi selesai pada ${formatDuration(state.elapsedSeconds)}`);
         }
+      });
+
+      // Quick preview buttons for all 3 warning tiers
+      document.getElementById('btnPreviewT1').addEventListener('click', () => {
+        showReflectionWarning(30, true);
+      });
+      document.getElementById('btnPreviewT2').addEventListener('click', () => {
+        showReflectionWarning(120, true);
+      });
+      document.getElementById('btnPreviewT3').addEventListener('click', () => {
+        showReflectionWarning(210, true);
       });
 
       document.getElementById('btnToggleShowLatin').addEventListener('click', () => {
@@ -1448,22 +1494,22 @@
         }
       });
 
-      document.getElementById('btnResumeFromOneMin').addEventListener('click', () => {
+      document.getElementById('btnReflectionStay').addEventListener('click', () => {
         markActivity();
-        closeModal('idleOneMinModal');
-        showToast('Selamat melanjutkan dzikir dengan tenang');
-      });
-
-      document.getElementById('btnStayThreeMin').addEventListener('click', () => {
-        markActivity();
-        state.threeMinExitShown = false;
-        closeModal('exitThreeMinModal');
-        startTimer(true);
+        state.pendingReflectionOnReturn = false;
+        closeModal('reflectionModal');
+        if (state.sessionStarted && !state.timerRunning) startTimer(true);
         showToast('Semoga Allah kabulkan setiap doamu');
       });
-      document.getElementById('btnConfirmLeaveThreeMin').addEventListener('click', () => {
-        closeModal('exitThreeMinModal');
-        pauseTimer();
+      document.getElementById('btnReflectionClose').addEventListener('click', () => {
+        state.pendingReflectionOnReturn = false;
+        closeModal('reflectionModal');
+      });
+      document.getElementById('reflectionModal').addEventListener('click', (e) => {
+        if (e.target.id === 'reflectionModal') {
+          state.pendingReflectionOnReturn = false;
+          closeModal('reflectionModal');
+        }
       });
 
       document.getElementById('btnResetAll').addEventListener('click', () => {
@@ -1481,8 +1527,8 @@
         state.elapsedSeconds = 0;
         state.sessionStarted = false;
         state.celebratedAll = false;
-        state.oneMinWarningShown = false;
-        state.threeMinExitShown = false;
+        state.lastWarningCooldownAt = 0;
+        state.pendingReflectionOnReturn = false;
         state.currentIndex = 0;
         state.isFlipped = false;
         markActivity();
@@ -1492,19 +1538,48 @@
         render();
       });
 
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'hidden') {
-          triggerThreeMinExitModal();
-        } else if (document.visibilityState === 'visible') {
-          if (state.threeMinExitShown) {
-            const modal = document.getElementById('exitThreeMinModal');
-            if (modal && modal.classList.contains('hidden')) openModal('exitThreeMinModal');
+      // Mobile Back button interception (history state trap)
+      window.addEventListener('popstate', () => {
+        const { doneCards, totalCards } = getCompletedStats();
+        if (state.sessionStarted && state.elapsedSeconds > 0 && doneCards < totalCards) {
+          showReflectionWarning(state.elapsedSeconds, true);
+          try {
+            history.pushState({ dzikirGuard: true }, '', window.location.href);
+          } catch (e) {
+            // Ignore in restricted iframe
           }
         }
       });
+
+      // Mobile/Desktop minimize, switch app, or tab switch
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') {
+          handleExitAttempt(true);
+        } else if (document.visibilityState === 'visible' && state.pendingReflectionOnReturn) {
+          state.pendingReflectionOnReturn = false;
+          showReflectionWarning(state.elapsedSeconds, true);
+        }
+      });
+
+      // Desktop cursor leaving top edge (before clicking close / minimize / tab bar)
       document.addEventListener('mouseleave', (e) => {
         if (e.clientY <= 0) {
-          triggerThreeMinExitModal();
+          handleExitAttempt(false);
+        }
+      });
+
+      // Window blur (switching window / minimizing on desktop or app switcher)
+      window.addEventListener('blur', () => {
+        handleExitAttempt(true);
+      });
+
+      // Native browser confirmation when user attempts to close tab/window
+      window.addEventListener('beforeunload', (e) => {
+        const { doneCards, totalCards } = getCompletedStats();
+        if (state.sessionStarted && state.elapsedSeconds > 0 && doneCards < totalCards) {
+          e.preventDefault();
+          e.returnValue = '';
+          return '';
         }
       });
 
@@ -1542,3 +1617,4 @@
     render();
   </script>
 </body>
+</html>
