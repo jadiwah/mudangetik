@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hafalan Juz Amma — Mushaf Madinah 15 Baris (6 Zona Warna)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* 6 Variasi Warna Pastel Lembut (kontras tinggi untuk teks Arab gelap) */
+      --z1-bg: #EAF4EE; --z1-border: #BBD8C5; --z1-badge: #2F6F4E; --z1-soft: #DCEEE3;
+      --z2-bg: #EAF2F8; --z2-border: #B8D2E8; --z2-badge: #2B5E86; --z2-soft: #DCEAF4;
+      --z3-bg: #F8F3E8; --z3-border: #DFCFB0; --z3-badge: #7D5E2A; --z3-soft: #F0E7D5;
+      --z4-bg: #F2EEF8; --z4-border: #CEC0E3; --z4-badge: #5B4383; --z4-soft: #E8E1F3;
+      --z5-bg: #F9EFEA; --z5-border: #E2C5B7; --z5-badge: #8C4E35; --z5-soft: #F2E2DA;
+      --z6-bg: #E8F4F3; --z6-border: #B7D9D6; --z6-badge: #246864; --z6-soft: #D9ECEA;
+
+      --mushaf-paper: #FDFBF6;
+      --mushaf-frame: #C8B899;
+      --mushaf-frame-inner: #DDD1B8;
+      --mushaf-ink: #182026;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #EFECE5;
+      color: #1F2937;
+    }
+
+    .font-arabic {
+      font-family: 'Amiri Quran', 'Amiri', 'Traditional Arabic', serif;
+      direction: rtl;
+    }
+
+    .zone-1 { background-color: var(--z1-bg); border-color: var(--z1-border); }
+    .zone-2 { background-color: var(--z2-bg); border-color: var(--z2-border); }
+    .zone-3 { background-color: var(--z3-bg); border-color: var(--z3-border); }
+    .zone-4 { background-color: var(--z4-bg); border-color: var(--z4-border); }
+    .zone-5 { background-color: var(--z5-bg); border-color: var(--z5-border); }
+    .zone-6 { background-color: var(--z6-bg); border-color: var(--z6-border); }
+
+    .badge-1 { background-color: var(--z1-soft); color: var(--z1-badge); }
+    .badge-2 { background-color: var(--z2-soft); color: var(--z2-badge); }
+    .badge-3 { background-color: var(--z3-soft); color: var(--z3-badge); }
+    .badge-4 { background-color: var(--z4-soft); color: var(--z4-badge); }
+    .badge-5 { background-color: var(--z5-soft); color: var(--z5-badge); }
+    .badge-6 { background-color: var(--z6-soft); color: var(--z6-badge); }
+
+    /* Buku Mushaf Terbuka (2 Halaman Hadap-Hadapan) */
+    .mushaf-book {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    @media (min-width: 1024px) {
+      .mushaf-book {
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+        border-radius: 0.9rem;
+        overflow: hidden;
+        box-shadow: 0 18px 40px -15px rgba(30, 26, 18, 0.28), 0 4px 12px rgba(30, 26, 18, 0.08);
+        border: 1px solid #C9BCA2;
+      }
+    }
+
+    .mushaf-page {
+      background-color: var(--mushaf-paper);
+      padding: 0.85rem 0.75rem 0.7rem;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    @media (min-width: 640px) {
+      .mushaf-page {
+        padding: 1.05rem 1rem 0.85rem;
+      }
+    }
+    @media (max-width: 1023px) {
+      .mushaf-page {
+        border-radius: 0.9rem;
+        border: 1px solid #C9BCA2;
+        box-shadow: 0 8px 22px -10px rgba(30, 26, 18, 0.18);
+      }
+    }
+    @media (min-width: 1024px) {
+      /* Bayangan punggung buku (spine crease) */
+      .mushaf-page-left {
+        box-shadow: inset -18px 0 24px -18px rgba(45, 36, 22, 0.22);
+        border-right: 1px solid #BCAE93;
+      }
+      .mushaf-page-right {
+        box-shadow: inset 18px 0 24px -18px rgba(45, 36, 22, 0.22);
+      }
+    }
+
+    /* Frame Ganda Khas Mushaf Madinah */
+    .mushaf-outer-frame {
+      border: 2px solid var(--mushaf-frame);
+      padding: 3px;
+      border-radius: 4px;
+      background-color: var(--mushaf-paper);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .mushaf-inner-frame {
+      border: 1px solid var(--mushaf-frame-inner);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* 15 Baris Presisi (3 Zona x 5 Baris) */
+    .mushaf-zone-band {
+      display: flex;
+      flex-direction: column;
+      border-bottom: 1px dashed rgba(60, 50, 35, 0.16);
+      position: relative;
+    }
+    .mushaf-zone-band:last-child {
+      border-bottom: none;
+    }
+
+    .mushaf-line {
+      height: 2.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      direction: rtl;
+      padding: 0 0.55rem;
+      font-family: 'Amiri Quran', 'Amiri', 'Traditional Arabic', serif;
+      font-size: clamp(1.08rem, 2.2vw, 1.44rem);
+      color: var(--mushaf-ink);
+      line-height: 1;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.035);
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    @media (min-width: 1024px) {
+      .mushaf-line {
+        height: 2.95rem;
+        font-size: clamp(1.05rem, 1.55vw, 1.38rem);
+        padding: 0 0.65rem;
+      }
+    }
+    @media (min-width: 1280px) {
+      .mushaf-line {
+        height: 3.1rem;
+        font-size: 1.48rem;
+        padding: 0 0.85rem;
+      }
+    }
+    .mushaf-line:last-child {
+      border-bottom: none;
+    }
+    .mushaf-line.is-centered {
+      justify-content: center;
+      gap: 0.45rem;
+    }
+
+    /* Pita Judul Surah */
+    .surah-banner {
+      background: linear-gradient(90deg, rgba(255,255,255,0.28), rgba(255,255,255,0.72), rgba(255,255,255,0.28));
+      border-top: 1.5px solid #B5A17E;
+      border-bottom: 1.5px solid #B5A17E;
+      justify-content: center !important;
+      font-weight: 700;
+      color: #2B3330;
+      position: relative;
+    }
+    .surah-banner-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.12rem 1rem;
+      border-left: 2px solid #B5A17E;
+      border-right: 2px solid #B5A17E;
+      font-family: 'Amiri', serif;
+      font-size: 1.15rem;
+      line-height: 1.3;
+    }
+
+    .bismillah-line {
+      justify-content: center !important;
+      font-size: 1.25rem;
+      color: #2C3531;
+    }
+
+    /* Nomor Akhir Ayat (Ornamen Bulat Klasik) */
+    .ayah-orn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.35em;
+      height: 1.35em;
+      font-family: 'Amiri', serif;
+      font-size: 0.68em;
+      line-height: 1;
+      border: 1.5px solid #8D7C5D;
+      border-radius: 9999px;
+      background-color: rgba(255, 255, 255, 0.7);
+      color: #2C3531;
+      padding: 0 0.18em;
+      margin: 0 0.08em;
+      flex-shrink: 0;
+    }
+
+    /* Mode Tutup Mushaf / Kata Kunci Saja */
+    .line-blur-rest {
+      filter: blur(5px);
+      opacity: 0.35;
+      transition: filter 0.2s ease, opacity 0.2s ease;
+      cursor: pointer;
+    }
+    .mushaf-line.revealed .line-blur-rest,
+    .line-blur-rest:hover {
+      filter: blur(0);
+      opacity: 1;
+    }
+
+    /* Tab Margin Luar Khas Hufaz */
+    .hufaz-margin-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      width: 100%;
+    }
+    .mushaf-with-margin {
+      display: flex;
+      gap: 0.4rem;
+      flex: 1;
+      align-items: stretch;
+    }
+    .margin-col {
+      display: flex;
+      flex-direction: column;
+      width: 2.35rem;
+      flex-shrink: 0;
+    }
+    @media (min-width: 640px) {
+      .margin-col {
+        width: 2.65rem;
+      }
+    }
+    .margin-zone-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2rem;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-radius: 4px;
+      margin: 1px 0;
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.12s ease;
+      padding: 0.25rem 0.1rem;
+      text-align: center;
+    }
+    .margin-zone-btn:hover {
+      filter: brightness(0.96);
+    }
+    .margin-zone-btn.is-done {
+      border-color: #059669;
+      box-shadow: inset 0 0 0 1px #059669;
+    }
+    .margin-zone-btn.is-review {
+      border-color: #D97706;
+      box-shadow: inset 0 0 0 1px #D97706;
+    }
+
+    /* 3D Flashcard Flip */
+    .perspective-1000 {
+      perspective: 1200px;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      min-height: 310px;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flip-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: 1.25rem;
+      border-width: 2px;
+      padding: 1.5rem;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in {
+      animation: fadeIn 0.22s ease-out;
+    }
+
+    /* Mode Fokus / Layar Penuh (Tanpa Distraksi) */
+    body.focus-mode {
+      background-color: #E7E2D7;
+      overflow-x: hidden;
+    }
+    body.focus-mode header,
+    body.focus-mode #layoutToolbar,
+    body.focus-mode #layoutLegend,
+    body.focus-mode #translationPanel {
+      display: none !important;
+    }
+    body.focus-mode main {
+      max-width: 100%;
+      width: 100%;
+      padding: 0.5rem 0.5rem 4.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    @media (min-width: 1024px) {
+      body.focus-mode main {
+        padding: 0.75rem 1.25rem 4.25rem;
+      }
+      body.focus-mode .mushaf-line {
+        height: calc((100vh - 9.2rem) / 15);
+        min-height: 2.35rem;
+        max-height: 3.7rem;
+        font-size: clamp(1.15rem, 1.85vw, 1.65rem);
+      }
+    }
+    body.focus-mode #focusFloatingBar {
+      display: flex;
+    }
+    #focusFloatingBar {
+      display: none;
+    }
+    .focus-pill {
+      background: rgba(25, 28, 30, 0.82);
+      backdrop-filter: blur(8px);
+      color: #FDFBF6;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+    }
+    .mushaf-outer-frame.clickable-focus {
+      cursor: zoom-in;
+    }
+    body.focus-mode .mushaf-outer-frame.clickable-focus {
+      cursor: default;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header & Navigasi Utama -->
+  <header class="sticky top-0 z-30 bg-[#FDFBF6]/95 backdrop-blur border-b border-[#D9CEB8]">
+    <div class="max-w-[1400px] mx-auto px-3 sm:px-5 py-2.5 flex flex-col gap-2.5 md:flex-row md:items-center md:justify-between">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-lg bg-[#EAF4EE] border border-[#BBD8C5] flex items-center justify-center shrink-0">
+            <span class="font-arabic text-lg font-bold text-[#2F6F4E] leading-none">٣٠</span>
+          </div>
+          <div>
+            <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">Mushaf Juz Amma · 15 Baris</h1>
+            <p class="text-[11px] text-slate-500">Layout Madinah · 6 Zona Warna Lembut · Hal. 582–604</p>
+          </div>
+        </div>
+        <div class="md:hidden text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200" id="progressPillMobile">
+          0/69 hafal
+        </div>
+      </div>
+
+      <!-- Tab Navigasi -->
+      <nav class="flex items-center gap-1 bg-stone-200/70 p-1 rounded-xl self-start md:self-auto w-full md:w-auto overflow-x-auto" aria-label="Menu Utama">
+        <button data-tab="layout" class="nav-tab flex-1 md:flex-none whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-slate-900 shadow-sm">
+          Mushaf 15 Baris
+        </button>
+        <button data-tab="tema" class="nav-tab flex-1 md:flex-none whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition">
+          Tema Ayat
+        </button>
+        <button data-tab="flashcard" class="nav-tab flex-1 md:flex-none whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition">
+          Flashcard
+        </button>
+      </nav>
+
+      <!-- Desktop Progress -->
+      <div class="hidden md:flex items-center gap-3">
+        <div class="text-right">
+          <p class="text-[11px] font-semibold text-slate-700" id="progressText">0 dari 69 blok hafal</p>
+          <div class="w-28 h-1.5 bg-stone-200 rounded-full overflow-hidden mt-1">
+            <div id="progressBar" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+        <button id="openResetModalBtn" title="Reset progres hafalan" class="px-2 py-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition text-xs font-medium">
+          Reset
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-[1400px] w-full mx-auto px-3 sm:px-5 py-4 sm:py-5">
+
+    <!-- ==================== TAB 1: MUSHAF MADINAH 15 BARIS (6 ZONA WARNA) ==================== -->
+    <section id="tab-layout" class="tab-panel fade-in space-y-4">
+
+      <!-- Toolbar Kontrol -->
+      <div id="layoutToolbar" class="bg-[#FDFBF6] border border-[#D9CEB8] rounded-xl px-3 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 shadow-sm">
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <button id="prevSpreadBtn" class="px-2.5 py-1.5 rounded-lg border border-stone-300 bg-white hover:bg-stone-50 text-xs sm:text-sm font-medium text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition">
+            ← Sebelumnya
+          </button>
+          <select id="spreadSelect" class="px-2.5 py-1.5 rounded-lg border border-stone-300 bg-white text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+          </select>
+          <button id="nextSpreadBtn" class="px-2.5 py-1.5 rounded-lg border border-stone-300 bg-white hover:bg-stone-50 text-xs sm:text-sm font-medium text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition">
+            Berikutnya →
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-lg border border-stone-300 bg-stone-100 p-0.5 text-xs font-semibold">
+            <button data-mode="full" class="mode-btn px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-sm transition">Tampil Ayat</button>
+            <button data-mode="blur" class="mode-btn px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition">Tutup (Kata Awal)</button>
+          </div>
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-stone-300 bg-white text-xs font-medium text-slate-700 cursor-pointer select-none">
+            <input type="checkbox" id="toggleTranslation" class="rounded border-stone-300 text-emerald-600 focus:ring-emerald-600" />
+            Terjemahan
+          </label>
+          <button id="enterFocusBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-300 bg-white hover:bg-stone-50 text-slate-800 text-xs font-semibold transition" title="Mode Fokus Layar Penuh (Pintasan: F)">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+            Layar Penuh
+          </button>
+          <button id="addPageToFlashcardBtn" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition">
+            Flashcard Hal. Ini
+          </button>
+        </div>
+      </div>
+
+      <!-- Legenda 6 Zona Warna Ringkas -->
+      <div id="layoutLegend" class="flex flex-wrap items-center justify-between gap-2 px-1 text-[11px] text-slate-600">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="font-semibold text-slate-700 mr-1">6 Zona (5-5-5 baris):</span>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border zone-1"><span class="w-2 h-2 rounded-full" style="background:#2F6F4E;"></span>Kanan Atas</span>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border zone-2"><span class="w-2 h-2 rounded-full" style="background:#2B5E86;"></span>Kanan Tengah</span>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border zone-3"><span class="w-2 h-2 rounded-full" style="background:#7D5E2A;"></span>Kanan Bawah</span>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border zone-4"><span class="w-2 h-2 rounded-full" style="background:#5B4383;"></span>Kiri Atas</span>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border zone-5"><span class="w-2 h-2 rounded-full" style="background:#8C4E35;"></span>Kiri Tengah</span>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border zone-6"><span class="w-2 h-2 rounded-full" style="background:#246864;"></span>Kiri Bawah</span>
+        </div>
+        <span class="text-stone-500">Klik mushaf untuk <strong>Layar Penuh</strong> · Tekan <strong>F</strong> / <strong>Esc</strong></span>
+      </div>
+
+      <!-- Notice API -->
+      <div id="apiNotice" class="hidden text-xs px-4 py-2.5 rounded-xl border border-amber-200 bg-amber-50 text-amber-800"></div>
+
+      <!-- BUKU MUSHAF TERBUKA (2 HALAMAN HADAP-HADAPAN: KIRI GENAP | KANAN GANJIL) -->
+      <div id="spreadContainer" class="mushaf-book"></div>
+
+      <!-- Panel Terjemahan (Terpisah di bawah agar mushaf tetap bersih persis 15 baris!) -->
+      <div id="translationPanel" class="hidden bg-[#FDFBF6] border border-[#D9CEB8] rounded-xl p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex items-center justify-between border-b border-stone-200 pb-2">
+          <h2 class="text-sm font-bold text-slate-800">Terjemahan Indonesia</h2>
+          <span class="text-[11px] text-slate-500">Tampil di luar bingkai mushaf agar 15 baris tetap rapi</span>
+        </div>
+        <div id="translationContent" class="grid grid-cols-1 lg:grid-cols-2 gap-6 text-xs text-slate-700 leading-relaxed"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: TEMA AYAT ==================== -->
+    <section id="tab-tema" class="tab-panel hidden fade-in space-y-4">
+      <div class="bg-[#FDFBF6] border border-[#D9CEB8] rounded-2xl p-4 sm:p-5 shadow-sm space-y-3.5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Peta Tema Ayat Juz Amma</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Diambil dari kolom <em>Tema Ayat</em> scan PDF Hufaz (Hal. 582–604) untuk memudahkan pengelompokan hafalan.</p>
+          </div>
+          <input type="search" id="temaSearch" placeholder="Cari surah, tema, atau hal..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        </div>
+
+        <div class="flex flex-wrap gap-1.5" id="temaFilterBar">
+          <button data-cat="Semua" class="cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-700 text-white transition">Semua</button>
+          <button data-cat="Hari Kiamat" class="cat-btn px-3 py-1.5 rounded-full text-xs font-medium bg-stone-200/70 text-slate-700 hover:bg-stone-200 transition">Hari Kiamat & Akhirat</button>
+          <button data-cat="Kekuasaan Allah" class="cat-btn px-3 py-1.5 rounded-full text-xs font-medium bg-stone-200/70 text-slate-700 hover:bg-stone-200 transition">Kekuasaan Allah</button>
+          <button data-cat="Kisah & Peringatan" class="cat-btn px-3 py-1.5 rounded-full text-xs font-medium bg-stone-200/70 text-slate-700 hover:bg-stone-200 transition">Kisah & Peringatan</button>
+          <button data-cat="Balasan Amal" class="cat-btn px-3 py-1.5 rounded-full text-xs font-medium bg-stone-200/70 text-slate-700 hover:bg-stone-200 transition">Balasan & Surga/Neraka</button>
+          <button data-cat="Akhlak & Ibadah" class="cat-btn px-3 py-1.5 rounded-full text-xs font-medium bg-stone-200/70 text-slate-700 hover:bg-stone-200 transition">Akhlak, Tauhid & Ibadah</button>
+        </div>
+      </div>
+
+      <div id="temaGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+      <div id="temaEmpty" class="hidden text-center py-12 bg-[#FDFBF6] rounded-2xl border border-[#D9CEB8] text-slate-500 text-sm">
+        Tidak ada tema yang cocok dengan pencarianmu.
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: FLASHCARD POTONGAN AYAT ==================== -->
+    <section id="tab-flashcard" class="tab-panel hidden fade-in space-y-5">
+      <div class="bg-[#FDFBF6] border border-[#D9CEB8] rounded-2xl p-4 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="fcZoneFilter" class="px-3 py-1.5 rounded-lg border border-stone-300 bg-white text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+            <option value="all">Semua Zona Warna</option>
+            <option value="1">Kanan Atas (Sage)</option>
+            <option value="2">Kanan Tengah (Biru Langit)</option>
+            <option value="3">Kanan Bawah (Krem)</option>
+            <option value="4">Kiri Atas (Lavender)</option>
+            <option value="5">Kiri Tengah (Persik)</option>
+            <option value="6">Kiri Bawah (Teal Mint)</option>
+          </select>
+          <select id="fcStatusFilter" class="px-3 py-1.5 rounded-lg border border-stone-300 bg-white text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+            <option value="all">Semua Status</option>
+            <option value="review">Perlu Diulang / Belum</option>
+            <option value="mastered">Sudah Hafal</option>
+          </select>
+          <span id="fcActiveSourceBadge" class="hidden text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200"></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="fcResetDeckBtn" class="hidden px-3 py-1.5 rounded-lg border border-stone-300 bg-white hover:bg-stone-50 text-xs font-semibold text-slate-700 transition">
+            Deck Utama
+          </button>
+          <button id="fcShuffleBtn" class="px-3 py-1.5 rounded-lg border border-stone-300 bg-white hover:bg-stone-50 text-xs font-semibold text-slate-700 transition">
+            Acak Kartu
+          </button>
+          <span id="fcCounter" class="text-xs font-semibold text-slate-600 px-2.5 py-1.5 rounded-lg bg-stone-200/70">1 / 1</span>
+        </div>
+      </div>
+
+      <div class="max-w-2xl mx-auto space-y-4">
+        <div id="fcEmpty" class="hidden text-center py-14 px-6 bg-[#FDFBF6] rounded-2xl border border-[#D9CEB8]">
+          <p class="text-slate-700 font-semibold">Tidak ada kartu pada filter ini.</p>
+          <p class="text-xs text-slate-500 mt-1">Ubah filter zona warna atau status untuk melihat potongan ayat lainnya.</p>
+        </div>
+
+        <div id="fcStage" class="space-y-4">
+          <div class="perspective-1000 cursor-pointer select-none" id="flashcardBox" role="button" tabindex="0" aria-label="Balik flashcard">
+            <div class="flip-inner" id="flipInner">
+              <div id="fcFront" class="flip-face zone-1 shadow-sm">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="fcFrontBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full badge-1">Kanan Atas</span>
+                  <span id="fcFrontMeta" class="text-xs font-medium text-slate-500">Hal. 582 · Baris 1–5</span>
+                </div>
+                <div class="my-auto py-4 text-center">
+                  <p class="text-xs uppercase tracking-wider font-semibold text-slate-500 mb-3">Lanjutkan potongan ayat ini</p>
+                  <p id="fcFrontArabic" class="font-arabic text-3xl sm:text-4xl text-slate-900 font-bold leading-loose"></p>
+                </div>
+                <div class="flex items-center justify-between text-xs text-slate-500">
+                  <span>Klik kartu atau tekan Spasi untuk melihat jawaban</span>
+                  <span id="fcMasteryDot" class="font-semibold"></span>
+                </div>
+              </div>
+
+              <div id="fcBack" class="flip-face flip-back bg-[#FDFBF6] border-[#C8B899] shadow-sm">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="fcBackSurah" class="text-xs font-bold text-slate-800">An-Naba' : 1</span>
+                  <span id="fcBackBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full badge-1">Kanan Atas</span>
+                </div>
+                <div class="my-auto py-2 text-center space-y-3">
+                  <p id="fcBackArabic" class="font-arabic text-2xl sm:text-3xl text-slate-900 leading-loose"></p>
+                  <div class="h-px bg-stone-200 w-3/4 mx-auto"></div>
+                  <p id="fcBackTranslation" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+                </div>
+                <p id="fcBackTema" class="text-xs text-slate-400 text-center truncate"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button id="fcPrevBtn" class="px-4 py-2 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-sm font-medium text-slate-700 transition">
+              ← Sebelumnya
+            </button>
+            <div class="flex items-center gap-2">
+              <button id="fcReviewBtn" class="px-4 py-2 rounded-xl border border-amber-200 bg-amber-50 hover:bg-amber-100 text-sm font-semibold text-amber-800 transition">
+                Masih Lupa
+              </button>
+              <button id="fcMasterBtn" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-sm font-semibold text-white transition">
+                Sudah Hafal
+              </button>
+            </div>
+            <button id="fcNextBtn" class="px-4 py-2 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-sm font-medium text-slate-700 transition">
+              Berikutnya →
+            </button>
+          </div>
+          <p class="text-center text-xs text-stone-500">Pintasan keyboard: <kbd class="px-1.5 py-0.5 rounded bg-stone-200 text-slate-700">Spasi</kbd> balik kartu · <kbd class="px-1.5 py-0.5 rounded bg-stone-200 text-slate-700">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-stone-200 text-slate-700">→</kbd> pindah kartu</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Konfirmasi Reset -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-[1px] flex items-center justify-center p-4">
+    <div class="bg-[#FDFBF6] rounded-2xl border border-[#C8B899] max-w-sm w-full p-5 shadow-xl space-y-4">
+      <div>
+        <h3 class="text-base font-bold text-slate-900">Reset semua progres?</h3>
+        <p class="text-xs text-slate-500 mt-1">Status hafal pada 69 blok warna dan progres flashcard akan dikembalikan ke awal.</p>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button id="cancelResetBtn" class="px-3.5 py-1.5 rounded-lg border border-stone-300 text-xs font-semibold text-slate-700 hover:bg-stone-50">Batal</button>
+        <button id="confirmResetBtn" class="px-3.5 py-1.5 rounded-lg bg-rose-600 text-xs font-semibold text-white hover:bg-rose-700">Ya, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bar Kontrol Minimal Saat Mode Layar Penuh / Fokus -->
+  <div id="focusFloatingBar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 items-center gap-1.5 sm:gap-2 px-3 py-1.5 rounded-full focus-pill text-xs">
+    <button id="focusPrevBtn" class="px-2.5 py-1 rounded-full hover:bg-white/15 transition font-medium" title="Halaman Sebelumnya">←</button>
+    <span id="focusSpreadLabel" class="px-2 font-semibold whitespace-nowrap text-stone-100">Hal. 583–584</span>
+    <button id="focusNextBtn" class="px-2.5 py-1 rounded-full hover:bg-white/15 transition font-medium" title="Halaman Berikutnya">→</button>
+    <span class="h-4 w-px bg-white/20 mx-0.5"></span>
+    <button id="focusBlurBtn" class="px-2.5 py-1 rounded-full hover:bg-white/15 transition font-medium whitespace-nowrap">Tutup Ayat</button>
+    <button id="exitFocusBtn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 transition font-semibold text-white whitespace-nowrap" title="Keluar Layar Penuh (Esc)">
+      ✕ Keluar
+    </button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-medium px-4 py-2 rounded-full shadow-lg"></div>
+
+  <script>
+    // =========================================================================
+    // 1. DEFINISI 6 ZONA WARNA LEMBUT & UTILITAS ANGKA ARAB
+    // =========================================================================
+    const ZONE_META = {
+      1: { id: 1, label: 'Kanan Atas',   short: 'Atas',   rows: 'Baris 1–5',   side: 'Kanan', colorName: 'Hijau Sage' },
+      2: { id: 2, label: 'Kanan Tengah', short: 'Tengah', rows: 'Baris 6–10',  side: 'Kanan', colorName: 'Biru Langit' },
+      3: { id: 3, label: 'Kanan Bawah',  short: 'Bawah',  rows: 'Baris 11–15', side: 'Kanan', colorName: 'Krem Hangat' },
+      4: { id: 4, label: 'Kiri Atas',    short: 'Atas',   rows: 'Baris 1–5',   side: 'Kiri',  colorName: 'Lavender' },
+      5: { id: 5, label: 'Kiri Tengah',  short: 'Tengah', rows: 'Baris 6–10',  side: 'Kiri',  colorName: 'Persik' },
+      6: { id: 6, label: 'Kiri Bawah',   short: 'Bawah',  rows: 'Baris 11–15', side: 'Kiri',  colorName: 'Teal Mint' }
+    };
+
+    const SURAH_NAMES_AR = {
+      78: 'سُورَةُ النَّبَإِ', 79: 'سُورَةُ النَّازِعَاتِ', 80: 'سُورَةُ عَبَسَ', 81: 'سُورَةُ التَّكْوِيرِ',
+      82: 'سُورَةُ الانْفِطَارِ', 83: 'سُورَةُ المُطَفِّفِينَ', 84: 'سُورَةُ الانْشِقَاقِ', 85: 'سُورَةُ البُرُوجِ',
+      86: 'سُورَةُ الطَّارِقِ', 87: 'سُورَةُ الأَعْلَىٰ', 88: 'سُورَةُ الغَاشِيَةِ', 89: 'سُورَةُ الفَجْرِ',
+      90: 'سُورَةُ البَلَدِ', 91: 'سُورَةُ الشَّمْسِ', 92: 'سُورَةُ اللَّيْلِ', 93: 'سُورَةُ الضُّحَىٰ',
+      94: 'سُورَةُ الشَّرْحِ', 95: 'سُورَةُ التِّينِ', 96: 'سُورَةُ العَلَقِ', 97: 'سُورَةُ القَدْرِ',
+      98: 'سُورَةُ البَيِّنَةِ', 99: 'سُورَةُ الزَّلْزَلَةِ', 100: 'سُورَةُ العَادِيَاتِ', 101: 'سُورَةُ القَارِعَةِ',
+      102: 'سُورَةُ التَّكَاثُرِ', 103: 'سُورَةُ العَصْرِ', 104: 'سُورَةُ الهُمَزَةِ', 105: 'سُورَةُ الفِيلِ',
+      106: 'سُورَةُ قُرَيْشٍ', 107: 'سُورَةُ المَاعُونِ', 108: 'سُورَةُ الكَوْثَرِ', 109: 'سُورَةُ الكَافِرُونَ',
+      110: 'سُورَةُ النَّصْرِ', 111: 'سُورَةُ المَسَدِ', 112: 'سُورَةُ الإِخْلَاصِ', 113: 'سُورَةُ الفَلَقِ', 114: 'سُورَةُ النَّاسِ'
+    };
+
+    const SURAH_NAMES_LATIN = {
+      78: "An-Naba'", 79: "An-Nazi'at", 80: "'Abasa", 81: "At-Takwir", 82: "Al-Infitar", 83: "Al-Mutaffifin",
+      84: "Al-Insyiqaq", 85: "Al-Buruj", 86: "At-Tariq", 87: "Al-A'la", 88: "Al-Gasyiyah", 89: "Al-Fajr",
+      90: "Al-Balad", 91: "Asy-Syams", 92: "Al-Lail", 93: "Ad-Duha", 94: "Asy-Syarh", 95: "At-Tin",
+      96: "Al-'Alaq", 97: "Al-Qadr", 98: "Al-Bayyinah", 99: "Az-Zalzalah", 100: "Al-'Adiyat", 101: "Al-Qari'ah",
+      102: "At-Takasur", 103: "Al-'Asr", 104: "Al-Humazah", 105: "Al-Fil", 106: "Quraisy", 107: "Al-Ma'un",
+      108: "Al-Kausar", 109: "Al-Kafirun", 110: "An-Nasr", 111: "Al-Lahab", 112: "Al-Ikhlas", 113: "Al-Falaq", 114: "An-Nas"
+    };
+
+    function toArabicNum(num) {
+      return String(num).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+    }
+
+    // =========================================================================
+    // 2. DATA 23 HALAMAN JUZ AMMA (582-604) & TEMA AYAT DARI SCAN PDF HUFAZ
+    // =========================================================================
+    const PAGES_DATA = [
+      {
+        page: 582, side: 'left', header: "An-Naba' : 1–30",
+        themes: [
+          { range: "An-Naba', 1–5", text: "Penetapan adanya hari kebangkitan.", cat: "Hari Kiamat" },
+          { range: "An-Naba', 6–16", text: "Beberapa fenomena kekuasaan dan kenikmatan Allah Swt. di alam semesta.", cat: "Kekuasaan Allah" },
+          { range: "An-Naba', 17–30", text: "Kedahsyatan hari Kiamat dan balasan bagi orang-orang yang melampaui batas.", cat: "Hari Kiamat" }
+        ]
+      },
+      {
+        page: 583, side: 'right', header: "An-Naba' : 31–40 | An-Nazi'at : 1–15",
+        themes: [
+          { range: "An-Naba', 31–36", text: "Balasan bagi orang-orang bertakwa di surga.", cat: "Balasan Amal" },
+          { range: "An-Naba', 37–40", text: "Kedahsyatan hari Kiamat dan peringatan kepada orang-orang musyrik.", cat: "Hari Kiamat" },
+          { range: "An-Nazi'at, 1–14", text: "Perihal terjadinya hari Kiamat, kedahsyatannya, dan keadaan orang musyrik.", cat: "Hari Kiamat" },
+          { range: "An-Nazi'at, 15–26", text: "Kisah Nabi Musa As. bersama Fir'aun dan kesudahan bagi Fir'aun.", cat: "Kisah & Peringatan" }
+        ]
+      },
+      {
+        page: 584, side: 'left', header: "An-Nazi'at : 16–46",
+        themes: [
+          { range: "An-Nazi'at, 15–26", text: "Kisah Nabi Musa As. bersama Fir'aun dan kesudahan bagi Fir'aun.", cat: "Kisah & Peringatan" },
+          { range: "An-Nazi'at, 27–33", text: "Beberapa fenomena kekuasaan Allah Swt.", cat: "Kekuasaan Allah" },
+          { range: "An-Nazi'at, 34–39", text: "Perihal terjadinya hari Kiamat dan tempat kembali orang-orang kafir.", cat: "Hari Kiamat" },
+          { range: "An-Nazi'at, 40–41", text: "Tempat kembali orang-orang bertakwa.", cat: "Balasan Amal" },
+          { range: "An-Nazi'at, 42–46", text: "Kerahasiaan waktu terjadinya hari Kiamat kecuali bagi Allah Swt.", cat: "Hari Kiamat" }
+        ]
+      },
+      {
+        page: 585, side: 'right', header: "'Abasa : 1–42",
+        themes: [
+          { range: "'Abasa, 1–10", text: "Teguran Allah Swt. kepada Nabi Muhammad Saw. terkait urusan Ibnu Ummi Maktum.", cat: "Akhlak & Ibadah" },
+          { range: "'Abasa, 11–16", text: "Fungsi Al-Qur'anul Karim.", cat: "Akhlak & Ibadah" },
+          { range: "'Abasa, 17–23", text: "Urusan penciptaan, kehidupan, dan kebangkitan manusia di tangan Allah Swt.", cat: "Kekuasaan Allah" },
+          { range: "'Abasa, 24–32", text: "Beberapa kenikmatan Allah Swt. kepada hamba-hamba-Nya.", cat: "Kekuasaan Allah" },
+          { range: "'Abasa, 33–42", text: "Kedahsyatan hari kiamat, azab bagi orang kafir, dan kabar gembira bagi orang beriman.", cat: "Hari Kiamat" }
+        ]
+      },
+      {
+        page: 586, side: 'left', header: "At-Takwir : 1–29",
+        themes: [
+          { range: "At-Takwir, 1–14", text: "Kedahsyatan hari kiamat.", cat: "Hari Kiamat" },
+          { range: "At-Takwir, 15–29", text: "Penyebutan sumpah atas kebenaran Rasulullah Saw. dan hakikat Al-Qur'anul Karim.", cat: "Akhlak & Ibadah" }
+        ]
+      },
+      {
+        page: 587, side: 'right', header: "Al-Infitar : 1–19 | Al-Mutaffifin : 1–6",
+        themes: [
+          { range: "Al-Infitar, 1–5", text: "Kedahsyatan hari Kiamat.", cat: "Hari Kiamat" },
+          { range: "Al-Infitar, 6–12", text: "Celaan kepada manusia perihal kelupaannya terhadap keagungan Allah Swt.", cat: "Kisah & Peringatan" },
+          { range: "Al-Infitar, 13", text: "Kenikmatan yang didapatkan orang-orang yang berbuat baik.", cat: "Balasan Amal" },
+          { range: "Al-Infitar, 14–19", text: "Balasan bagi para pendosa dan kedahsyatan hari Kiamat.", cat: "Balasan Amal" },
+          { range: "Al-Mutaffifin, 1–6", text: "Ancaman kepada orang-orang berlaku curang dengan siksa pada hari Kiamat.", cat: "Akhlak & Ibadah" }
+        ]
+      },
+      {
+        page: 588, side: 'left', header: "Al-Mutaffifin : 7–34",
+        themes: [
+          { range: "Al-Mutaffifin, 7–17", text: "Perihal para pendosa dan balasan bagi mereka pada hari Kiamat.", cat: "Balasan Amal" },
+          { range: "Al-Mutaffifin, 18–28", text: "Perihal para pelaku kebaikan dan balasan bagi mereka pada hari Kiamat.", cat: "Balasan Amal" },
+          { range: "Al-Mutaffifin, 29–36", text: "Tindakan para pendosa di dunia kepada orang beriman dan balasan di akhirat.", cat: "Balasan Amal" }
+        ]
+      },
+      {
+        page: 589, side: 'right', header: "Al-Mutaffifin : 35–36 | Al-Insyiqaq : 1–25",
+        themes: [
+          { range: "Al-Mutaffifin, 29–36", text: "Tindakan para pendosa di dunia kepada orang beriman dan balasan di akhirat.", cat: "Balasan Amal" },
+          { range: "Al-Insyiqaq, 1–6", text: "Kedahsyatan hari Kiamat.", cat: "Hari Kiamat" },
+          { range: "Al-Insyiqaq, 7–9", text: "Balasan bagi golongan kanan.", cat: "Balasan Amal" },
+          { range: "Al-Insyiqaq, 10–15", text: "Balasan bagi golongan kiri.", cat: "Balasan Amal" },
+          { range: "Al-Insyiqaq, 16–24", text: "Penyebutan sumpah untuk menegaskan kepastian terjadinya hari kiamat.", cat: "Hari Kiamat" },
+          { range: "Al-Insyiqaq, 25", text: "Balasan bagi orang-orang beriman.", cat: "Balasan Amal" }
+        ]
+      },
+      {
+        page: 590, side: 'left', header: "Al-Buruj : 1–22",
+        themes: [
+          { range: "Al-Buruj, 1–9", text: "Penyebutan sumpah atas kebinasaan para pembuat parit.", cat: "Kisah & Peringatan" },
+          { range: "Al-Buruj, 10", text: "Ancaman bagi orang yang menyiksa orang-orang beriman.", cat: "Balasan Amal" },
+          { range: "Al-Buruj, 11", text: "Ganjaran bagi orang-orang beriman.", cat: "Balasan Amal" },
+          { range: "Al-Buruj, 12–16", text: "Ancaman kepada orang kafir melalui kekuasaan-Nya atas segala sesuatu.", cat: "Kekuasaan Allah" },
+          { range: "Al-Buruj, 17–20", text: "Kisah pembinasaan Fir'aun dan kaum Samud.", cat: "Kisah & Peringatan" },
+          { range: "Al-Buruj, 21–22", text: "Kedudukan Al-Qur'anul Karim.", cat: "Akhlak & Ibadah" }
+        ]
+      },
+      {
+        page: 591, side: 'right', header: "At-Tariq : 1–17 | Al-A'la : 1–15",
+        themes: [
+          { range: "At-Tariq, 1–10", text: "Penegasan hari kebangkitan dan perihal penjaga dari kalangan malaikat.", cat: "Hari Kiamat" },
+          { range: "At-Tariq, 11–14", text: "Sumpah bahwa Al-Qur'an merupakan suatu kebenaran mutlak.", cat: "Akhlak & Ibadah" },
+          { range: "At-Tariq, 15–17", text: "Ancaman kepada orang-orang kafir.", cat: "Balasan Amal" },
+          { range: "Al-A'la, 1–8", text: "Beberapa pemandangan kekuasaan Allah Swt.", cat: "Kekuasaan Allah" },
+          { range: "Al-A'la, 9–19", text: "Beberapa petunjuk kepada Nabi Muhammad Saw. dan orang-orang beriman.", cat: "Akhlak & Ibadah" }
+        ]
+      },
+      {
+        page: 592, side: 'left', header: "Al-A'la : 16–19 | Al-Gasyiyah : 1–26",
+        themes: [
+          { range: "Al-A'la, 9–19", text: "Beberapa petunjuk kepada Nabi Muhammad Saw. dan orang-orang beriman.", cat: "Akhlak & Ibadah" },
+          { range: "Al-Gasyiyah, 1–7", text: "Kedahsyatan peristiwa hari Kiamat bagi orang-orang kafir.", cat: "Hari Kiamat" },
+          { range: "Al-Gasyiyah, 8–16", text: "Kenikmatan yang diperoleh orang-orang beriman di surga.", cat: "Balasan Amal" },
+          { range: "Al-Gasyiyah, 17–20", text: "Beberapa fenomena kekuasaan Allah Swt.", cat: "Kekuasaan Allah" },
+          { range: "Al-Gasyiyah, 21–26", text: "Penegasan terjadinya hari kebangkitan.", cat: "Hari Kiamat" }
+        ]
+      },
+      {
+        page: 593, side: 'right', header: "Al-Fajr : 1–23",
+        themes: [
+          { range: "Al-Fajr, 1–14", text: "Sumpah atas kebinasaan para pendusta rasul di antara umat terdahulu.", cat: "Kisah & Peringatan" },
+          { range: "Al-Fajr, 15–20", text: "Tabiat manusia yang sering melupakan Tuhannya.", cat: "Akhlak & Ibadah" },
+          { range: "Al-Fajr, 21–26", text: "Kedahsyatan hari Kiamat dan penyesalan orang yang menyepelekannya.", cat: "Hari Kiamat" }
+        ]
+      },
+      {
+        page: 594, side: 'left', header: "Al-Fajr : 24–30 | Al-Balad : 1–20",
+        themes: [
+          { range: "Al-Fajr, 21–26", text: "Kedahsyatan hari Kiamat dan penyesalan orang yang menyepelekannya.", cat: "Hari Kiamat" },
+          { range: "Al-Fajr, 27–30", text: "Tempat kembali orang-orang beriman.", cat: "Balasan Amal" },
+          { range: "Al-Balad, 1–7", text: "Perihal tertipunya manusia oleh hartanya.", cat: "Kisah & Peringatan" },
+          { range: "Al-Balad, 8–16", text: "Kenikmatan Allah Swt. dan anjuran mensyukurinya dengan kebaikan.", cat: "Akhlak & Ibadah" },
+          { range: "Al-Balad, 17–18", text: "Tempat kembali golongan kanan.", cat: "Balasan Amal" },
+          { range: "Al-Balad, 19–20", text: "Tempat kembali golongan kiri.", cat: "Balasan Amal" }
+        ]
+      },
+      {
+        page: 595, side: 'right', header: "Asy-Syams : 1–15 | Al-Lail : 1–14",
+        themes: [
+          { range: "Asy-Syams, 1–10", text: "Sumpah fenomena kekuasaan Allah Swt. atas keutamaan penyucian diri.", cat: "Kekuasaan Allah" },
+          { range: "Asy-Syams, 11–15", text: "Kisah kaum Samud dan unta.", cat: "Kisah & Peringatan" },
+          { range: "Al-Lail, 1–7", text: "Sumpah fenomena kekuasaan Allah Swt. atas keutamaan infak.", cat: "Akhlak & Ibadah" },
+          { range: "Al-Lail, 8–11", text: "Akibat perbuatan bakhil.", cat: "Kisah & Peringatan" },
+          { range: "Al-Lail, 12–16", text: "Kesudahan bagi para pendusta adalah neraka.", cat: "Balasan Amal" }
+        ]
+      },
+      {
+        page: 596, side: 'left', header: "Al-Lail : 15–21 | Ad-Duha : 1–11 | Asy-Syarh : 1–8",
+        themes: [
+          { range: "Al-Lail, 12–16", text: "Kesudahan bagi para pendusta adalah neraka.", cat: "Balasan Amal" },
+          { range: "Al-Lail, 17–21", text: "Orang bertakwa yang berinfak di jalan Allah akan selamat dari api neraka.", cat: "Balasan Amal" },
+          { range: "Ad-Duha, 1–11", text: "Peneguhan hati Nabi Muhammad Saw., kenikmatan, dan petunjuk bagi beliau.", cat: "Kisah & Peringatan" },
+          { range: "Asy-Syarh, 1–8", text: "Kedudukan Rasulullah Saw. di sisi Allah Swt.", cat: "Akhlak & Ibadah" }
+        ]
+      },
+      {
+        page: 597, side: 'right', header: "At-Tin : 1–8 | Al-'Alaq : 1–19",
+        themes: [
+          { range: "At-Tin, 1–8", text: "Pemuliaan Allah Swt. kepada manusia dan kerendahan akibat kekufuran.", cat: "Akhlak & Ibadah" },
+          { range: "Al-'Alaq, 1–5", text: "Perintah membaca, berilmu, dan menulis.", cat: "Akhlak & Ibadah" },
+          { range: "Al-'Alaq, 6–8", text: "Tabiat manusia dan kelupaan terhadap hari akhirat.", cat: "Kisah & Peringatan" },
+          { range: "Al-'Alaq, 9–19", text: "Ancaman kepada orang yang melampaui batas dan menghalangi jalan Allah Swt.", cat: "Balasan Amal" }
+        ]
+      },
+      {
+        page: 598, side: 'left', header: "Al-Qadr : 1–5 | Al-Bayyinah : 1–7",
+        themes: [
+          { range: "Al-Qadr, 1–5", text: "Keutamaan Lailatul Qadr.", cat: "Kekuasaan Allah" },
+          { range: "Al-Bayyinah, 1–5", text: "Tugas Rasulullah Saw., keutamaan Al-Qur'an, dan terbaginya Ahli Kitab.", cat: "Kisah & Peringatan" },
+          { range: "Al-Bayyinah, 6", text: "Ancaman azab kepada orang-orang kafir.", cat: "Balasan Amal" },
+          { range: "Al-Bayyinah, 7–8", text: "Kabar gembira kepada orang-orang beriman berupa surga.", cat: "Balasan Amal" }
+        ]
+      },
+      {
+        page: 599, side: 'right', header: "Al-Bayyinah : 8 | Az-Zalzalah : 1–8 | Al-'Adiyat : 1–9",
+        themes: [
+          { range: "Al-Bayyinah, 7–8", text: "Kabar gembira kepada orang-orang beriman berupa surga.", cat: "Balasan Amal" },
+          { range: "Az-Zalzalah, 1–8", text: "Kedahsyatan hari Kiamat serta keakuratan hisab atas kebaikan dan keburukan.", cat: "Hari Kiamat" },
+          { range: "Al-'Adiyat, 1–11", text: "Sumpah bahwa manusia mengingkari nikmat, mencintai harta, dan lupa akhirat.", cat: "Kisah & Peringatan" }
+        ]
+      },
+      {
+        page: 600, side: 'left', header: "Al-'Adiyat : 10–11 | Al-Qari'ah : 1–11 | At-Takasur : 1–8",
+        themes: [
+          { range: "Al-'Adiyat, 1–11", text: "Sumpah bahwa manusia mengingkari nikmat, mencintai harta, dan lupa akhirat.", cat: "Kisah & Peringatan" },
+          { range: "Al-Qari'ah, 1–11", text: "Kedahsyatan hari Kiamat dan kondisi manusia pada saat itu.", cat: "Hari Kiamat" },
+          { range: "At-Takasur, 1–8", text: "Angan-angan manusia di dunia dan ancaman tentang neraka Jahim.", cat: "Hari Kiamat" }
+        ]
+      },
+      {
+        page: 601, side: 'right', header: "Al-'Asr : 1–3 | Al-Humazah : 1–9 | Al-Fil : 1–5",
+        themes: [
+          { range: "Al-'Asr, 1–2", text: "Perihal orang-orang kafir.", cat: "Kisah & Peringatan" },
+          { range: "Al-'Asr, 3", text: "Perihal orang-orang beriman.", cat: "Akhlak & Ibadah" },
+          { range: "Al-Humazah, 1–9", text: "Ancaman kepada orang yang sering mencela manusia pada hari Kiamat.", cat: "Akhlak & Ibadah" },
+          { range: "Al-Fil, 1–5", text: "Kisah pasukan gajah.", cat: "Kisah & Peringatan" }
+        ]
+      },
+      {
+        page: 602, side: 'left', header: "Quraisy : 1–4 | Al-Ma'un : 1–7 | Al-Kausar : 1–3",
+        themes: [
+          { range: "Quraisy, 1–4", text: "Kenikmatan Allah Swt. kepada kaum Quraisy dan seruan menyembah-Nya.", cat: "Kekuasaan Allah" },
+          { range: "Al-Ma'un, 1–7", text: "Ciri-ciri orang yang mengingkari hari perhitungan dan ciri orang munafik.", cat: "Akhlak & Ibadah" },
+          { range: "Al-Kausar, 1–3", text: "Karunia Allah Swt. kepada Nabi Muhammad Saw. dan kewajiban beliau.", cat: "Akhlak & Ibadah" }
+        ]
+      },
+      {
+        page: 603, side: 'right', header: "Al-Kafirun : 1–6 | An-Nasr : 1–3 | Al-Lahab : 1–5",
+        themes: [
+          { range: "Al-Kafirun, 1–6", text: "Kewajiban berlepas diri dari peribadatan dan agama orang-orang kafir.", cat: "Akhlak & Ibadah" },
+          { range: "An-Nasr, 1–3", text: "Peristiwa Fathu Makkah dan kewajiban Nabi Muhammad Saw. setelah itu.", cat: "Kisah & Peringatan" },
+          { range: "Al-Lahab, 1–5", text: "Celaan kepada Abu Lahab dan istrinya serta tempat kembali mereka berdua.", cat: "Kisah & Peringatan" }
+        ]
+      },
+      {
+        page: 604, side: 'left', header: "Al-Ikhlas : 1–4 | Al-Falaq : 1–5 | An-Nas : 1–6",
+        themes: [
+          { range: "Al-Ikhlas, 1–4", text: "Perihal pengesaan Allah Swt. serta pensucian-Nya dari anak dan sekutu.", cat: "Akhlak & Ibadah" },
+          { range: "Al-Falaq, 1–5", text: "Kewajiban memohon perlindungan kepada Allah Swt. dari kejahatan makhluk.", cat: "Akhlak & Ibadah" },
+          { range: "An-Nas, 1–6", text: "Kewajiban memohon perlindungan kepada Allah Swt. dari setan jin dan manusia.", cat: "Akhlak & Ibadah" }
+        ]
+      }
+    ];
+
+    const SPREADS = [
+      { id: '582', label: "Hal. 582 (Awal Juz 30 — An-Naba')", right: null, left: 582 },
+      { id: '583-584', label: "Hal. 583 – 584 (An-Naba' – An-Nazi'at)", right: 583, left: 584 },
+      { id: '585-586', label: "Hal. 585 – 586 ('Abasa – At-Takwir)", right: 585, left: 586 },
+      { id: '587-588', label: "Hal. 587 – 588 (Al-Infitar – Al-Mutaffifin)", right: 587, left: 588 },
+      { id: '589-590', label: "Hal. 589 – 590 (Al-Insyiqaq – Al-Buruj)", right: 589, left: 590 },
+      { id: '591-592', label: "Hal. 591 – 592 (At-Tariq – Al-Gasyiyah)", right: 591, left: 592 },
+      { id: '593-594', label: "Hal. 593 – 594 (Al-Fajr – Al-Balad)", right: 593, left: 594 },
+      { id: '595-596', label: "Hal. 595 – 596 (Asy-Syams – Asy-Syarh)", right: 595, left: 596 },
+      { id: '597-598', label: "Hal. 597 – 598 (At-Tin – Al-Bayyinah)", right: 597, left: 598 },
+      { id: '599-600', label: "Hal. 599 – 600 (Az-Zalzalah – At-Takasur)", right: 599, left: 600 },
+      { id: '601-602', label: "Hal. 601 – 602 (Al-'Asr – Al-Kausar)", right: 601, left: 602 },
+      { id: '603-604', label: "Hal. 603 – 604 (Al-Kafirun – An-Nas)", right: 603, left: 604 }
+    ];
+
+    // =========================================================================
+    // 3. DECK FLASHCARD POTONGAN AYAT BAWAAN (DARI KATA KUNCI SCAN PDF HUFAZ)
+    // =========================================================================
+    const DEFAULT_FLASHCARDS = [
+      { id: 'fc-582-1', page: 582, zone: 4, surah: "An-Naba' : 1", prompt: "عَمَّ يَتَسَاءَلُونَ ...", answer: "عَمَّ يَتَسَاءَلُونَ ﴿١﴾ عَنِ النَّبَإِ الْعَظِيمِ ﴿٢﴾", trans: "Tentang apakah mereka saling bertanya-tanya? Tentang berita yang besar (hari Berbangkit).", tema: "Penetapan adanya hari kebangkitan" },
+      { id: 'fc-582-2', page: 582, zone: 5, surah: "An-Naba' : 17", prompt: "إِنَّ يَوْمَ الْفَصْلِ ...", answer: "إِنَّ يَوْمَ الْفَصْلِ كَانَ مِيقَاتًا ﴿١٧﴾", trans: "Sungguh, hari keputusan adalah suatu waktu yang telah ditetapkan.", tema: "Kedahsyatan hari Kiamat" },
+      { id: 'fc-582-3', page: 582, zone: 6, surah: "An-Naba' : 21", prompt: "إِنَّ جَهَنَّمَ كَانَتْ ...", answer: "إِنَّ جَهَنَّمَ كَانَتْ مِرْصَادًا ﴿٢١﴾ لِّلطَّاغِينَ مَآبًا ﴿٢٢﴾", trans: "Sungguh, (neraka) Jahanam itu (sebagai) tempat mengintai, menjadi tempat kembali bagi orang-orang yang melampaui batas.", tema: "Balasan orang yang melampaui batas" },
+      { id: 'fc-583-1', page: 583, zone: 1, surah: "An-Naba' : 31", prompt: "إِنَّ لِلْمُتَّقِينَ ...", answer: "إِنَّ لِلْمُتَّقِينَ مَفَازًا ﴿٣١﴾ حَدَائِقَ وَأَعْنَابًا ﴿٣٢﴾", trans: "Sungguh, orang-orang yang bertakwa mendapat kemenangan, (yaitu) kebun-kebun dan buah anggur.", tema: "Balasan orang bertakwa di surga" },
+      { id: 'fc-583-2', page: 583, zone: 2, surah: "An-Nazi'at : 1", prompt: "وَالنَّازِعَاتِ غَرْقًا ...", answer: "وَالنَّازِعَاتِ غَرْقًا ﴿١﴾ وَالنَّاشِطَاتِ نَشْطًا ﴿٢﴾", trans: "Demi (malaikat) yang mencabut (nyawa) dengan keras, dan yang mencabut (nyawa) dengan lemah lembut.", tema: "Hari Kiamat & kebangkitan" },
+      { id: 'fc-583-3', page: 583, zone: 3, surah: "An-Nazi'at : 15", prompt: "هَلْ أَتَاكَ حَدِيثُ ...", answer: "هَلْ أَتَاكَ حَدِيثُ مُوسَىٰ ﴿١٥﴾", trans: "Sudahkah sampai kepadamu (Muhammad) kisah Musa?", tema: "Kisah Nabi Musa & Fir'aun" },
+      { id: 'fc-585-1', page: 585, zone: 1, surah: "'Abasa : 1", prompt: "عَبَسَ وَتَوَلَّىٰ ...", answer: "عَبَسَ وَتَوَلَّىٰ ﴿١﴾ أَن جَاءَهُ الْأَعْمَىٰ ﴿٢﴾", trans: "Dia (Muhammad) berwajah masam dan berpaling, karena seorang buta telah datang kepadanya.", tema: "Teguran terkait Ibnu Ummi Maktum" },
+      { id: 'fc-586-1', page: 586, zone: 4, surah: "At-Takwir : 1", prompt: "إِذَا الشَّمْسُ كُوِّرَتْ ...", answer: "إِذَا الشَّمْسُ كُوِّرَتْ ﴿١﴾ وَإِذَا النُّجُومُ انكَدَرَتْ ﴿٢﴾", trans: "Apabila matahari digulung, dan apabila bintang-bintang berjatuhan.", tema: "Kedahsyatan hari kiamat" },
+      { id: 'fc-587-1', page: 587, zone: 1, surah: "Al-Infitar : 1", prompt: "إِذَا السَّمَاءُ انفَطَرَتْ ...", answer: "إِذَا السَّمَاءُ انفَطَرَتْ ﴿١﴾ وَإِذَا الْكَوَاكِبُ انتَثَرَتْ ﴿٢﴾", trans: "Apabila langit terbelah, dan apabila bintang-bintang jatuh berserakan.", tema: "Kedahsyatan hari kiamat" },
+      { id: 'fc-587-2', page: 587, zone: 3, surah: "Al-Mutaffifin : 1", prompt: "وَيْلٌ لِّلْمُطَفِّفِينَ ...", answer: "وَيْلٌ لِّلْمُطَفِّفِينَ ﴿١﴾ الَّذِينَ إِذَا اكْتَالُوا عَلَى النَّاسِ يَسْتَوْفُونَ ﴿٢﴾", trans: "Celakalah bagi orang-orang yang curang (dalam menakar dan menimbang)!", tema: "Ancaman bagi orang yang curang" },
+      { id: 'fc-589-1', page: 589, zone: 1, surah: "Al-Insyiqaq : 1", prompt: "إِذَا السَّمَاءُ انشَقَّتْ ...", answer: "إِذَا السَّمَاءُ انشَقَّتْ ﴿١﴾ وَأَذِنَتْ لِرَبِّهَا وَحُقَّتْ ﴿٢﴾", trans: "Apabila langit terbelah, dan patuh kepada Tuhannya, dan sudah semestinya patuh.", tema: "Kedahsyatan hari kiamat" },
+      { id: 'fc-590-1', page: 590, zone: 4, surah: "Al-Buruj : 1", prompt: "وَالسَّمَاءِ ذَاتِ الْبُرُوجِ ...", answer: "وَالسَّمَاءِ ذَاتِ الْبُرُوجِ ﴿١﴾ وَالْيَوْمِ الْمَوْعُودِ ﴿٢﴾", trans: "Demi langit yang mempunyai gugusan bintang, dan demi hari yang dijanjikan.", tema: "Sumpah atas pembuat parit" },
+      { id: 'fc-591-1', page: 591, zone: 1, surah: "At-Tariq : 1", prompt: "وَالسَّمَاءِ وَالطَّارِقِ ...", answer: "وَالسَّمَاءِ وَالطَّارِقِ ﴿١﴾ وَمَا أَدْرَاكَ مَا الطَّارِقُ ﴿٢﴾", trans: "Demi langit dan yang datang pada malam hari.", tema: "Hari kebangkitan & malaikat penjaga" },
+      { id: 'fc-591-2', page: 591, zone: 2, surah: "Al-A'la : 1", prompt: "سَبِّحِ اسْمَ رَبِّكَ ...", answer: "سَبِّحِ اسْمَ رَبِّكَ الْأَعْلَى ﴿١﴾ الَّذِي خَلَقَ فَسَوَّىٰ ﴿٢﴾", trans: "Sucikanlah nama Tuhanmu Yang Mahatinggi, yang menciptakan lalu menyempurnakan.", tema: "Pemandangan kekuasaan Allah Swt." },
+      { id: 'fc-592-1', page: 592, zone: 4, surah: "Al-Gasyiyah : 1", prompt: "هَلْ أَتَاكَ حَدِيثُ ...", answer: "هَلْ أَتَاكَ حَدِيثُ الْغَاشِيَةِ ﴿١﴾ وُجُوهٌ يَوْمَئِذٍ خَاشِعَةٌ ﴿٢﴾", trans: "Sudahkah sampai kepadamu berita tentang (hari Kiamat)? Pada hari itu banyak wajah yang tertunduk terhina.", tema: "Peristiwa hari Kiamat" },
+      { id: 'fc-593-1', page: 593, zone: 1, surah: "Al-Fajr : 1", prompt: "وَالْفَجْرِ ﴿١﴾ ...", answer: "وَالْفَجْرِ ﴿١﴾ وَلَيَالٍ عَشْرٍ ﴿٢﴾ وَالشَّفْعِ وَالْوَتْرِ ﴿٣﴾", trans: "Demi fajar, demi malam yang sepuluh, demi yang genap dan yang ganjil.", tema: "Sumpah atas kebinasaan pendusta rasul" },
+      { id: 'fc-594-1', page: 594, zone: 5, surah: "Al-Balad : 1", prompt: "لَا أُقْسِمُ بِهَٰذَا ...", answer: "لَا أُقْسِمُ بِهَٰذَا الْبَلَدِ ﴿١﴾ وَأَنتَ حِلٌّ بِهَٰذَا الْبَلَدِ ﴿٢﴾", trans: "Aku bersumpah dengan negeri ini (Mekah), dan engkau (Muhammad) bertempat di negeri ini.", tema: "Hidup yang penuh perjuangan" },
+      { id: 'fc-595-1', page: 595, zone: 1, surah: "Asy-Syams : 1", prompt: "وَالشَّمْسِ وَضُحَاهَا ...", answer: "وَالشَّمْسِ وَضُحَاهَا ﴿١﴾ وَالْقَمَرِ إِذَا تَلَاهَا ﴿٢﴾", trans: "Demi matahari dan sinarnya pada pagi hari, demi bulan apabila mengiringinya.", tema: "Keutamaan penyucian diri" },
+      { id: 'fc-595-2', page: 595, zone: 3, surah: "Al-Lail : 1", prompt: "وَاللَّيْلِ إِذَا يَغْشَىٰ ...", answer: "وَاللَّيْلِ إِذَا يَغْشَىٰ ﴿١﴾ وَالنَّهَارِ إِذَا تَجَلَّىٰ ﴿٢﴾", trans: "Demi malam apabila menutupi (cahaya siang), demi siang apabila terang benderang.", tema: "Keutamaan infak & akibat bakhil" },
+      { id: 'fc-596-1', page: 596, zone: 5, surah: "Ad-Duha : 1", prompt: "وَالضُّحَىٰ ﴿١﴾ ...", answer: "وَالضُّحَىٰ ﴿١﴾ وَاللَّيْلِ إِذَا سَجَىٰ ﴿٢﴾ مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ ﴿٣﴾", trans: "Demi waktu duha, dan demi malam apabila telah sunyi, Tuhanmu tidak meninggalkan engkau.", tema: "Peneguhan hati Nabi Muhammad Saw." },
+      { id: 'fc-596-2', page: 596, zone: 6, surah: "Asy-Syarh : 1", prompt: "أَلَمْ نَشْرَحْ لَكَ ...", answer: "أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ ﴿١﴾ وَوَضَعْنَا عَنكَ وِزْرَكَ ﴿٢﴾", trans: "Bukankah Kami telah melapangkan dadamu (Muhammad)? dan Kami pun telah menurunkan bebanmu darimu.", tema: "Kedudukan Rasulullah Saw." },
+      { id: 'fc-597-1', page: 597, zone: 1, surah: "At-Tin : 1", prompt: "وَالتِّينِ وَالزَّيْتُونِ ...", answer: "وَالتِّينِ وَالزَّيْتُونِ ﴿١﴾ وَطُورِ سِينِينَ ﴿٢﴾", trans: "Demi (buah) Tin dan (buah) Zaitun, demi Gunung Sinai.", tema: "Pemuliaan manusia" },
+      { id: 'fc-597-2', page: 597, zone: 2, surah: "Al-'Alaq : 1", prompt: "اقْرَأْ بِاسْمِ رَبِّكَ ...", answer: "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ ﴿١﴾ خَلَقَ الْإِنسَانَ مِنْ عَلَقٍ ﴿٢﴾", trans: "Bacalah dengan (menyebut) nama Tuhanmu yang menciptakan, Dia telah menciptakan manusia dari segumpal darah.", tema: "Perintah membaca & berilmu" },
+      { id: 'fc-598-1', page: 598, zone: 4, surah: "Al-Qadr : 1", prompt: "إِنَّا أَنزَلْنَاهُ ...", answer: "إِنَّا أَنزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ ﴿١﴾ وَمَا أَدْرَاكَ مَا لَيْلَةُ الْقَدْرِ ﴿٢﴾", trans: "Sesungguhnya Kami telah menurunkannya (Al-Qur'an) pada malam Qadar.", tema: "Keutamaan Lailatul Qadr" },
+      { id: 'fc-599-1', page: 599, zone: 2, surah: "Az-Zalzalah : 1", prompt: "إِذَا زُلْزِلَتِ ...", answer: "إِذَا زُلْزِلَتِ الْأَرْضُ زِلْزَالَهَا ﴿١﴾ وَأَخْرَجَتِ الْأَرْضُ أَثْقَالَهَا ﴿٢﴾", trans: "Apabila bumi diguncangkan dengan guncangan yang dahsyat, dan bumi telah mengeluarkan beban-beban beratnya.", tema: "Keakuratan hisab di hari Kiamat" },
+      { id: 'fc-600-1', page: 600, zone: 5, surah: "Al-Qari'ah : 1", prompt: "الْقَارِعَةُ ﴿١﴾ ...", answer: "الْقَارِعَةُ ﴿١﴾ مَا الْقَارِعَةُ ﴿٢﴾ وَمَا أَدْرَاكَ مَا الْقَارِعَةُ ﴿٣﴾", trans: "Hari Kiamat, apakah hari Kiamat itu? Dan tahukah kamu apakah hari Kiamat itu?", tema: "Kedahsyatan hari Kiamat" },
+      { id: 'fc-600-2', page: 600, zone: 6, surah: "At-Takasur : 1", prompt: "أَلْهَاكُمُ التَّكَاثُرُ ...", answer: "أَلْهَاكُمُ التَّكَاثُرُ ﴿١﴾ حَتَّىٰ زُرْتُمُ الْمَقَابِرَ ﴿٢﴾", trans: "Bermegah-megahan telah melalaikan kamu, sampai kamu masuk ke dalam kubur.", tema: "Ancaman lalai bermegah-megahan" },
+      { id: 'fc-601-1', page: 601, zone: 1, surah: "Al-'Asr : 1", prompt: "وَالْعَصْرِ ﴿١﴾ ...", answer: "وَالْعَصْرِ ﴿١﴾ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ ﴿٢﴾", trans: "Demi masa, sungguh manusia berada dalam kerugian.", tema: "Perihal orang kafir & beriman" },
+      { id: 'fc-601-2', page: 601, zone: 3, surah: "Al-Fil : 1", prompt: "أَلَمْ تَرَ كَيْفَ ...", answer: "أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ ﴿١﴾", trans: "Tidakkah engkau perhatikan bagaimana Tuhanmu bertindak terhadap pasukan bergajah?", tema: "Kisah pasukan gajah" },
+      { id: 'fc-602-1', page: 602, zone: 5, surah: "Al-Ma'un : 1", prompt: "أَرَأَيْتَ الَّذِي ...", answer: "أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ ﴿١﴾ فَذَٰلِكَ الَّذِي يَدُعُّ الْيَتِيمَ ﴿٢﴾", trans: "Tahukah kamu (orang) yang mendustakan agama? Itulah orang yang menghardik anak yatim.", tema: "Ciri pendusta hari perhitungan" },
+      { id: 'fc-603-1', page: 603, zone: 2, surah: "An-Nasr : 1", prompt: "إِذَا جَاءَ نَصْرُ ...", answer: "إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ ﴿١﴾ وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا ﴿٢﴾", trans: "Apabila telah datang pertolongan Allah dan kemenangan, dan engkau melihat manusia berbondong-bondong masuk agama Allah.", tema: "Peristiwa Fathu Makkah" },
+      { id: 'fc-604-1', page: 604, zone: 4, surah: "Al-Ikhlas : 1", prompt: "قُلْ هُوَ اللَّهُ ...", answer: "قُلْ هُوَ اللَّهُ أَحَدٌ ﴿١﴾ اللَّهُ الصَّمَدُ ﴿٢﴾", trans: "Katakanlah (Muhammad), Dialah Allah, Yang Maha Esa. Allah tempat meminta segala sesuatu.", tema: "Pengesaan Allah Swt." },
+      { id: 'fc-604-2', page: 604, zone: 5, surah: "Al-Falaq : 1", prompt: "قُلْ أَعُوذُ بِرَبِّ ...", answer: "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ﴿١﴾ مِن شَرِّ مَا خَلَقَ ﴿٢﴾", trans: "Katakanlah, Aku berlindung kepada Tuhan yang menguasai subuh (fajar), dari kejahatan makhluk-Nya.", tema: "Perlindungan dari kejahatan makhluk" },
+      { id: 'fc-604-3', page: 604, zone: 6, surah: "An-Nas : 1", prompt: "قُلْ أَعُوذُ بِرَبِّ ...", answer: "قُلْ أَعُوذُ بِرَبِّ النَّاسِ ﴿١﴾ مَلِكِ النَّاسِ ﴿٢﴾", trans: "Katakanlah, Aku berlindung kepada Tuhannya manusia, Raja manusia.", tema: "Perlindungan dari bisikan setan" }
+    ];
+
+    // =========================================================================
+    // 4. STATE & STORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'juz_amma_mushaf15_v2';
+    const mushafCache = {}; // { [pageNum]: { lines: {1..15: [{text, isEnd, surahNum, ayahNum}]}, surahStarts: { [line]: surahNum }, bismillahLines: Set, transList: [...] } }
+
+    let state = {
+      activeTab: 'layout',
+      focusMode: false,
+      spreadIdx: 1, // Mulai di Hal. 583-584 agar langsung tampil 6 warna Kanan & Kiri!
+      displayMode: 'full', // 'full' | 'blur'
+      showTranslation: false, // Default false agar tampilan persis Mushaf 15 baris bersih
+      blockStatus: {},
+      temaCategory: 'Semua',
+      temaSearch: '',
+      fcZoneFilter: 'all',
+      fcStatusFilter: 'all',
+      fcDeck: [...DEFAULT_FLASHCARDS],
+      fcCustomSource: null,
+      fcIndex: 0,
+      fcFlipped: false,
+      fcMastery: {}
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('juz_amma_6zona_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.blockStatus) state.blockStatus = parsed.blockStatus;
+          if (parsed.fcMastery) state.fcMastery = parsed.fcMastery;
+          if (typeof parsed.spreadIdx === 'number' && parsed.spreadIdx >= 0 && parsed.spreadIdx < SPREADS.length) {
+            state.spreadIdx = parsed.spreadIdx;
+          }
+        }
+      } catch (e) { /* ignore */ }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          blockStatus: state.blockStatus,
+          fcMastery: state.fcMastery,
+          spreadIdx: state.spreadIdx
+        }));
+      } catch (e) { /* ignore */ }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    function updateProgressUI() {
+      const total = PAGES_DATA.length * 3;
+      const done = Object.values(state.blockStatus).filter(v => v === 'done').length;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById('progressText').textContent = `${done} dari ${total} blok hafal`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+      document.getElementById('progressPillMobile').textContent = `${done}/${total} hafal`;
+    }
+
+    // =========================================================================
+    // 5. FETCH DATA PRESISI 15 BARIS MUSHAF MADINAH (Quran.com API v4)
+    // =========================================================================
+    async function fetchMushafPage(pageNum) {
+      if (mushafCache[pageNum]) return mushafCache[pageNum];
+
+      // Primary: Quran.com v4 (menyertakan line_number 1..15 asli Mushaf Madinah!)
+      try {
+        const [qRes, tRes] = await Promise.all([
+          fetch(`https://api.quran.com/api/v4/verses/by_page/${pageNum}?words=true&word_fields=text_uthmani,line_number&per_page=100`),
+          fetch(`https://api.alquran.cloud/v1/page/${pageNum}/id.indonesian`)
+        ]);
+        if (!qRes.ok) throw new Error('Quran.com error');
+        const qJson = await qRes.json();
+        const verses = qJson.verses || [];
+
+        let transList = [];
+        if (tRes.ok) {
+          const tJson = await tRes.json();
+          if (tJson.code === 200 && tJson.data && tJson.data.ayahs) {
+            transList = tJson.data.ayahs.map(a => ({
+              surah: a.surah.englishName,
+              num: a.numberInSurah,
+              text: a.text
+            }));
+          }
+        }
+
+        const lines = {};
+        for (let i = 1; i <= 15; i++) lines[i] = [];
+        const surahStarts = {}; // lineNumber -> surahNumber
+        const bismillahLines = new Set();
+
+        verses.forEach(v => {
+          const [surahStr, ayahStr] = v.verse_key.split(':');
+          const surahNum = Number(surahStr);
+          const ayahNum = Number(ayahStr);
+          const words = v.words || [];
+          if (ayahNum === 1 && words.length > 0) {
+            const firstLine = words[0].line_number;
+            // Di Mushaf Madinah 15 baris, 2 baris tepat di atas ayat 1 adalah Header Surah & Basmalah
+            if (firstLine >= 3) {
+              surahStarts[firstLine - 2] = surahNum;
+              bismillahLines.add(firstLine - 1);
+            } else if (firstLine === 2) {
+              surahStarts[1] = surahNum;
+            }
+          }
+          words.forEach(w => {
+            const ln = w.line_number;
+            if (ln >= 1 && ln <= 15) {
+              lines[ln].push({
+                text: w.text_uthmani || w.text || '',
+                isEnd: w.char_type_name === 'end',
+                surahNum,
+                ayahNum
+              });
+            }
+          });
+        });
+
+        const parsed = { lines, surahStarts, bismillahLines, transList, versesRaw: verses, source: 'quran.com' };
+        mushafCache[pageNum] = parsed;
+        return parsed;
+      } catch (err) {
+        // Fallback: AlQuran.cloud (tidak punya line_number eksak, kita distribusikan merata ke 15 baris)
+        try {
+          const [arRes, idRes] = await Promise.all([
+            fetch(`https://api.alquran.cloud/v1/page/${pageNum}/quran-uthmani`),
+            fetch(`https://api.alquran.cloud/v1/page/${pageNum}/id.indonesian`)
+          ]);
+          if (!arRes.ok) throw new Error('Fallback error');
+          const arJson = await arRes.json();
+          const ayahs = arJson.data.ayahs || [];
+          let transList = [];
+          if (idRes.ok) {
+            const idJson = await idRes.json();
+            if (idJson.code === 200) {
+              transList = idJson.data.ayahs.map(a => ({ surah: a.surah.englishName, num: a.numberInSurah, text: a.text }));
+            }
+          }
+          // Tokenisasi kata & bagi merata ke 15 baris (sisakan slot header surah)
+          const tokens = [];
+          ayahs.forEach(a => {
+            if (a.numberInSurah === 1) {
+              tokens.push({ type: 'banner', surahNum: a.surah.number });
+              tokens.push({ type: 'bismillah' });
+            }
+            const cleanText = a.text.replace(/^بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\s*/, '').trim();
+            cleanText.split(/\s+/).forEach(word => {
+              if (word) tokens.push({ type: 'word', text: word, isEnd: false, surahNum: a.surah.number, ayahNum: a.numberInSurah });
+            });
+            tokens.push({ type: 'word', text: toArabicNum(a.numberInSurah), isEnd: true, surahNum: a.surah.number, ayahNum: a.numberInSurah });
+          });
+
+          const lines = {};
+          for (let i = 1; i <= 15; i++) lines[i] = [];
+          const surahStarts = {};
+          const bismillahLines = new Set();
+
+          let curLine = 1;
+          const wordCount = tokens.filter(t => t.type === 'word').length;
+          const specialLines = tokens.filter(t => t.type !== 'word').length;
+          const availTextLines = Math.max(1, 15 - specialLines);
+          const targetWordsPerLine = Math.ceil(wordCount / availTextLines);
+
+          tokens.forEach(t => {
+            if (curLine > 15) curLine = 15;
+            if (t.type === 'banner') {
+              if (lines[curLine].length > 0 && curLine < 15) curLine++;
+              surahStarts[curLine] = t.surahNum;
+              if (curLine < 15) curLine++;
+            } else if (t.type === 'bismillah') {
+              bismillahLines.add(curLine);
+              if (curLine < 15) curLine++;
+            } else {
+              lines[curLine].push(t);
+              if (lines[curLine].length >= targetWordsPerLine && curLine < 15 && !t.isEnd) {
+                curLine++;
+              } else if (lines[curLine].length >= targetWordsPerLine - 1 && t.isEnd && curLine < 15) {
+                curLine++;
+              }
+            }
+          });
+
+          const parsed = { lines, surahStarts, bismillahLines, transList, versesRaw: ayahs, source: 'alquran.cloud' };
+          mushafCache[pageNum] = parsed;
+          return parsed;
+        } catch (err2) {
+          return null;
+        }
+      }
+    }
+
+    // =========================================================================
+    // 6. RENDER TAB 1: BUKU MUSHAF MADINAH 15 BARIS (3 BLOK × 5 BARIS PER HAL.)
+    // =========================================================================
+    function initSpreadSelect() {
+      const sel = document.getElementById('spreadSelect');
+      sel.innerHTML = SPREADS.map((s, i) => `<option value="${i}">${s.label}</option>`).join('');
+      sel.value = String(state.spreadIdx);
+    }
+
+    function renderMarginColHTML(pageNum, zones) {
+      return `
+        <div class="margin-col" aria-label="Status Hafalan Blok">
+          ${zones.map(z => {
+            const zm = ZONE_META[z];
+            const key = `${pageNum}-${z}`;
+            const st = state.blockStatus[key] || 'none';
+            const cls = st === 'done' ? 'is-done' : (st === 'review' ? 'is-review' : '');
+            const icon = st === 'done' ? '✓' : (st === 'review' ? '↻' : '○');
+            const iconCls = st === 'done' ? 'text-emerald-700' : (st === 'review' ? 'text-amber-700' : 'text-slate-400');
+            return `
+              <button data-cycle-status="${key}" class="margin-zone-btn zone-${z} ${cls}" title="${zm.label} (${zm.rows}) — Klik untuk ubah status">
+                <span class="text-[10px] font-bold leading-none ${iconCls}">${icon}</span>
+                <span class="text-[9px] font-semibold text-slate-600 leading-tight mt-0.5" style="writing-mode: vertical-rl; transform: rotate(180deg);">${zm.short}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderLineInnerHTML(ln, pageData) {
+      if (pageData.surahStarts[ln]) {
+        const sNum = pageData.surahStarts[ln];
+        const sAr = SURAH_NAMES_AR[sNum] || '';
+        const sLat = SURAH_NAMES_LATIN[sNum] || '';
+        return {
+          cls: 'surah-banner',
+          html: `<span class="surah-banner-pill" title="${sLat}">${sAr}</span>`
+        };
+      }
+      if (pageData.bismillahLines.has(ln)) {
+        return {
+          cls: 'bismillah-line',
+          html: `<span>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>`
+        };
+      }
+      const words = pageData.lines[ln] || [];
+      if (words.length === 0) {
+        return { cls: 'is-centered', html: `<span class="opacity-0">.</span>` };
+      }
+
+      const isBlur = state.displayMode === 'blur';
+      const isLastShort = words.length <= 4 && ln >= 14;
+      const cls = isLastShort ? 'is-centered' : '';
+
+      if (!isBlur) {
+        const html = words.map(w =>
+          w.isEnd
+            ? `<span class="ayah-orn">${w.text}</span>`
+            : `<span>${w.text}</span>`
+        ).join(' ');
+        return { cls, html };
+      } else {
+        // Mode Tutup Mushaf: tampilkan 1–2 kata pertama di kanan, blur sisanya
+        const firstPart = words.slice(0, Math.min(2, words.length)).map(w =>
+          w.isEnd ? `<span class="ayah-orn">${w.text}</span>` : `<span class="font-bold">${w.text}</span>`
+        ).join(' ');
+        const restPart = words.slice(2).map(w =>
+          w.isEnd ? `<span class="ayah-orn">${w.text}</span>` : `<span>${w.text}</span>`
+        ).join(' ');
+        return {
+          cls,
+          html: restPart
+            ? `${firstPart} <span class="line-blur-rest flex-1 flex items-center justify-between gap-1" title="Klik baris untuk mengintip">${restPart}</span>`
+            : firstPart
+        };
+      }
+    }
+
+    async function renderSpread() {
+      const spread = SPREADS[state.spreadIdx];
+      document.getElementById('spreadSelect').value = String(state.spreadIdx);
+      document.getElementById('prevSpreadBtn').disabled = state.spreadIdx === 0;
+      document.getElementById('nextSpreadBtn').disabled = state.spreadIdx === SPREADS.length - 1;
+      const focusLbl = document.getElementById('focusSpreadLabel');
+      if (focusLbl) focusLbl.textContent = spread.right ? `Hal. ${spread.right}–${spread.left}` : `Hal. ${spread.left}`;
+
+      const container = document.getElementById('spreadContainer');
+      const notice = document.getElementById('apiNotice');
+      const transPanel = document.getElementById('translationPanel');
+      const transContent = document.getElementById('translationContent');
+      notice.classList.add('hidden');
+
+      // Urutan visual: KIRI (halaman genap) di kiri, KANAN (halaman ganjil) di kanan
+      const cols = [];
+      if (spread.left) cols.push({ pageNum: spread.left, side: 'left', zones: [4, 5, 6] });
+      else cols.push({ empty: true, side: 'left' });
+      if (spread.right) cols.push({ pageNum: spread.right, side: 'right', zones: [1, 2, 3] });
+      else cols.push({ empty: true, side: 'right' });
+
+      // Render skeleton mushaf 15 baris
+      container.innerHTML = cols.map(col => {
+        if (col.empty) {
+          return `
+            <div class="hidden lg:flex mushaf-page mushaf-page-right items-center justify-center text-center p-10 min-h-[600px]">
+              <p class="font-arabic text-4xl text-stone-400 mb-3">الْجُزْءُ الثَّلَاثُونَ</p>
+              <p class="text-sm font-semibold text-stone-600">Halaman 581 (Akhir Juz 29)</p>
+              <p class="text-xs text-stone-400 mt-1 max-w-xs">Juz Amma dimulai dari halaman kiri (582). Klik <strong>Berikutnya →</strong> untuk membuka pasangan halaman penuh 6 warna.</p>
+            </div>
+          `;
+        }
+        const meta = PAGES_DATA.find(p => p.page === col.pageNum);
+        const pageSideCls = col.side === 'left' ? 'mushaf-page-left' : 'mushaf-page-right';
+        const marginHTML = renderMarginColHTML(col.pageNum, col.zones);
+
+        const skeletonZones = col.zones.map(z => `
+          <div class="mushaf-zone-band zone-${z}">
+            ${[1,2,3,4,5].map(() => `<div class="mushaf-line"><span class="h-3 w-full bg-white/40 rounded animate-pulse"></span></div>`).join('')}
+          </div>
+        `).join('');
+
+        return `
+          <div class="mushaf-page ${pageSideCls}" id="mushafPage-${col.pageNum}">
+            <!-- Header kecil khas pinggir atas mushaf -->
+            <div class="flex items-center justify-between text-[11px] text-stone-600 mb-1.5 px-1">
+              <span class="font-semibold">Juz 30 · ${meta ? meta.header : ''}</span>
+              <button data-jump-tema="${col.pageNum}" class="text-[11px] font-semibold text-emerald-700 hover:underline">
+                Tema Ayat →
+              </button>
+            </div>
+
+            <!-- Bingkai Mushaf + Tab Margin Hufaz di sisi luar -->
+            <div class="mushaf-with-margin">
+              ${col.side === 'left' ? marginHTML : ''}
+              <div class="mushaf-outer-frame clickable-focus" data-focus-trigger="true" title="Klik untuk fokus layar penuh">
+                <div class="mushaf-inner-frame" id="mushafLines-${col.pageNum}">
+                  ${skeletonZones}
+                </div>
+              </div>
+              ${col.side === 'right' ? marginHTML : ''}
+            </div>
+
+            <!-- Footer Nomor Halaman Mushaf -->
+            <div class="flex items-center justify-center gap-3 mt-1.5 text-stone-600">
+              <span class="h-px w-12 bg-[#C8B899]"></span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-[#C8B899] bg-white/70 text-xs font-semibold">
+                <span class="font-arabic text-sm leading-none">${toArabicNum(col.pageNum)}</span>
+                <span class="text-[10px] text-stone-400">(${col.pageNum})</span>
+              </span>
+              <span class="h-px w-12 bg-[#C8B899]"></span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Klik area bingkai mushaf untuk masuk mode layar penuh / fokus
+      container.querySelectorAll('[data-focus-trigger]').forEach(el => {
+        el.addEventListener('click', (e) => {
+          if (state.focusMode) return;
+          if (state.displayMode === 'blur') return; // jangan ganggu klik mengintip baris
+          if (e.target.closest('button')) return;
+          setFocusMode(true);
+        });
+      });
+
+      // Bind jump tema
+      container.querySelectorAll('[data-jump-tema]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = btn.getAttribute('data-jump-tema');
+          state.temaCategory = 'Semua';
+          state.temaSearch = p;
+          document.getElementById('temaSearch').value = p;
+          switchTab('tema');
+        });
+      });
+
+      // Bind status margin buttons
+      const bindMarginButtons = (root) => {
+        root.querySelectorAll('[data-cycle-status]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const key = btn.getAttribute('data-cycle-status');
+            const cur = state.blockStatus[key] || 'none';
+            const next = cur === 'none' ? 'review' : (cur === 'review' ? 'done' : 'none');
+            state.blockStatus[key] = next;
+            saveState();
+            updateProgressUI();
+
+            btn.classList.remove('is-done', 'is-review');
+            const iconSpan = btn.querySelector('span:first-child');
+            if (next === 'done') {
+              btn.classList.add('is-done');
+              iconSpan.textContent = '✓';
+              iconSpan.className = 'text-[10px] font-bold leading-none text-emerald-700';
+            } else if (next === 'review') {
+              btn.classList.add('is-review');
+              iconSpan.textContent = '↻';
+              iconSpan.className = 'text-[10px] font-bold leading-none text-amber-700';
+            } else {
+              iconSpan.textContent = '○';
+              iconSpan.className = 'text-[10px] font-bold leading-none text-slate-400';
+            }
+          });
+        });
+      };
+      bindMarginButtons(container);
+
+      // Load data 15 baris asli untuk tiap halaman
+      let apiFailed = false;
+      const transBlocks = [];
+
+      for (const col of cols) {
+        if (col.empty) continue;
+        const pageData = await fetchMushafPage(col.pageNum);
+        const linesWrap = document.getElementById(`mushafLines-${col.pageNum}`);
+        if (!linesWrap) continue;
+
+        if (!pageData) {
+          apiFailed = true;
+          const meta = PAGES_DATA.find(p => p.page === col.pageNum);
+          linesWrap.innerHTML = col.zones.map((z, idx) => {
+            const th = meta && meta.themes[idx] ? meta.themes[idx] : (meta ? meta.themes[0] : null);
+            return `
+              <div class="mushaf-zone-band zone-${z} p-4 flex flex-col justify-center min-h-[14rem] text-center">
+                <span class="badge-${z} text-[11px] font-bold px-2.5 py-0.5 rounded-full mx-auto mb-2">${ZONE_META[z].label} · ${ZONE_META[z].rows}</span>
+                <p class="text-xs font-semibold text-slate-800">${th ? th.range : ''}</p>
+                <p class="text-xs text-slate-600 mt-1 max-w-xs mx-auto">${th ? th.text : 'Teks mushaf sedang tidak dapat dimuat.'}</p>
+              </div>
+            `;
+          }).join('');
+        } else {
+          // Render tepat 15 baris dibagi ke 3 zona (1-5, 6-10, 11-15)
+          linesWrap.innerHTML = col.zones.map((z, zIdx) => {
+            const startLine = zIdx * 5 + 1;
+            const endLine = startLine + 4;
+            let zoneLinesHTML = '';
+            for (let ln = startLine; ln <= endLine; ln++) {
+              const info = renderLineInnerHTML(ln, pageData);
+              zoneLinesHTML += `<div class="mushaf-line ${info.cls}" data-line="${ln}">${info.html}</div>`;
+            }
+            return `<div class="mushaf-zone-band zone-${z}">${zoneLinesHTML}</div>`;
+          }).join('');
+
+          // Klik baris untuk mengintip di mode Tutup (Kata Awal)
+          if (state.displayMode === 'blur') {
+            linesWrap.querySelectorAll('.mushaf-line').forEach(el => {
+              el.addEventListener('click', () => el.classList.toggle('revealed'));
+            });
+          }
+
+          if (pageData.transList && pageData.transList.length > 0) {
+            transBlocks.push(`
+              <div class="space-y-1.5">
+                <p class="text-xs font-bold text-slate-900 pb-1 border-b border-stone-200">Halaman ${col.pageNum} (${col.side === 'right' ? 'Kanan' : 'Kiri'})</p>
+                ${pageData.transList.map(t => `<p><span class="font-semibold text-slate-800">${t.surah} ${t.num}:</span> ${t.text}</p>`).join('')}
+              </div>
+            `);
+          }
+        }
+      }
+
+      if (apiFailed) {
+        notice.textContent = 'Teks mushaf 15 baris sedang tidak dapat dimuat dari server Al-Qur\'an. Struktur 6 zona warna, Tema Ayat (dari PDF), dan Flashcard tetap aktif.';
+        notice.classList.remove('hidden');
+      }
+
+      if (state.showTranslation && transBlocks.length > 0) {
+        transPanel.classList.remove('hidden');
+        transContent.innerHTML = transBlocks.join('');
+      } else {
+        transPanel.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 7. RENDER TAB 2: TEMA AYAT
+    // =========================================================================
+    function renderTema() {
+      const grid = document.getElementById('temaGrid');
+      const empty = document.getElementById('temaEmpty');
+      const q = state.temaSearch.trim().toLowerCase();
+      const cat = state.temaCategory;
+
+      const filteredPages = PAGES_DATA.map(p => {
+        const matchingThemes = p.themes.filter(t => {
+          const matchCat = cat === 'Semua' || t.cat === cat;
+          const matchQ = !q ||
+            String(p.page).includes(q) ||
+            p.header.toLowerCase().includes(q) ||
+            t.range.toLowerCase().includes(q) ||
+            t.text.toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+        return { ...p, matchingThemes };
+      }).filter(p => p.matchingThemes.length > 0);
+
+      if (filteredPages.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = filteredPages.map(p => {
+        const zoneTone = p.side === 'right' ? 'badge-1' : 'badge-4';
+        const sideLabel = p.side === 'right' ? 'Kanan' : 'Kiri';
+        return `
+          <div class="bg-[#FDFBF6] border border-[#D9CEB8] rounded-2xl p-4 shadow-sm flex flex-col justify-between gap-3">
+            <div class="space-y-2.5">
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-stone-800 text-white">Hal. ${p.page}</span>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${zoneTone}">${sideLabel}</span>
+                </div>
+                <h3 class="text-sm font-bold text-slate-900 mt-1.5">${p.header}</h3>
+              </div>
+              <ul class="space-y-2">
+                ${p.matchingThemes.map(t => `
+                  <li class="text-xs rounded-xl bg-white/80 border border-stone-200/80 p-2.5">
+                    <div class="flex items-center justify-between gap-2 mb-0.5">
+                      <span class="font-bold text-slate-800">${t.range}</span>
+                      <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-stone-100 text-stone-600 shrink-0">${t.cat}</span>
+                    </div>
+                    <p class="text-slate-600 leading-relaxed">${t.text}</p>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+            <div class="flex items-center gap-2 pt-2 border-t border-stone-200/70">
+              <button data-open-page="${p.page}" class="flex-1 text-xs font-semibold px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 transition">
+                Buka Mushaf Hal. ${p.page}
+              </button>
+              <button data-practice-page="${p.page}" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-stone-300 hover:bg-white text-slate-700 transition">
+                Flashcard
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-open-page]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = Number(btn.getAttribute('data-open-page'));
+          const idx = SPREADS.findIndex(s => s.left === p || s.right === p);
+          if (idx !== -1) {
+            state.spreadIdx = idx;
+            saveState();
+            switchTab('layout');
+          }
+        });
+      });
+
+      grid.querySelectorAll('[data-practice-page]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = Number(btn.getAttribute('data-practice-page'));
+          buildFlashcardFromPage(p);
+        });
+      });
+    }
+
+    // =========================================================================
+    // 8. RENDER TAB 3: FLASHCARD POTONGAN AYAT (3D FLIP)
+    // =========================================================================
+    function getFilteredCards() {
+      return state.fcDeck.filter(c => {
+        const matchZ = state.fcZoneFilter === 'all' || String(c.zone) === state.fcZoneFilter;
+        const mStatus = state.fcMastery[c.id] || 'review';
+        const matchS = state.fcStatusFilter === 'all' ||
+          (state.fcStatusFilter === 'mastered' && mStatus === 'mastered') ||
+          (state.fcStatusFilter === 'review' && mStatus !== 'mastered');
+        return matchZ && matchS;
+      });
+    }
+
+    function renderFlashcard() {
+      const cards = getFilteredCards();
+      const empty = document.getElementById('fcEmpty');
+      const stage = document.getElementById('fcStage');
+      const counter = document.getElementById('fcCounter');
+      const srcBadge = document.getElementById('fcActiveSourceBadge');
+      const resetDeckBtn = document.getElementById('fcResetDeckBtn');
+
+      if (state.fcCustomSource) {
+        srcBadge.textContent = state.fcCustomSource;
+        srcBadge.classList.remove('hidden');
+        resetDeckBtn.classList.remove('hidden');
+      } else {
+        srcBadge.classList.add('hidden');
+        resetDeckBtn.classList.add('hidden');
+      }
+
+      if (cards.length === 0) {
+        empty.classList.remove('hidden');
+        stage.classList.add('hidden');
+        counter.textContent = '0 / 0';
+        return;
+      }
+
+      empty.classList.add('hidden');
+      stage.classList.remove('hidden');
+
+      if (state.fcIndex >= cards.length) state.fcIndex = 0;
+      if (state.fcIndex < 0) state.fcIndex = cards.length - 1;
+
+      const card = cards[state.fcIndex];
+      const zm = ZONE_META[card.zone] || ZONE_META[1];
+      const mastery = state.fcMastery[card.id] || 'none';
+
+      counter.textContent = `${state.fcIndex + 1} / ${cards.length}`;
+
+      document.getElementById('flipInner').classList.toggle('is-flipped', state.fcFlipped);
+      document.getElementById('fcFront').className = `flip-face zone-${zm.id} shadow-sm`;
+
+      const fBadge = document.getElementById('fcFrontBadge');
+      fBadge.className = `text-xs font-semibold px-2.5 py-1 rounded-full badge-${zm.id}`;
+      fBadge.textContent = `${zm.label} · ${zm.colorName}`;
+
+      const bBadge = document.getElementById('fcBackBadge');
+      bBadge.className = `text-xs font-semibold px-2.5 py-1 rounded-full badge-${zm.id}`;
+      bBadge.textContent = `Hal. ${card.page} · ${zm.label}`;
+
+      document.getElementById('fcFrontMeta').textContent = `Hal. ${card.page} · ${zm.rows}`;
+      document.getElementById('fcFrontArabic').textContent = card.prompt;
+
+      const mDot = document.getElementById('fcMasteryDot');
+      if (mastery === 'mastered') {
+        mDot.textContent = '✓ Sudah Hafal';
+        mDot.className = 'text-emerald-700 font-semibold';
+      } else if (mastery === 'review') {
+        mDot.textContent = '↻ Perlu Diulang';
+        mDot.className = 'text-amber-700 font-semibold';
+      } else {
+        mDot.textContent = '';
+      }
+
+      document.getElementById('fcBackSurah').textContent = card.surah;
+      document.getElementById('fcBackArabic').textContent = card.answer;
+      document.getElementById('fcBackTranslation').textContent = card.trans || 'Buka tab Mushaf 15 Baris dan centang Terjemahan untuk melihat arti lengkap.';
+      document.getElementById('fcBackTema').textContent = card.tema ? `Tema: ${card.tema}` : '';
+    }
+
+    async function buildFlashcardFromPage(pageNum) {
+      const pageData = await fetchMushafPage(pageNum);
+      const meta = PAGES_DATA.find(p => p.page === pageNum);
+      const isRight = meta && meta.side === 'right';
+      const zones = isRight ? [1, 2, 3] : [4, 5, 6];
+
+      if (!pageData || !pageData.lines) {
+        const fallbackCards = DEFAULT_FLASHCARDS.filter(c => c.page === pageNum);
+        if (fallbackCards.length > 0) {
+          state.fcDeck = fallbackCards;
+          state.fcCustomSource = `Fokus Hal. ${pageNum}`;
+          state.fcZoneFilter = 'all';
+          state.fcStatusFilter = 'all';
+          document.getElementById('fcZoneFilter').value = 'all';
+          document.getElementById('fcStatusFilter').value = 'all';
+          state.fcIndex = 0;
+          state.fcFlipped = false;
+          switchTab('flashcard');
+          showToast(`Memuat ${fallbackCards.length} flashcard Hal. ${pageNum}`);
+        } else {
+          showToast('Koneksi ayat tidak tersedia; menampilkan deck utama.');
+          switchTab('flashcard');
+        }
+        return;
+      }
+
+      // Bangun flashcard per baris (potongan awal baris -> lanjutan baris!) agar selaras dengan hafalan mushaf 15 baris
+      const newCards = [];
+      for (let ln = 1; ln <= 15; ln++) {
+        if (pageData.surahStarts[ln] || pageData.bismillahLines.has(ln)) continue;
+        const words = pageData.lines[ln] || [];
+        if (words.length < 2) continue;
+
+        const zIdx = Math.floor((ln - 1) / 5);
+        const zoneId = zones[zIdx];
+        const firstW = words[0];
+        const surahLat = SURAH_NAMES_LATIN[firstW.surahNum] || '';
+        const temaObj = meta && meta.themes[zIdx] ? meta.themes[zIdx] : (meta ? meta.themes[0] : null);
+
+        const promptText = words.slice(0, Math.min(2, words.length)).filter(w => !w.isEnd).map(w => w.text).join(' ') + ' ...';
+        const fullText = words.map(w => w.isEnd ? `﴿${w.text}﴾` : w.text).join(' ');
+
+        newCards.push({
+          id: `line-${pageNum}-${ln}`,
+          page: pageNum,
+          zone: zoneId,
+          surah: `${surahLat} · Baris ${ln} (Ayat ${firstW.ayahNum})`,
+          prompt: promptText,
+          answer: fullText,
+          trans: `Potongan hafalan baris ke-${ln} pada zona ${ZONE_META[zoneId].label}.`,
+          tema: temaObj ? temaObj.text : ''
+        });
+      }
+
+      if (newCards.length > 0) {
+        state.fcDeck = newCards;
+        state.fcCustomSource = `Hal. ${pageNum} (${newCards.length} baris)`;
+        state.fcZoneFilter = 'all';
+        state.fcStatusFilter = 'all';
+        document.getElementById('fcZoneFilter').value = 'all';
+        document.getElementById('fcStatusFilter').value = 'all';
+        state.fcIndex = 0;
+        state.fcFlipped = false;
+        switchTab('flashcard');
+        showToast(`${newCards.length} flashcard per baris siap dari Hal. ${pageNum}!`);
+      }
+    }
+
+    // =========================================================================
+    // 9. NAVIGASI TAB & EVENT LISTENERS
+    // =========================================================================
+    function setFocusMode(enable) {
+      state.focusMode = Boolean(enable);
+      document.body.classList.toggle('focus-mode', state.focusMode);
+      const blurBtn = document.getElementById('focusBlurBtn');
+      if (blurBtn) blurBtn.textContent = state.displayMode === 'blur' ? 'Tampil Ayat' : 'Tutup Ayat';
+      if (state.focusMode) {
+        try {
+          if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+            const p = document.documentElement.requestFullscreen();
+            if (p && p.catch) p.catch(() => {});
+          }
+        } catch (e) { /* fallback ke CSS full-screen */ }
+      } else {
+        try {
+          if (document.fullscreenElement && document.exitFullscreen) {
+            const p = document.exitFullscreen();
+            if (p && p.catch) p.catch(() => {});
+          }
+        } catch (e) { /* ignore */ }
+      }
+    }
+
+    function switchTab(tabName) {
+      if (state.focusMode && tabName !== 'layout') setFocusMode(false);
+      state.activeTab = tabName;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        if (btn.getAttribute('data-tab') === tabName) {
+          btn.className = 'nav-tab flex-1 md:flex-none whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-slate-900 shadow-sm';
+        } else {
+          btn.className = 'nav-tab flex-1 md:flex-none whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition';
+        }
+      });
+
+      if (tabName === 'layout') renderSpread();
+      if (tabName === 'tema') renderTema();
+      if (tabName === 'flashcard') renderFlashcard();
+    }
+
+    function setupEvents() {
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+      });
+
+      document.getElementById('prevSpreadBtn').addEventListener('click', () => {
+        if (state.spreadIdx > 0) { state.spreadIdx--; saveState(); renderSpread(); }
+      });
+      document.getElementById('nextSpreadBtn').addEventListener('click', () => {
+        if (state.spreadIdx < SPREADS.length - 1) { state.spreadIdx++; saveState(); renderSpread(); }
+      });
+      document.getElementById('spreadSelect').addEventListener('change', (e) => {
+        state.spreadIdx = Number(e.target.value);
+        saveState();
+        renderSpread();
+      });
+
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.displayMode = btn.getAttribute('data-mode');
+          document.querySelectorAll('.mode-btn').forEach(b => {
+            if (b === btn) b.className = 'mode-btn px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-sm transition';
+            else b.className = 'mode-btn px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition';
+          });
+          renderSpread();
+        });
+      });
+
+      document.getElementById('toggleTranslation').addEventListener('change', (e) => {
+        state.showTranslation = e.target.checked;
+        renderSpread();
+      });
+
+      document.getElementById('addPageToFlashcardBtn').addEventListener('click', () => {
+        const sp = SPREADS[state.spreadIdx];
+        const target = sp.right || sp.left;
+        if (target) buildFlashcardFromPage(target);
+      });
+
+      // Mode Fokus / Layar Penuh
+      document.getElementById('enterFocusBtn').addEventListener('click', () => setFocusMode(true));
+      document.getElementById('exitFocusBtn').addEventListener('click', () => setFocusMode(false));
+      document.getElementById('focusPrevBtn').addEventListener('click', () => {
+        if (state.spreadIdx > 0) { state.spreadIdx--; saveState(); renderSpread(); }
+      });
+      document.getElementById('focusNextBtn').addEventListener('click', () => {
+        if (state.spreadIdx < SPREADS.length - 1) { state.spreadIdx++; saveState(); renderSpread(); }
+      });
+      document.getElementById('focusBlurBtn').addEventListener('click', () => {
+        state.displayMode = state.displayMode === 'blur' ? 'full' : 'blur';
+        document.getElementById('focusBlurBtn').textContent = state.displayMode === 'blur' ? 'Tampil Ayat' : 'Tutup Ayat';
+        document.querySelectorAll('.mode-btn').forEach(b => {
+          if (b.getAttribute('data-mode') === state.displayMode) b.className = 'mode-btn px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-sm transition';
+          else b.className = 'mode-btn px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition';
+        });
+        renderSpread();
+      });
+      document.addEventListener('fullscreenchange', () => {
+        if (!document.fullscreenElement && state.focusMode) {
+          state.focusMode = false;
+          document.body.classList.remove('focus-mode');
+        }
+      });
+
+      document.getElementById('temaSearch').addEventListener('input', (e) => {
+        state.temaSearch = e.target.value;
+        renderTema();
+      });
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.temaCategory = btn.getAttribute('data-cat');
+          document.querySelectorAll('.cat-btn').forEach(b => {
+            if (b === btn) b.className = 'cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-700 text-white transition';
+            else b.className = 'cat-btn px-3 py-1.5 rounded-full text-xs font-medium bg-stone-200/70 text-slate-700 hover:bg-stone-200 transition';
+          });
+          renderTema();
+        });
+      });
+
+      const flipAction = () => {
+        state.fcFlipped = !state.fcFlipped;
+        document.getElementById('flipInner').classList.toggle('is-flipped', state.fcFlipped);
+      };
+      document.getElementById('flashcardBox').addEventListener('click', flipAction);
+
+      document.getElementById('fcPrevBtn').addEventListener('click', () => {
+        state.fcFlipped = false; state.fcIndex--; renderFlashcard();
+      });
+      document.getElementById('fcNextBtn').addEventListener('click', () => {
+        state.fcFlipped = false; state.fcIndex++; renderFlashcard();
+      });
+      document.getElementById('fcReviewBtn').addEventListener('click', () => {
+        const cards = getFilteredCards();
+        if (!cards.length) return;
+        state.fcMastery[cards[state.fcIndex].id] = 'review';
+        saveState();
+        state.fcFlipped = false; state.fcIndex++; renderFlashcard();
+        showToast('Ditandai: Perlu diulang');
+      });
+      document.getElementById('fcMasterBtn').addEventListener('click', () => {
+        const cards = getFilteredCards();
+        if (!cards.length) return;
+        state.fcMastery[cards[state.fcIndex].id] = 'mastered';
+        saveState();
+        state.fcFlipped = false; state.fcIndex++; renderFlashcard();
+        showToast('Mantap! Sudah hafal');
+      });
+      document.getElementById('fcShuffleBtn').addEventListener('click', () => {
+        for (let i = state.fcDeck.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [state.fcDeck[i], state.fcDeck[j]] = [state.fcDeck[j], state.fcDeck[i]];
+        }
+        state.fcIndex = 0; state.fcFlipped = false; renderFlashcard();
+        showToast('Urutan kartu diacak');
+      });
+      document.getElementById('fcResetDeckBtn').addEventListener('click', () => {
+        state.fcDeck = [...DEFAULT_FLASHCARDS];
+        state.fcCustomSource = null;
+        state.fcIndex = 0; state.fcFlipped = false; renderFlashcard();
+        showToast('Kembali ke deck utama');
+      });
+      document.getElementById('fcZoneFilter').addEventListener('change', (e) => {
+        state.fcZoneFilter = e.target.value; state.fcIndex = 0; state.fcFlipped = false; renderFlashcard();
+      });
+      document.getElementById('fcStatusFilter').addEventListener('change', (e) => {
+        state.fcStatusFilter = e.target.value; state.fcIndex = 0; state.fcFlipped = false; renderFlashcard();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+        if (state.activeTab === 'layout') {
+          if (e.key === 'f' || e.key === 'F') {
+            e.preventDefault();
+            setFocusMode(!state.focusMode);
+          } else if (e.key === 'Escape' && state.focusMode) {
+            setFocusMode(false);
+          } else if (state.focusMode && e.code === 'ArrowRight') {
+            if (state.spreadIdx < SPREADS.length - 1) { state.spreadIdx++; saveState(); renderSpread(); }
+          } else if (state.focusMode && e.code === 'ArrowLeft') {
+            if (state.spr
