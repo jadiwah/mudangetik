@@ -68,7 +68,7 @@
 
     .mushaf-page {
       background-color: var(--mushaf-paper);
-      padding: 0.85rem 0.75rem 0.7rem;
+      padding: 0.55rem 0.3rem 0.55rem;
       display: flex;
       flex-direction: column;
       position: relative;
@@ -98,11 +98,12 @@
 
     /* Frame Ganda Khas Mushaf Madinah */
     .mushaf-outer-frame {
-      border: 2px solid var(--mushaf-frame);
-      padding: 3px;
+      border: 1.5px solid var(--mushaf-frame);
+      padding: 2px;
       border-radius: 4px;
       background-color: var(--mushaf-paper);
       flex: 1;
+      min-width: 0;
       display: flex;
       flex-direction: column;
     }
@@ -126,19 +127,27 @@
     }
 
     .mushaf-line {
-      height: 2.85rem;
+      height: 2.55rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       direction: rtl;
-      padding: 0 0.55rem;
+      padding: 0 0.28rem;
       font-family: 'Amiri Quran', 'Amiri', 'Traditional Arabic', serif;
-      font-size: clamp(1.08rem, 2.2vw, 1.44rem);
+      font-size: clamp(0.72rem, 3.25vw, 1.18rem);
       color: var(--mushaf-ink);
       line-height: 1;
       border-bottom: 1px solid rgba(0, 0, 0, 0.035);
       white-space: nowrap;
       overflow: hidden;
+      gap: 0.1rem;
+    }
+    @media (min-width: 640px) {
+      .mushaf-line {
+        height: 2.85rem;
+        padding: 0 0.55rem;
+        font-size: clamp(1rem, 2.15vw, 1.38rem);
+      }
     }
     @media (min-width: 1024px) {
       .mushaf-line {
@@ -195,17 +204,17 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 1.35em;
-      height: 1.35em;
+      min-width: 1.28em;
+      height: 1.28em;
       font-family: 'Amiri', serif;
-      font-size: 0.68em;
+      font-size: 0.66em;
       line-height: 1;
-      border: 1.5px solid #8D7C5D;
+      border: 1px solid #8D7C5D;
       border-radius: 9999px;
-      background-color: rgba(255, 255, 255, 0.7);
+      background-color: rgba(255, 255, 255, 0.72);
       color: #2C3531;
-      padding: 0 0.18em;
-      margin: 0 0.08em;
+      padding: 0 0.12em;
+      margin: 0 0.04em;
       flex-shrink: 0;
     }
 
@@ -231,19 +240,25 @@
     }
     .mushaf-with-margin {
       display: flex;
-      gap: 0.4rem;
+      gap: 0.18rem;
       flex: 1;
       align-items: stretch;
+      min-width: 0;
+    }
+    @media (min-width: 640px) {
+      .mushaf-with-margin {
+        gap: 0.3rem;
+      }
     }
     .margin-col {
       display: flex;
       flex-direction: column;
-      width: 2.35rem;
+      width: 1.15rem;
       flex-shrink: 0;
     }
     @media (min-width: 640px) {
       .margin-col {
-        width: 2.65rem;
+        width: 1.45rem;
       }
     }
     .margin-zone-btn {
@@ -252,13 +267,13 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.2rem;
+      gap: 0.15rem;
       border: 1px solid rgba(0, 0, 0, 0.1);
-      border-radius: 4px;
+      border-radius: 3px;
       margin: 1px 0;
       cursor: pointer;
       transition: transform 0.12s ease, filter 0.12s ease;
-      padding: 0.25rem 0.1rem;
+      padding: 0.15rem 0;
       text-align: center;
     }
     .margin-zone-btn:hover {
@@ -311,6 +326,127 @@
       animation: fadeIn 0.22s ease-out;
     }
 
+    /* Game Susun Mushaf Chips */
+    .susun-chip {
+      font-family: 'Amiri Quran', 'Amiri', 'Traditional Arabic', serif;
+      direction: rtl;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .susun-chip:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+    }
+    .susun-chip:active {
+      transform: scale(0.97);
+    }
+    .susun-chip.is-correct {
+      background-color: #D1FAE5 !important;
+      border-color: #059669 !important;
+      color: #065F46 !important;
+    }
+    .susun-chip.is-wrong {
+      background-color: #FFE4E6 !important;
+      border-color: #E11D48 !important;
+      color: #9F1239 !important;
+    }
+    .susun-dropzone {
+      min-height: 7.5rem;
+      border: 2px dashed rgba(141, 124, 93, 0.45);
+      border-radius: 0.9rem;
+      background-color: rgba(255, 255, 255, 0.65);
+    }
+    .puzzle-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 4.5rem;
+      min-height: 1.75rem;
+      padding: 0.1rem 0.55rem;
+      margin: 0.12rem 0.15rem;
+      border-radius: 0.45rem;
+      border: 1.5px dashed rgba(100, 90, 72, 0.45);
+      background-color: rgba(255, 255, 255, 0.55);
+      color: #1F2937;
+      font-family: 'Amiri Quran', 'Amiri', 'Traditional Arabic', serif;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      vertical-align: middle;
+    }
+    .puzzle-slot.is-active {
+      border-style: solid;
+      border-color: #059669;
+      background-color: rgba(236, 253, 245, 0.9);
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.22);
+    }
+    .puzzle-slot.is-filled {
+      border-style: solid;
+      border-color: #B5A17E;
+      background-color: rgba(255, 255, 255, 0.92);
+      min-width: 0;
+    }
+    .puzzle-slot.is-correct {
+      border-color: #059669 !important;
+      background-color: #D1FAE5 !important;
+      color: #065F46 !important;
+    }
+    .puzzle-slot.is-wrong {
+      border-color: #E11D48 !important;
+      background-color: #FFE4E6 !important;
+      color: #9F1239 !important;
+    }
+    .puzzle-line-slot {
+      width: 100%;
+      min-height: 2.3rem;
+      justify-content: space-between;
+      padding: 0.15rem 0.55rem;
+      margin: 0.12rem 0;
+    }
+    .puzzle-frag-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1 1 auto;
+      min-width: 2rem;
+      min-height: 1.9rem;
+      padding: 0.08rem 0.35rem;
+      margin: 0 0.08rem;
+      border-radius: 0.35rem;
+      border: 1.25px dashed rgba(95, 84, 66, 0.52);
+      background-color: rgba(255, 255, 255, 0.62);
+      color: #1F2937;
+      font-family: 'Amiri Quran', 'Amiri', 'Traditional Arabic', serif;
+      font-size: clamp(0.68rem, 2.85vw, 1.12rem);
+      line-height: 1.3;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .puzzle-frag-slot.is-active {
+      border-style: solid;
+      border-color: #059669;
+      background-color: rgba(236, 253, 245, 0.92);
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.2);
+    }
+    .puzzle-frag-slot.is-filled {
+      border-style: solid;
+      border-color: #B5A17E;
+      background-color: rgba(255, 255, 255, 0.94);
+    }
+    .puzzle-frag-slot.is-correct {
+      border-color: #059669 !important;
+      background-color: #D1FAE5 !important;
+      color: #065F46 !important;
+    }
+    .puzzle-frag-slot.is-wrong {
+      border-color: #E11D48 !important;
+      background-color: #FFE4E6 !important;
+      color: #9F1239 !important;
+    }
+
     /* Mode Fokus / Layar Penuh (Tanpa Distraksi) */
     body.focus-mode {
       background-color: #E7E2D7;
@@ -325,11 +461,19 @@
     body.focus-mode main {
       max-width: 100%;
       width: 100%;
-      padding: 0.5rem 0.5rem 4.25rem;
+      padding: 0.25rem 0.2rem 4.8rem;
       display: flex;
       flex-direction: column;
       justify-content: center;
       min-height: 100vh;
+    }
+    @media (max-width: 639px) {
+      body.focus-mode .mushaf-line {
+        font-size: clamp(0.74rem, 3.45vw, 1.1rem);
+        height: calc((100vh - 8.5rem) / 15);
+        min-height: 2.15rem;
+        max-height: 2.85rem;
+      }
     }
     @media (min-width: 1024px) {
       body.focus-mode main {
@@ -383,15 +527,18 @@
       </div>
 
       <!-- Tab Navigasi -->
-      <nav class="flex items-center gap-1 bg-stone-200/70 p-1 rounded-xl self-start md:self-auto w-full md:w-auto overflow-x-auto" aria-label="Menu Utama">
-        <button data-tab="layout" class="nav-tab flex-1 md:flex-none whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-slate-900 shadow-sm">
-          Mushaf 15 Baris
+      <nav class="flex items-center gap-1 bg-stone-200/70 p-1 rounded-xl w-full md:w-auto" aria-label="Menu Utama">
+        <button data-tab="layout" class="nav-tab flex-1 md:flex-none whitespace-nowrap px-2 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold transition bg-white text-slate-900 shadow-sm">
+          <span class="sm:hidden">Mushaf</span><span class="hidden sm:inline">Mushaf 15 Baris</span>
         </button>
-        <button data-tab="tema" class="nav-tab flex-1 md:flex-none whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition">
-          Tema Ayat
+        <button data-tab="tema" class="nav-tab flex-1 md:flex-none whitespace-nowrap px-2 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition">
+          <span class="sm:hidden">Tema</span><span class="hidden sm:inline">Tema Ayat</span>
         </button>
-        <button data-tab="flashcard" class="nav-tab flex-1 md:flex-none whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition">
+        <button data-tab="flashcard" class="nav-tab flex-1 md:flex-none whitespace-nowrap px-2 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition">
           Flashcard
+        </button>
+        <button data-tab="game" class="nav-tab flex-1 md:flex-none whitespace-nowrap px-2 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition">
+          <span class="sm:hidden">Games</span><span class="hidden sm:inline">Susun Mushaf</span>
         </button>
       </nav>
 
@@ -508,6 +655,9 @@
     <section id="tab-flashcard" class="tab-panel hidden fade-in space-y-5">
       <div class="bg-[#FDFBF6] border border-[#D9CEB8] rounded-2xl p-4 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <div class="flex flex-wrap items-center gap-2">
+          <select id="fcSurahFilter" class="px-3 py-1.5 rounded-lg border border-stone-300 bg-white text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+            <option value="all">Semua Surah (Deck Utama)</option>
+          </select>
           <select id="fcZoneFilter" class="px-3 py-1.5 rounded-lg border border-stone-300 bg-white text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-600">
             <option value="all">Semua Zona Warna</option>
             <option value="1">Kanan Atas (Sage)</option>
@@ -591,6 +741,94 @@
             </button>
           </div>
           <p class="text-center text-xs text-stone-500">Pintasan keyboard: <kbd class="px-1.5 py-0.5 rounded bg-stone-200 text-slate-700">Spasi</kbd> balik kartu · <kbd class="px-1.5 py-0.5 rounded bg-stone-200 text-slate-700">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-stone-200 text-slate-700">→</kbd> pindah kartu</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: GAMES SUSUN MUSHAF ==================== -->
+    <section id="tab-game" class="tab-panel hidden fade-in space-y-4">
+      <!-- Bar Kontrol Game -->
+      <div class="bg-[#FDFBF6] border border-[#D9CEB8] rounded-2xl p-3 sm:p-4 shadow-sm flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Pilih Halaman -->
+            <select id="gamePageSelect" class="px-2.5 py-1.5 rounded-lg border border-stone-300 bg-white text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+            </select>
+            <!-- Cakupan: 1 Halaman Penuh atau 1 Blok Warna -->
+            <select id="gameScopeSelect" class="px-2.5 py-1.5 rounded-lg border border-stone-300 bg-white text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+              <option value="all">1 Halaman Penuh (15 Baris)</option>
+              <option value="0">1 Blok: Atas (Baris 1–5)</option>
+              <option value="1">1 Blok: Tengah (Baris 6–10)</option>
+              <option value="2">1 Blok: Bawah (Baris 11–15)</option>
+            </select>
+          </div>
+          <!-- Jenis Game -->
+          <div class="inline-flex rounded-lg border border-stone-300 bg-stone-100 p-0.5 text-[11px] sm:text-xs font-semibold">
+            <button data-game-mode="fragment" class="game-mode-btn px-2.5 sm:px-3 py-1 rounded-md bg-white text-slate-900 shadow-sm transition" title="Penggalan ayat persis mengikuti 15 baris mushaf">Susun Mushaf</button>
+            <button data-game-mode="ayah" class="game-mode-btn px-2.5 sm:px-3 py-1 rounded-md text-slate-600 hover:text-slate-900 transition" title="Susun 1 ayat utuh per slot">Susun Surah</button>
+            <button data-game-mode="line" class="game-mode-btn px-2.5 sm:px-3 py-1 rounded-md text-slate-600 hover:text-slate-900 transition" title="Susun 1 baris penuh">Per Baris</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex flex-wrap items-center gap-2 font-semibold">
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200" id="gameScoreBadge">Skor: 0</span>
+            <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200" id="gameStreakBadge">Terisi: 0/0</span>
+            <button id="gameMuteBtn" class="px-2.5 py-1 rounded-lg border border-stone-300 bg-white hover:bg-stone-50 text-slate-700 transition">
+              Suara: Hidup
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="gameHintBtn" class="px-3 py-1.5 rounded-lg border border-stone-300 bg-white hover:bg-stone-50 font-semibold text-slate-700 transition">
+              Bantuan
+            </button>
+            <button id="gameShuffleBtn" class="px-3 py-1.5 rounded-lg border border-stone-300 bg-white hover:bg-stone-50 font-semibold text-slate-700 transition">
+              Acak Ulang
+            </button>
+            <button id="gameCheckBtn" class="px-3.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-semibold transition">
+              Periksa
+            </button>
+            <button id="gameNextBtn" class="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-900 text-white font-semibold transition">
+              Ganti Hal. →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Umpan Balik -->
+      <div id="gameFeedback" class="hidden max-w-4xl mx-auto rounded-xl px-4 py-3 text-xs sm:text-sm font-medium border"></div>
+
+      <!-- MUSHAF KOSONG (Dengan Penanda Ayat Tetap di Posisinya!) -->
+      <div class="max-w-4xl mx-auto space-y-4">
+        <div class="mushaf-page rounded-2xl border border-[#C9BCA2] shadow-md p-2.5 sm:p-4">
+          <div class="flex items-center justify-between text-[11px] text-stone-600 mb-1.5 px-1">
+            <span id="gameMushafHeader" class="font-semibold">Mushaf Kosong · Hal. 604</span>
+            <span id="gameScopeBadge" class="text-[11px] font-semibold text-emerald-700">1 Halaman Penuh</span>
+          </div>
+          <div class="mushaf-outer-frame">
+            <div class="mushaf-inner-frame" id="gameMushafCanvas">
+              <!-- Diisi oleh JS: 3 zona warna pastel dengan penanda ayat tetap tampil & slot kosong -->
+            </div>
+          </div>
+          <div class="flex items-center justify-center gap-3 mt-1.5 text-stone-600">
+            <span class="h-px w-10 bg-[#C8B899]"></span>
+            <span id="gameMushafPageNum" class="text-xs font-semibold px-2.5 py-0.5 rounded-full border border-[#C8B899] bg-white/70">Hal. 604</span>
+            <span class="h-px w-10 bg-[#C8B899]"></span>
+          </div>
+        </div>
+
+        <!-- Bank Potongan Ayat / Baris Acak -->
+        <div class="bg-[#FDFBF6] border border-[#D9CEB8] rounded-2xl p-3.5 sm:p-4 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xs sm:text-sm font-bold text-slate-800">Potongan Acak — Ketuk untuk mengisi kotak yang disorot</h3>
+              <p class="text-[11px] text-slate-500">Ketuk kotak di dalam mushaf yang sudah terisi jika ingin mengembalikannya ke sini.</p>
+            </div>
+            <button id="gameClearBtn" class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-lg border border-stone-200 text-stone-600 hover:text-rose-700 hover:bg-rose-50 transition">
+              Kosongkan
+            </button>
+          </div>
+          <div id="gamePoolZone" class="min-h-[4.5rem] p-2.5 rounded-xl bg-stone-100/70 border border-stone-200/80 flex flex-wrap gap-2 items-start justify-start" dir="rtl"></div>
         </div>
       </div>
     </section>
@@ -948,14 +1186,98 @@
       blockStatus: {},
       temaCategory: 'Semua',
       temaSearch: '',
+      fcSurahFilter: 'all',
       fcZoneFilter: 'all',
       fcStatusFilter: 'all',
       fcDeck: [...DEFAULT_FLASHCARDS],
       fcCustomSource: null,
       fcIndex: 0,
       fcFlipped: false,
-      fcMastery: {}
+      fcMastery: {},
+      gameMode: 'fragment', // 'fragment' (Susun Mushaf) | 'ayah' (Susun Surah) | 'line' (Per Baris)
+      gamePageNum: 604, // Mulai di Hal. 604 (Al-Ikhlas, Al-Falaq, An-Nas) agar akrab & langsung seru!
+      gameScope: 'all', // 'all' | '0' (Atas) | '1' (Tengah) | '2' (Bawah)
+      gameSlots: [], // { id, zoneId, lineNum, expectedText, ayahMarker, placed: null|{id, text}, status }
+      gamePool: [],  // { id, text }
+      gameActiveSlotIdx: 0,
+      gameScore: 0,
+      gameMuted: false,
+      gameSolvedCurrent: false
     };
+
+    // Bank soal bawaan (bekerja langsung meski offline)
+    const GAME_STARTER_WORDS = [
+      { page: 604, zone: 4, ref: "Al-Ikhlas : 1–2", trans: "Katakanlah: Dialah Allah, Yang Maha Esa. Allah tempat meminta segala sesuatu.", tokens: ["قُلْ", "هُوَ", "اللَّهُ", "أَحَدٌ", "اللَّهُ", "الصَّمَدُ"] },
+      { page: 604, zone: 4, ref: "Al-Ikhlas : 3–4", trans: "Dia tidak beranak dan tidak pula diperanakkan, dan tidak ada sesuatu yang setara dengan-Nya.", tokens: ["لَمْ", "يَلِدْ", "وَلَمْ", "يُولَدْ", "وَلَمْ", "يَكُنْ", "لَهُ", "كُفُوًا", "أَحَدٌ"] },
+      { page: 604, zone: 5, ref: "Al-Falaq : 1–2", trans: "Katakanlah: Aku berlindung kepada Tuhan yang menguasai subuh, dari kejahatan makhluk-Nya.", tokens: ["قُلْ", "أَعُوذُ", "بِرَبِّ", "الْفَلَقِ", "مِنْ", "شَرِّ", "مَا", "خَلَقَ"] },
+      { page: 604, zone: 6, ref: "An-Nas : 1–3", trans: "Katakanlah: Aku berlindung kepada Tuhannya manusia, Raja manusia, sembahan manusia.", tokens: ["قُلْ", "أَعُوذُ", "بِرَبِّ", "النَّاسِ", "مَلِكِ", "النَّاسِ", "إِلَٰهِ", "النَّاسِ"] },
+      { page: 601, zone: 1, ref: "Al-'Asr : 1–2", trans: "Demi masa, sungguh manusia berada dalam kerugian.", tokens: ["وَالْعَصْرِ", "إِنَّ", "الْإِنْسَانَ", "لَفِي", "خُسْرٍ"] },
+      { page: 602, zone: 6, ref: "Al-Kausar : 1–2", trans: "Sungguh Kami telah memberimu nikmat yang banyak. Maka laksanakanlah salat karena Tuhanmu dan berkurbanlah.", tokens: ["إِنَّا", "أَعْطَيْنَاكَ", "الْكَوْثَرَ", "فَصَلِّ", "لِرَبِّكَ", "وَانْحَرْ"] },
+      { page: 603, zone: 2, ref: "An-Nasr : 1", trans: "Apabila telah datang pertolongan Allah dan kemenangan.", tokens: ["إِذَا", "جَاءَ", "نَصْرُ", "اللَّهِ", "وَالْفَتْحُ"] },
+      { page: 582, zone: 4, ref: "An-Naba' : 1–2", trans: "Tentang apakah mereka saling bertanya-tanya? Tentang berita yang besar.", tokens: ["عَمَّ", "يَتَسَاءَلُونَ", "عَنِ", "النَّبَإِ", "الْعَظِيمِ"] },
+      { page: 582, zone: 5, ref: "An-Naba' : 17", trans: "Sungguh hari keputusan adalah suatu waktu yang telah ditetapkan.", tokens: ["إِنَّ", "يَوْمَ", "الْفَصْلِ", "كَانَ", "مِيقَاتًا"] },
+      { page: 596, zone: 5, ref: "Ad-Duha : 3", trans: "Tuhanmu tidak meninggalkan engkau (Muhammad) dan tidak (pula) membencimu.", tokens: ["مَا", "وَدَّعَكَ", "رَبُّكَ", "وَمَا", "قَلَىٰ"] },
+      { page: 596, zone: 6, ref: "Asy-Syarh : 5–6", trans: "Maka sesungguhnya bersama kesulitan ada kemudahan.", tokens: ["فَإِنَّ", "مَعَ", "الْعُسْرِ", "يُسْرًا", "إِنَّ", "مَعَ", "الْعُسْرِ", "يُسْرًا"] },
+      { page: 598, zone: 4, ref: "Al-Qadr : 1", trans: "Sesungguhnya Kami telah menurunkannya (Al-Qur'an) pada malam Qadar.", tokens: ["إِنَّا", "أَنْزَلْنَاهُ", "فِي", "لَيْلَةِ", "الْقَدْرِ"] }
+    ];
+
+    const GAME_STARTER_LINES = [
+      {
+        page: 604, zone: 4, ref: "Al-Ikhlas : 1–4",
+        trans: "Susun urutan ayat Surah Al-Ikhlas dengan benar.",
+        tokens: ["قُلْ هُوَ اللَّهُ أَحَدٌ ﴿١﴾", "اللَّهُ الصَّمَدُ ﴿٢﴾", "لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾", "وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ ﴿٤﴾"]
+      },
+      {
+        page: 602, zone: 6, ref: "Al-Kausar : 1–3",
+        trans: "Susun urutan ayat Surah Al-Kausar dengan benar.",
+        tokens: ["إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ ﴿١﴾", "فَصَلِّ لِرَبِّكَ وَانْحَرْ ﴿٢﴾", "إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ ﴿٣﴾"]
+      },
+      {
+        page: 601, zone: 1, ref: "Al-'Asr : 1–3",
+        trans: "Susun urutan ayat Surah Al-'Asr dengan benar.",
+        tokens: ["وَالْعَصْرِ ﴿١﴾", "إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ ﴿٢﴾", "إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ ﴿٣﴾"]
+      },
+      {
+        page: 603, zone: 2, ref: "An-Nasr : 1–3",
+        trans: "Susun urutan ayat Surah An-Nasr dengan benar.",
+        tokens: ["إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ ﴿١﴾", "وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا ﴿٢﴾", "فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ إِنَّهُ كَانَ تَوَّابًا ﴿٣﴾"]
+      },
+      {
+        page: 596, zone: 5, ref: "Ad-Duha : 1–4",
+        trans: "Susun urutan awal Surah Ad-Duha dengan benar.",
+        tokens: ["وَالضُّحَىٰ ﴿١﴾", "وَاللَّيْلِ إِذَا سَجَىٰ ﴿٢﴾", "مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ ﴿٣﴾", "وَلَلْآخِرَةُ خَيْرٌ لَكَ مِنَ الْأُولَىٰ ﴿٤﴾"]
+      },
+      {
+        page: 587, zone: 1, ref: "Al-Infitar : 1–4",
+        trans: "Susun urutan awal Surah Al-Infitar dengan benar.",
+        tokens: ["إِذَا السَّمَاءُ انفَطَرَتْ ﴿١﴾", "وَإِذَا الْكَوَاكِبُ انتَثَرَتْ ﴿٢﴾", "وَإِذَا الْبِحَارُ فُجِّرَتْ ﴿٣﴾", "وَإِذَا الْقُبُورُ بُعْثِرَتْ ﴿٤﴾"]
+      }
+    ];
+
+    let _audioCtx = null;
+    function playGameTone(type) {
+      if (state.gameMuted) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!_audioCtx) _audioCtx = new AudioCtx();
+        if (_audioCtx.state === 'suspended') _audioCtx.resume();
+        const now = _audioCtx.currentTime;
+        const notes = type === 'correct' ? [523.25, 659.25, 783.99] : (type === 'tap' ? [440] : [260, 220]);
+        notes.forEach((freq, i) => {
+          const osc = _audioCtx.createOscillator();
+          const gain = _audioCtx.createGain();
+          osc.type = type === 'wrong' ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.08);
+          gain.gain.setValueAtTime(0.06, now + i * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.22);
+          osc.connect(gain);
+          gain.connect(_audioCtx.destination);
+          osc.start(now + i * 0.08);
+          osc.stop(now + i * 0.08 + 0.24);
+        });
+      } catch (e) { /* ignore audio errors */ }
+    }
 
     function loadState() {
       try {
@@ -1153,8 +1475,8 @@
             const iconCls = st === 'done' ? 'text-emerald-700' : (st === 'review' ? 'text-amber-700' : 'text-slate-400');
             return `
               <button data-cycle-status="${key}" class="margin-zone-btn zone-${z} ${cls}" title="${zm.label} (${zm.rows}) — Klik untuk ubah status">
-                <span class="text-[10px] font-bold leading-none ${iconCls}">${icon}</span>
-                <span class="text-[9px] font-semibold text-slate-600 leading-tight mt-0.5" style="writing-mode: vertical-rl; transform: rotate(180deg);">${zm.short}</span>
+                <span class="text-[9px] font-bold leading-none ${iconCls}">${icon}</span>
+                <span class="text-[7.5px] sm:text-[8.5px] font-semibold text-slate-600 leading-none tracking-tight mt-0.5" style="writing-mode: vertical-rl; transform: rotate(180deg);">${zm.short}</span>
               </button>
             `;
           }).join('')}
@@ -1494,6 +1816,89 @@
     // =========================================================================
     // 8. RENDER TAB 3: FLASHCARD POTONGAN AYAT (3D FLIP)
     // =========================================================================
+    const surahCache = {};
+
+    function initFcSurahSelect() {
+      const sel = document.getElementById('fcSurahFilter');
+      if (!sel || sel.options.length > 1) return;
+      for (let s = 78; s <= 114; s++) {
+        const opt = document.createElement('option');
+        opt.value = String(s);
+        opt.textContent = `${s}. ${SURAH_NAMES_LATIN[s] || ''}`;
+        sel.appendChild(opt);
+      }
+      sel.value = state.fcSurahFilter;
+    }
+
+    async function loadFlashcardsForSurah(surahVal) {
+      state.fcSurahFilter = surahVal;
+      state.fcIndex = 0;
+      state.fcFlipped = false;
+
+      if (surahVal === 'all') {
+        state.fcDeck = [...DEFAULT_FLASHCARDS];
+        state.fcCustomSource = null;
+        renderFlashcard();
+        return;
+      }
+
+      const sNum = Number(surahVal);
+      const sName = SURAH_NAMES_LATIN[sNum] || `Surah ${sNum}`;
+
+      const matchPage = PAGES_DATA.find(p => p.header.toLowerCase().includes(sName.toLowerCase().split(' ')[0]));
+      const pageNum = matchPage ? matchPage.page : 604;
+      const isRight = matchPage ? matchPage.side === 'right' : false;
+      const zones = isRight ? [1, 2, 3] : [4, 5, 6];
+
+      if (surahCache[sNum]) {
+        state.fcDeck = surahCache[sNum];
+        state.fcCustomSource = `Surah ${sName} (${state.fcDeck.length} ayat)`;
+        renderFlashcard();
+        return;
+      }
+
+      showToast(`Memuat flashcard Surah ${sName}...`);
+      try {
+        const res = await fetch(`https://api.alquran.cloud/v1/surah/${sNum}/editions/quran-uthmani,id.indonesian`);
+        if (!res.ok) throw new Error('HTTP error');
+        const json = await res.json();
+        if (json.code !== 200 || !json.data || json.data.length < 2) throw new Error('API error');
+        const arAyahs = json.data[0].ayahs || [];
+        const idAyahs = json.data[1].ayahs || [];
+        const cards = arAyahs.map((a, idx) => {
+          const zIdx = Math.min(2, Math.floor((idx / Math.max(1, arAyahs.length)) * 3));
+          const clean = a.text.replace(/^بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\s*/, '').trim();
+          const promptWords = clean.split(/\s+/).slice(0, 2).join(' ');
+          return {
+            id: `surah-${sNum}-${a.numberInSurah}`,
+            page: pageNum,
+            zone: zones[zIdx],
+            surah: `${sName} : ${a.numberInSurah}`,
+            prompt: `${promptWords} ...`,
+            answer: `${clean} ﴿${toArabicNum(a.numberInSurah)}﴾`,
+            trans: idAyahs[idx] ? idAyahs[idx].text : '',
+            tema: `Surah ${sName} (Hal. ${pageNum})`
+          };
+        });
+        surahCache[sNum] = cards;
+        state.fcDeck = cards;
+        state.fcCustomSource = `Surah ${sName} (${cards.length} ayat)`;
+        renderFlashcard();
+      } catch (err) {
+        const fallback = DEFAULT_FLASHCARDS.filter(c => c.surah.toLowerCase().includes(sName.toLowerCase()));
+        if (fallback.length > 0) {
+          state.fcDeck = fallback;
+          state.fcCustomSource = `Surah ${sName} (offline)`;
+          showToast(`Offline: menampilkan ${fallback.length} kartu ${sName}`);
+        } else {
+          state.fcDeck = [];
+          state.fcCustomSource = `Surah ${sName}`;
+          showToast(`Tidak dapat memuat ayat Surah ${sName} saat offline.`);
+        }
+        renderFlashcard();
+      }
+    }
+
     function getFilteredCards() {
       return state.fcDeck.filter(c => {
         const matchZ = state.fcZoneFilter === 'all' || String(c.zone) === state.fcZoneFilter;
@@ -1643,6 +2048,584 @@
     // =========================================================================
     // 9. NAVIGASI TAB & EVENT LISTENERS
     // =========================================================================
+    // =========================================================================
+    // 8B. RENDER TAB 4: GAMES SUSUN MUSHAF KOSONG (1 HALAMAN PENUH / 1 BLOK)
+    // =========================================================================
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      if (a.length > 1 && a.every((item, idx) => item === arr[idx])) {
+        [a[0], a[1]] = [a[1], a[0]];
+      }
+      return a;
+    }
+
+    function initGamePageSelect() {
+      const sel = document.getElementById('gamePageSelect');
+      if (!sel || sel.options.length > 0) return;
+      PAGES_DATA.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = String(p.page);
+        opt.textContent = `Hal. ${p.page} — ${p.header}`;
+        sel.appendChild(opt);
+      });
+      sel.value = String(state.gamePageNum);
+    }
+
+    // Fallback lokal halaman 604 (Al-Ikhlas, Al-Falaq, An-Nas) bila offline
+    function getOfflinePage604Fallback() {
+      return {
+        isOfflineFallback: true,
+        blocks: [
+          {
+            surahNum: 112,
+            ayahs: [
+              { ayahNum: 1, text: "قُلْ هُوَ اللَّهُ أَحَدٌ" },
+              { ayahNum: 2, text: "اللَّهُ الصَّمَدُ" },
+              { ayahNum: 3, text: "لَمْ يَلِدْ وَلَمْ يُولَدْ" },
+              { ayahNum: 4, text: "وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ" }
+            ]
+          },
+          {
+            surahNum: 113,
+            ayahs: [
+              { ayahNum: 1, text: "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ" },
+              { ayahNum: 2, text: "مِنْ شَرِّ مَا خَلَقَ" },
+              { ayahNum: 3, text: "وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ" },
+              { ayahNum: 4, text: "وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ" },
+              { ayahNum: 5, text: "وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ" }
+            ]
+          },
+          {
+            surahNum: 114,
+            ayahs: [
+              { ayahNum: 1, text: "قُلْ أَعُوذُ بِرَبِّ النَّاسِ" },
+              { ayahNum: 2, text: "مَلِكِ النَّاسِ" },
+              { ayahNum: 3, text: "إِلَٰهِ النَّاسِ" },
+              { ayahNum: 4, text: "مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ" },
+              { ayahNum: 5, text: "الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ" },
+              { ayahNum: 6, text: "مِنَ الْجِنَّةِ وَالنَّاسِ" }
+            ]
+          }
+        ]
+      };
+    }
+
+    function getTargetZones(pageNum) {
+      const meta = PAGES_DATA.find(p => p.page === pageNum);
+      return meta && meta.side === 'right' ? [1, 2, 3] : [4, 5, 6];
+    }
+
+    function isZoneActiveForGame(zIdx) {
+      return state.gameScope === 'all' || Number(state.gameScope) === zIdx;
+    }
+
+    async function loadGameMushaf() {
+      const pageNum = state.gamePageNum;
+      const meta = PAGES_DATA.find(p => p.page === pageNum);
+      const zones = getTargetZones(pageNum);
+      const canvas = document.getElementById('gameMushafCanvas');
+      const fb = document.getElementById('gameFeedback');
+      fb.classList.add('hidden');
+
+      document.getElementById('gameMushafHeader').textContent = `Mushaf Kosong · Hal. ${pageNum} (${meta ? meta.header : ''})`;
+      document.getElementById('gameMushafPageNum').innerHTML = `<span class="font-arabic text-sm">${toArabicNum(pageNum)}</span> (${pageNum})`;
+
+      const scopeText = state.gameScope === 'all'
+        ? '1 Halaman Penuh (15 Baris)'
+        : `${ZONE_META[zones[Number(state.gameScope)]].label} (${ZONE_META[zones[Number(state.gameScope)]].rows})`;
+      document.getElementById('gameScopeBadge').textContent = scopeText;
+
+      canvas.innerHTML = `<div class="p-8 text-center text-xs text-stone-500">Menyiapkan mushaf kosong halaman ${pageNum}...</div>`;
+
+      const pageData = await fetchMushafPage(pageNum);
+      state.gameSlots = [];
+      state.gamePool = [];
+      state.gameSolvedCurrent = false;
+      state.gameActiveSlotIdx = 0;
+
+      if (!pageData || !pageData.lines) {
+        // Offline fallback (pakai Al-Ikhlas, Al-Falaq, An-Nas)
+        const off = getOfflinePage604Fallback();
+        state._gameOfflineBlocks = off.blocks;
+        state._gamePageData = null;
+        off.blocks.forEach((blk, zIdx) => {
+          if (!isZoneActiveForGame(zIdx)) return;
+          if (state.gameMode === 'ayah' || state.gameMode === 'fragment') {
+            blk.ayahs.forEach(a => {
+              state.gameSlots.push({
+                id: `off-${blk.surahNum}-${a.ayahNum}`,
+                zoneId: zones[zIdx],
+                zIdx,
+                ayahMarker: toArabicNum(a.ayahNum),
+                expectedText: a.text,
+                placed: null,
+                status: 'neutral'
+              });
+            });
+          } else {
+            blk.ayahs.forEach(a => {
+              state.gameSlots.push({
+                id: `off-ln-${blk.surahNum}-${a.ayahNum}`,
+                zoneId: zones[zIdx],
+                zIdx,
+                ayahMarker: toArabicNum(a.ayahNum),
+                expectedText: a.text,
+                placed: null,
+                status: 'neutral'
+              });
+            });
+          }
+        });
+      } else {
+        state._gameOfflineBlocks = null;
+        state._gamePageData = pageData;
+
+        if (state.gameMode === 'fragment') {
+          // SUSUN MUSHAF ASLI: tiap baris 1-15 dipecah tepat di penanda akhir ayat (isEnd),
+          // sehingga setiap penggalan ayat masuk ke slot persis di baris & posisi Mushaf Madinah!
+          for (let ln = 1; ln <= 15; ln++) {
+            if (pageData.surahStarts[ln] || pageData.bismillahLines.has(ln)) continue;
+            const zIdx = Math.floor((ln - 1) / 5);
+            if (!isZoneActiveForGame(zIdx)) continue;
+            const words = pageData.lines[ln] || [];
+            let segWords = [];
+            let segCount = 0;
+            words.forEach(w => {
+              if (w.isEnd) {
+                if (segWords.length > 0) {
+                  state.gameSlots.push({
+                    id: `frag-${ln}-${segCount}`,
+                    zoneId: zones[zIdx],
+                    zIdx,
+                    lineNum: ln,
+                    endMarker: w.text,
+                    expectedText: segWords.join(' '),
+                    placed: null,
+                    status: 'neutral'
+                  });
+                  segWords = [];
+                  segCount++;
+                }
+              } else if (w.text.trim()) {
+                segWords.push(w.text);
+              }
+            });
+            if (segWords.length > 0) {
+              state.gameSlots.push({
+                id: `frag-${ln}-${segCount}`,
+                zoneId: zones[zIdx],
+                zIdx,
+                lineNum: ln,
+                endMarker: null,
+                expectedText: segWords.join(' '),
+                placed: null,
+                status: 'neutral'
+              });
+            }
+          }
+        } else if (state.gameMode === 'ayah') {
+          // Kumpulkan ayat-ayat dari halaman (berdasarkan zona 1-5, 6-10, 11-15)
+          const ayahMap = new Map();
+          for (let ln = 1; ln <= 15; ln++) {
+            const zIdx = Math.floor((ln - 1) / 5);
+            const words = pageData.lines[ln] || [];
+            words.forEach(w => {
+              const key = `${w.surahNum}:${w.ayahNum}`;
+              if (!ayahMap.has(key)) {
+                ayahMap.set(key, { key, surahNum: w.surahNum, ayahNum: w.ayahNum, zIdx, zoneId: zones[zIdx], words: [] });
+              }
+              if (!w.isEnd && w.text.trim()) ayahMap.get(key).words.push(w.text);
+            });
+          }
+          ayahMap.forEach(entry => {
+            if (!isZoneActiveForGame(entry.zIdx)) return;
+            if (entry.words.length === 0) return;
+            state.gameSlots.push({
+              id: `slot-${entry.key}`,
+              zoneId: entry.zoneId,
+              zIdx: entry.zIdx,
+              surahNum: entry.surahNum,
+              ayahNum: entry.ayahNum,
+              ayahMarker: toArabicNum(entry.ayahNum),
+              expectedText: entry.words.join(' '),
+              placed: null,
+              status: 'neutral'
+            });
+          });
+        } else {
+          // Per Baris: tiap baris ayat (1-15 kecuali header surah / bismillah) menjadi 1 slot kosong
+          for (let ln = 1; ln <= 15; ln++) {
+            if (pageData.surahStarts[ln] || pageData.bismillahLines.has(ln)) continue;
+            const words = pageData.lines[ln] || [];
+            if (words.length === 0) continue;
+            const zIdx = Math.floor((ln - 1) / 5);
+            if (!isZoneActiveForGame(zIdx)) continue;
+            const textOnly = words.map(w => w.isEnd ? `﴿${w.text}﴾` : w.text).join(' ');
+            state.gameSlots.push({
+              id: `ln-${ln}`,
+              zoneId: zones[zIdx],
+              zIdx,
+              lineNum: ln,
+              ayahMarker: `ب ${toArabicNum(ln)}`,
+              expectedText: textOnly,
+              placed: null,
+              status: 'neutral'
+            });
+          }
+        }
+      }
+
+      // Acak bank potongan dari semua slot kosong
+      state.gamePool = shuffleArray(state.gameSlots.map(s => ({ id: s.id, text: s.expectedText })));
+      renderGameMushaf();
+    }
+
+    function selectNextEmptySlot() {
+      const next = state.gameSlots.findIndex(s => !s.placed);
+      state.gameActiveSlotIdx = next !== -1 ? next : 0;
+    }
+
+    function renderGameMushaf() {
+      const pageNum = state.gamePageNum;
+      const zones = getTargetZones(pageNum);
+      const canvas = document.getElementById('gameMushafCanvas');
+      const poolZone = document.getElementById('gamePoolZone');
+
+      const filledCount = state.gameSlots.filter(s => s.placed).length;
+      document.getElementById('gameScoreBadge').textContent = `Skor: ${state.gameScore}`;
+      document.getElementById('gameStreakBadge').textContent = `Terisi: ${filledCount}/${state.gameSlots.length}`;
+
+      // Pastikan active slot valid
+      if (state.gameActiveSlotIdx >= state.gameSlots.length) state.gameActiveSlotIdx = 0;
+
+      const slotMap = {};
+      state.gameSlots.forEach((s, idx) => { slotMap[s.id] = { slot: s, idx }; });
+
+      if (state._gameOfflineBlocks) {
+        // Render 3 blok offline (Al-Ikhlas, Al-Falaq, An-Nas)
+        canvas.innerHTML = state._gameOfflineBlocks.map((blk, zIdx) => {
+          const zId = zones[zIdx];
+          const isActiveZone = isZoneActiveForGame(zIdx);
+          const contentHTML = blk.ayahs.map(a => {
+            const key = `off-${blk.surahNum}-${a.ayahNum}`;
+            const keyLn = `off-ln-${blk.surahNum}-${a.ayahNum}`;
+            const found = slotMap[key] || slotMap[keyLn];
+            if (!isActiveZone || !found) {
+              return `<span>${a.text} <span class="ayah-orn">${toArabicNum(a.ayahNum)}</span></span> `;
+            }
+            const { slot, idx } = found;
+            const isSel = idx === state.gameActiveSlotIdx && !slot.placed;
+            const stCls = slot.status === 'correct' ? 'is-correct' : (slot.status === 'wrong' ? 'is-wrong' : '');
+            const filledCls = slot.placed ? 'is-filled' : '';
+            const actCls = isSel ? 'is-active' : '';
+            const label = slot.placed ? slot.placed.text : '····';
+            return `<button data-slot-idx="${idx}" class="puzzle-slot ${filledCls} ${actCls} ${stCls} text-base sm:text-xl">${label}</button><span class="ayah-orn">${slot.ayahMarker}</span> `;
+          }).join('');
+
+          return `
+            <div class="mushaf-zone-band zone-${zId} p-3 sm:p-4 text-center space-y-1.5">
+              <div class="surah-banner py-0.5"><span class="surah-banner-pill text-base">${SURAH_NAMES_AR[blk.surahNum]}</span></div>
+              <div class="bismillah-line font-arabic text-base sm:text-lg">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+              <div class="font-arabic text-base sm:text-xl leading-loose text-right flex flex-wrap items-center justify-start gap-1" dir="rtl">
+                ${contentHTML}
+              </div>
+            </div>
+          `;
+        }).join('');
+      } else if (state._gamePageData) {
+        const pd = state._gamePageData;
+        if (state.gameMode === 'fragment') {
+          canvas.innerHTML = zones.map((zId, zIdx) => {
+            const startLn = zIdx * 5 + 1;
+            const endLn = startLn + 4;
+            const isActiveZone = isZoneActiveForGame(zIdx);
+            let linesHTML = '';
+
+            for (let ln = startLn; ln <= endLn; ln++) {
+              if (pd.surahStarts[ln]) {
+                const sNum = pd.surahStarts[ln];
+                linesHTML += `<div class="mushaf-line surah-banner"><span class="surah-banner-pill text-base">${SURAH_NAMES_AR[sNum] || ''}</span></div>`;
+              } else if (pd.bismillahLines.has(ln)) {
+                linesHTML += `<div class="mushaf-line bismillah-line"><span>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span></div>`;
+              } else {
+                const words = pd.lines[ln] || [];
+                if (!isActiveZone) {
+                  const htmlLine = words.map(w => w.isEnd ? `<span class="ayah-orn">${w.text}</span>` : `<span>${w.text}</span>`).join(' ');
+                  linesHTML += `<div class="mushaf-line opacity-80">${htmlLine}</div>`;
+                } else {
+                  let segCount = 0;
+                  let hasWords = false;
+                  const segParts = [];
+                  words.forEach(w => {
+                    if (w.isEnd) {
+                      if (hasWords) {
+                        const found = slotMap[`frag-${ln}-${segCount}`];
+                        if (found) {
+                          const { slot, idx } = found;
+                          const isSel = idx === state.gameActiveSlotIdx && !slot.placed;
+                          const stCls = slot.status === 'correct' ? 'is-correct' : (slot.status === 'wrong' ? 'is-wrong' : '');
+                          const filledCls = slot.placed ? 'is-filled' : '';
+                          const actCls = isSel ? 'is-active' : '';
+                          const label = slot.placed ? slot.placed.text : '····';
+                          segParts.push(`<button data-slot-idx="${idx}" class="puzzle-frag-slot ${filledCls} ${actCls} ${stCls}">${label}</button>`);
+                        }
+                        hasWords = false;
+                        segCount++;
+                      }
+                      segParts.push(`<span class="ayah-orn">${w.text}</span>`);
+                    } else if (w.text.trim()) {
+                      hasWords = true;
+                    }
+                  });
+                  if (hasWords) {
+                    const found = slotMap[`frag-${ln}-${segCount}`];
+                    if (found) {
+                      const { slot, idx } = found;
+                      const isSel = idx === state.gameActiveSlotIdx && !slot.placed;
+                      const stCls = slot.status === 'correct' ? 'is-correct' : (slot.status === 'wrong' ? 'is-wrong' : '');
+                      const filledCls = slot.placed ? 'is-filled' : '';
+                      const actCls = isSel ? 'is-active' : '';
+                      const label = slot.placed ? slot.placed.text : '····';
+                      segParts.push(`<button data-slot-idx="${idx}" class="puzzle-frag-slot ${filledCls} ${actCls} ${stCls}">${label}</button>`);
+                    }
+                  }
+                  linesHTML += `<div class="mushaf-line" style="gap:0.12rem; padding: 0 0.25rem;">${segParts.join('')}</div>`;
+                }
+              }
+            }
+            return `<div class="mushaf-zone-band zone-${zId}">${linesHTML}</div>`;
+          }).join('');
+        } else if (state.gameMode === 'ayah') {
+          // Render 3 zona warna pastel: tampilkan judul surah, bismillah, dan slot kosong tepat sebelum penanda ayat!
+          const renderedSurah = new Set();
+          canvas.innerHTML = zones.map((zId, zIdx) => {
+            const startLn = zIdx * 5 + 1;
+            const endLn = startLn + 4;
+            const isActiveZone = isZoneActiveForGame(zIdx);
+            const parts = [];
+            const seenAyahInZone = new Set();
+
+            for (let ln = startLn; ln <= endLn; ln++) {
+              if (pd.surahStarts[ln]) {
+                const sNum = pd.surahStarts[ln];
+                renderedSurah.add(sNum);
+                parts.push(`<div class="w-full surah-banner py-0.5 my-1"><span class="surah-banner-pill text-base">${SURAH_NAMES_AR[sNum] || ''}</span></div>`);
+              } else if (pd.bismillahLines.has(ln)) {
+                parts.push(`<div class="w-full text-center font-arabic text-base sm:text-lg text-stone-700 my-0.5">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>`);
+              } else {
+                const words = pd.lines[ln] || [];
+                if (!isActiveZone) {
+                  // Zona konteks (tidak dikosongkan) -> tampilkan normal sebagai petunjuk posisi!
+                  const lineTxt = words.map(w => w.isEnd ? `<span class="ayah-orn">${w.text}</span>` : `<span>${w.text}</span>`).join(' ');
+                  if (lineTxt) parts.push(`<div class="w-full flex items-center justify-between font-arabic text-base sm:text-xl opacity-80 px-1 py-0.5" dir="rtl">${lineTxt}</div>`);
+                } else {
+                  words.forEach(w => {
+                    const aKey = `${w.surahNum}:${w.ayahNum}`;
+                    if (!seenAyahInZone.has(aKey)) {
+                      seenAyahInZone.add(aKey);
+                      const found = slotMap[`slot-${aKey}`];
+                      if (found) {
+                        const { slot, idx } = found;
+                        const isSel = idx === state.gameActiveSlotIdx && !slot.placed;
+                        const stCls = slot.status === 'correct' ? 'is-correct' : (slot.status === 'wrong' ? 'is-wrong' : '');
+                        const filledCls = slot.placed ? 'is-filled' : '';
+                        const actCls = isSel ? 'is-active' : '';
+                        const label = slot.placed ? slot.placed.text : '······';
+                        parts.push(`<span class="inline-flex items-center gap-0.5 my-0.5"><button data-slot-idx="${idx}" class="puzzle-slot ${filledCls} ${actCls} ${stCls} text-sm sm:text-lg">${label}</button><span class="ayah-orn">${slot.ayahMarker}</span></span>`);
+                      }
+                    }
+                  });
+                }
+              }
+            }
+
+            return `
+              <div class="mushaf-zone-band zone-${zId} px-2 sm:px-3 py-2.5 min-h-[7rem]">
+                <div class="flex items-center justify-between text-[10px] font-semibold text-stone-500 mb-1">
+                  <span class="badge-${zId} px-1.5 py-0.5 rounded">${ZONE_META[zId].label} · ${ZONE_META[zId].rows}</span>
+                  <span>${isActiveZone ? 'Dikosongkan' : 'Petunjuk (Tetap)'}</span>
+                </div>
+                <div class="flex flex-wrap items-center justify-start gap-x-1.5 gap-y-1 font-arabic" dir="rtl">
+                  ${parts.join('')}
+                </div>
+              </div>
+            `;
+          }).join('');
+        } else {
+          // Mode Per Baris: 15 baris persis seperti mushaf! Baris zona aktif dikosongkan
+          canvas.innerHTML = zones.map((zId, zIdx) => {
+            const startLn = zIdx * 5 + 1;
+            const endLn = startLn + 4;
+            const isActiveZone = isZoneActiveForGame(zIdx);
+            let linesHTML = '';
+            for (let ln = startLn; ln <= endLn; ln++) {
+              if (pd.surahStarts[ln]) {
+                const sNum = pd.surahStarts[ln];
+                linesHTML += `<div class="mushaf-line surah-banner"><span class="surah-banner-pill text-base">${SURAH_NAMES_AR[sNum] || ''}</span></div>`;
+              } else if (pd.bismillahLines.has(ln)) {
+                linesHTML += `<div class="mushaf-line bismillah-line"><span>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span></div>`;
+              } else {
+                const found = slotMap[`ln-${ln}`];
+                if (!isActiveZone || !found) {
+                  const words = pd.lines[ln] || [];
+                  const htmlLine = words.map(w => w.isEnd ? `<span class="ayah-orn">${w.text}</span>` : `<span>${w.text}</span>`).join(' ');
+                  linesHTML += `<div class="mushaf-line opacity-80">${htmlLine}</div>`;
+                } else {
+                  const { slot, idx } = found;
+                  const isSel = idx === state.gameActiveSlotIdx && !slot.placed;
+                  const stCls = slot.status === 'correct' ? 'is-correct' : (slot.status === 'wrong' ? 'is-wrong' : '');
+                  const filledCls = slot.placed ? 'is-filled' : '';
+                  const actCls = isSel ? 'is-active' : '';
+                  const content = slot.placed
+                    ? `<span class="text-right leading-tight">${slot.placed.text}</span>`
+                    : `<span class="text-[11px] font-sans text-stone-400">Baris ${ln} — ketuk potongan</span>`;
+                  linesHTML += `
+                    <div class="px-1.5 py-0.5">
+                      <button data-slot-idx="${idx}" class="puzzle-slot puzzle-line-slot ${filledCls} ${actCls} ${stCls} text-sm sm:text-lg" dir="rtl">
+                        ${content}
+                      </button>
+                    </div>
+                  `;
+                }
+              }
+            }
+            return `<div class="mushaf-zone-band zone-${zId}">${linesHTML}</div>`;
+          }).join('');
+        }
+      }
+
+      // Bind klik slot di dalam mushaf
+      canvas.querySelectorAll('[data-slot-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-slot-idx'));
+          const slot = state.gameSlots[idx];
+          if (!slot) return;
+          if (slot.placed) {
+            // Kembalikan potongan ke bank acak
+            state.gamePool.push(slot.placed);
+            slot.placed = null;
+            slot.status = 'neutral';
+            state.gameActiveSlotIdx = idx;
+            playGameTone('tap');
+            document.getElementById('gameFeedback').classList.add('hidden');
+          } else {
+            state.gameActiveSlotIdx = idx;
+          }
+          renderGameMushaf();
+        });
+      });
+
+      // Render bank potongan acak
+      if (state.gamePool.length === 0) {
+        poolZone.innerHTML = `<span class="text-xs text-emerald-700 font-semibold m-auto font-sans">Semua potongan sudah ditempatkan di mushaf — klik <strong>Periksa</strong>!</span>`;
+      } else {
+        const chipCls = state.gameMode === 'line'
+          ? 'w-full text-right text-sm sm:text-lg px-3.5 py-2 rounded-xl'
+          : 'text-sm sm:text-lg px-3 py-1.5 rounded-xl';
+        poolZone.innerHTML = state.gamePool.map((p, i) => `
+          <button data-pool-idx="${i}" class="susun-chip ${chipCls} bg-white border border-stone-300 text-slate-900 shadow-sm leading-relaxed">${p.text}</button>
+        `).join('');
+      }
+
+      poolZone.querySelectorAll('[data-pool-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const pIdx = Number(btn.getAttribute('data-pool-idx'));
+          if (state.gameSlots.length === 0) return;
+          let targetIdx = state.gameActiveSlotIdx;
+          if (state.gameSlots[targetIdx] && state.gameSlots[targetIdx].placed) {
+            const emptyIdx = state.gameSlots.findIndex(s => !s.placed);
+            if (emptyIdx === -1) return;
+            targetIdx = emptyIdx;
+          }
+          const picked = state.gamePool.splice(pIdx, 1)[0];
+          state.gameSlots[targetIdx].placed = picked;
+          state.gameSlots[targetIdx].status = 'neutral';
+          selectNextEmptySlot();
+          playGameTone('tap');
+          document.getElementById('gameFeedback').classList.add('hidden');
+          renderGameMushaf();
+        });
+      });
+    }
+
+    function checkGameAnswer() {
+      const fb = document.getElementById('gameFeedback');
+      const unfilled = state.gameSlots.filter(s => !s.placed).length;
+      if (unfilled > 0) {
+        fb.className = 'max-w-4xl mx-auto rounded-xl px-4 py-3 text-xs sm:text-sm font-medium border border-amber-200 bg-amber-50 text-amber-800';
+        fb.textContent = `Masih ada ${unfilled} kotak kosong di dalam mushaf. Lengkapi dulu semuanya ya.`;
+        fb.classList.remove('hidden');
+        return;
+      }
+
+      let correctCount = 0;
+      state.gameSlots.forEach(s => {
+        if (s.placed && s.placed.text === s.expectedText) {
+          s.status = 'correct';
+          correctCount++;
+        } else {
+          s.status = 'wrong';
+        }
+      });
+
+      if (correctCount === state.gameSlots.length && state.gameSlots.length > 0) {
+        if (!state.gameSolvedCurrent) {
+          state.gameScore += state.gameScope === 'all' ? 30 : 10;
+          state.gameSolvedCurrent = true;
+        }
+        playGameTone('correct');
+        fb.className = 'max-w-4xl mx-auto rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold border border-emerald-200 bg-emerald-50 text-emerald-800';
+        fb.textContent = `MasyaAllah, seluruh susunan mushaf tepat! (+${state.gameScope === 'all' ? 30 : 10} poin)`;
+        fb.classList.remove('hidden');
+      } else {
+        playGameTone('wrong');
+        fb.className = 'max-w-4xl mx-auto rounded-xl px-4 py-3 text-xs sm:text-sm font-medium border border-rose-200 bg-rose-50 text-rose-800';
+        fb.textContent = `${correctCount} dari ${state.gameSlots.length} bagian sudah tepat. Ketuk kotak merah di mushaf untuk mengembalikannya.`;
+        fb.classList.remove('hidden');
+      }
+      renderGameMushaf();
+    }
+
+    function giveGameHint() {
+      const targetIdx = state.gameSlots.findIndex(s => !s.placed || s.placed.text !== s.expectedText);
+      if (targetIdx === -1) return;
+      const slot = state.gameSlots[targetIdx];
+      if (slot.placed) {
+        state.gamePool.push(slot.placed);
+        slot.placed = null;
+      }
+      let pIdx = state.gamePool.findIndex(p => p.text === slot.expectedText);
+      if (pIdx !== -1) {
+        slot.placed = state.gamePool.splice(pIdx, 1)[0];
+        slot.status = 'correct';
+      } else {
+        // Mungkin sedang dipakai di slot lain yang salah
+        const donor = state.gameSlots.find(s => s !== slot && s.placed && s.placed.text === slot.expectedText);
+        if (donor) {
+          slot.placed = donor.placed;
+          slot.status = 'correct';
+          donor.placed = null;
+          donor.status = 'neutral';
+        }
+      }
+      selectNextEmptySlot();
+      playGameTone('tap');
+      renderGameMushaf();
+    }
+
+    function initOrRenderGame() {
+      initGamePageSelect();
+      if (state.gameSlots.length === 0) {
+        loadGameMushaf();
+      } else {
+        renderGameMushaf();
+      }
+    }
+
     function setFocusMode(enable) {
       state.focusMode = Boolean(enable);
       document.body.classList.toggle('focus-mode', state.focusMode);
@@ -1673,15 +2656,16 @@
 
       document.querySelectorAll('.nav-tab').forEach(btn => {
         if (btn.getAttribute('data-tab') === tabName) {
-          btn.className = 'nav-tab flex-1 md:flex-none whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-slate-900 shadow-sm';
+          btn.className = 'nav-tab flex-1 md:flex-none whitespace-nowrap px-2 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-sm font-semibold transition bg-white text-slate-900 shadow-sm';
         } else {
-          btn.className = 'nav-tab flex-1 md:flex-none whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition';
+          btn.className = 'nav-tab flex-1 md:flex-none whitespace-nowrap px-2 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition';
         }
       });
 
       if (tabName === 'layout') renderSpread();
       if (tabName === 'tema') renderTema();
-      if (tabName === 'flashcard') renderFlashcard();
+      if (tabName === 'flashcard') { initFcSurahSelect(); renderFlashcard(); }
+      if (tabName === 'game') initOrRenderGame();
     }
 
     function setupEvents() {
@@ -1799,7 +2783,12 @@
         state.fcIndex = 0; state.fcFlipped = false; renderFlashcard();
         showToast('Urutan kartu diacak');
       });
+      document.getElementById('fcSurahFilter').addEventListener('change', (e) => {
+        loadFlashcardsForSurah(e.target.value);
+      });
       document.getElementById('fcResetDeckBtn').addEventListener('click', () => {
+        state.fcSurahFilter = 'all';
+        document.getElementById('fcSurahFilter').value = 'all';
         state.fcDeck = [...DEFAULT_FLASHCARDS];
         state.fcCustomSource = null;
         state.fcIndex = 0; state.fcFlipped = false; renderFlashcard();
@@ -1837,6 +2826,54 @@
         }
       });
 
+      // Games Susun Mushaf Controls
+      document.querySelectorAll('.game-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.gameMode = btn.getAttribute('data-game-mode');
+          document.querySelectorAll('.game-mode-btn').forEach(b => {
+            if (b === btn) b.className = 'game-mode-btn px-2.5 sm:px-3 py-1 rounded-md bg-white text-slate-900 shadow-sm transition';
+            else b.className = 'game-mode-btn px-2.5 sm:px-3 py-1 rounded-md text-slate-600 hover:text-slate-900 transition';
+          });
+          loadGameMushaf();
+        });
+      });
+      document.getElementById('gamePageSelect').addEventListener('change', (e) => {
+        state.gamePageNum = Number(e.target.value);
+        loadGameMushaf();
+      });
+      document.getElementById('gameScopeSelect').addEventListener('change', (e) => {
+        state.gameScope = e.target.value;
+        loadGameMushaf();
+      });
+      document.getElementById('gameCheckBtn').addEventListener('click', checkGameAnswer);
+      document.getElementById('gameHintBtn').addEventListener('click', giveGameHint);
+      document.getElementById('gameClearBtn').addEventListener('click', () => {
+        state.gameSlots.forEach(s => {
+          if (s.placed) {
+            state.gamePool.push(s.placed);
+            s.placed = null;
+            s.status = 'neutral';
+          }
+        });
+        state.gameActiveSlotIdx = 0;
+        document.getElementById('gameFeedback').classList.add('hidden');
+        renderGameMushaf();
+      });
+      document.getElementById('gameShuffleBtn').addEventListener('click', () => {
+        loadGameMushaf();
+        showToast('Mushaf dikosongkan & potongan diacak ulang');
+      });
+      document.getElementById('gameNextBtn').addEventListener('click', () => {
+        const nextPage = state.gamePageNum >= 604 ? 582 : state.gamePageNum + 1;
+        state.gamePageNum = nextPage;
+        document.getElementById('gamePageSelect').value = String(nextPage);
+        loadGameMushaf();
+      });
+      document.getElementById('gameMuteBtn').addEventListener('click', (e) => {
+        state.gameMuted = !state.gameMuted;
+        e.currentTarget.textContent = state.gameMuted ? 'Suara: Mati' : 'Suara: Hidup';
+      });
+
       document.getElementById('openResetModalBtn').addEventListener('click', () => {
         document.getElementById('resetModal').classList.remove('hidden');
       });
@@ -1854,6 +2891,7 @@
 
     loadState();
     initSpreadSelect();
+    initFcSurahSelect();
     updateProgressUI();
     setupEvents();
     renderSpread();
