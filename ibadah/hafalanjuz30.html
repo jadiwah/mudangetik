@@ -1823,4 +1823,40 @@
           } else if (state.focusMode && e.code === 'ArrowRight') {
             if (state.spreadIdx < SPREADS.length - 1) { state.spreadIdx++; saveState(); renderSpread(); }
           } else if (state.focusMode && e.code === 'ArrowLeft') {
-            if (state.spr
+            if (state.spreadIdx > 0) { state.spreadIdx--; saveState(); renderSpread(); }
+          }
+          return;
+        }
+        if (state.activeTab !== 'flashcard') return;
+        if (e.code === 'Space') {
+          e.preventDefault(); flipAction();
+        } else if (e.code === 'ArrowRight') {
+          state.fcFlipped = false; state.fcIndex++; renderFlashcard();
+        } else if (e.code === 'ArrowLeft') {
+          state.fcFlipped = false; state.fcIndex--; renderFlashcard();
+        }
+      });
+
+      document.getElementById('openResetModalBtn').addEventListener('click', () => {
+        document.getElementById('resetModal').classList.remove('hidden');
+      });
+      document.getElementById('cancelResetBtn').addEventListener('click', () => {
+        document.getElementById('resetModal').classList.add('hidden');
+      });
+      document.getElementById('confirmResetBtn').addEventListener('click', () => {
+        state.blockStatus = {}; state.fcMastery = {}; saveState(); updateProgressUI();
+        document.getElementById('resetModal').classList.add('hidden');
+        if (state.activeTab === 'layout') renderSpread();
+        if (state.activeTab === 'flashcard') renderFlashcard();
+        showToast('Progres hafalan telah direset');
+      });
+    }
+
+    loadState();
+    initSpreadSelect();
+    updateProgressUI();
+    setupEvents();
+    renderSpread();
+  </script>
+</body>
+</html>
