@@ -218,15 +218,18 @@
       flex-shrink: 0;
     }
 
-    /* Mode Tutup Mushaf / Kata Kunci Saja */
-    .line-blur-rest {
+    /* Mode Tutup Mushaf (Awal / Tengah / Akhir) */
+    .line-blur-rest,
+    .line-blur-part {
       filter: blur(5px);
-      opacity: 0.35;
+      opacity: 0.32;
       transition: filter 0.2s ease, opacity 0.2s ease;
       cursor: pointer;
     }
     .mushaf-line.revealed .line-blur-rest,
-    .line-blur-rest:hover {
+    .mushaf-line.revealed .line-blur-part,
+    .line-blur-rest:hover,
+    .line-blur-part:hover {
       filter: blur(0);
       opacity: 1;
     }
@@ -576,9 +579,11 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <div class="inline-flex rounded-lg border border-stone-300 bg-stone-100 p-0.5 text-xs font-semibold">
-            <button data-mode="full" class="mode-btn px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-sm transition">Tampil Ayat</button>
-            <button data-mode="blur" class="mode-btn px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition">Tutup (Kata Awal)</button>
+          <div class="inline-flex flex-wrap rounded-lg border border-stone-300 bg-stone-100 p-0.5 text-xs font-semibold" role="group" aria-label="Mode tutup ayat">
+            <button data-mode="full" class="mode-btn px-2 py-1 rounded-md bg-white text-slate-900 shadow-sm transition">Tampil</button>
+            <button data-mode="blur-start" class="mode-btn px-2 py-1 rounded-md text-slate-600 hover:text-slate-900 transition" title="Sembunyikan awal baris, tampilkan akhir baris">Tutup Awal</button>
+            <button data-mode="blur-mid" class="mode-btn px-2 py-1 rounded-md text-slate-600 hover:text-slate-900 transition" title="Sembunyikan tengah baris, tampilkan awal & akhir">Tutup Tengah</button>
+            <button data-mode="blur-end" class="mode-btn px-2 py-1 rounded-md text-slate-600 hover:text-slate-900 transition" title="Sembunyikan akhir baris, tampilkan kata awal">Tutup Akhir</button>
           </div>
           <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-stone-300 bg-white text-xs font-medium text-slate-700 cursor-pointer select-none">
             <input type="checkbox" id="toggleTranslation" class="rounded border-stone-300 text-emerald-600 focus:ring-emerald-600" />
@@ -885,7 +890,7 @@
       98: 'سُورَةُ البَيِّنَةِ', 99: 'سُورَةُ الزَّلْزَلَةِ', 100: 'سُورَةُ العَادِيَاتِ', 101: 'سُورَةُ القَارِعَةِ',
       102: 'سُورَةُ التَّكَاثُرِ', 103: 'سُورَةُ العَصْرِ', 104: 'سُورَةُ الهُمَزَةِ', 105: 'سُورَةُ الفِيلِ',
       106: 'سُورَةُ قُرَيْشٍ', 107: 'سُورَةُ المَاعُونِ', 108: 'سُورَةُ الكَوْثَرِ', 109: 'سُورَةُ الكَافِرُونَ',
-      110: 'سُورَةُ النَّصْرِ', 111: 'سُورَةُ المَسَدِ', 112: 'سُورَةُ الإِخْلَاصِ', 113: 'سُورَةُ الفَلَقِ', 114: 'سُورَةُ النَّاسِ'
+      110: 'سُورَةُ النَّصْرِ', 111: 'سُورَةُ اللَّهَبِ', 112: 'سُورَةُ الإِخْلَاصِ', 113: 'سُورَةُ الفَلَقِ', 114: 'سُورَةُ النَّاسِ'
     };
 
     const SURAH_NAMES_LATIN = {
@@ -1181,7 +1186,7 @@
       activeTab: 'layout',
       focusMode: false,
       spreadIdx: 1, // Mulai di Hal. 583-584 agar langsung tampil 6 warna Kanan & Kiri!
-      displayMode: 'full', // 'full' | 'blur'
+      displayMode: 'full', // 'full' | 'blur-start' | 'blur-mid' | 'blur-end'
       showTranslation: false, // Default false agar tampilan persis Mushaf 15 baris bersih
       blockStatus: {},
       temaCategory: 'Semua',
@@ -1341,7 +1346,7 @@
           const tJson = await tRes.json();
           if (tJson.code === 200 && tJson.data && tJson.data.ayahs) {
             transList = tJson.data.ayahs.map(a => ({
-              surah: a.surah.englishName,
+              surah: SURAH_NAMES_LATIN[a.surah.number] || a.surah.englishName,
               num: a.numberInSurah,
               text: a.text
             }));
@@ -1398,7 +1403,7 @@
           if (idRes.ok) {
             const idJson = await idRes.json();
             if (idJson.code === 200) {
-              transList = idJson.data.ayahs.map(a => ({ surah: a.surah.englishName, num: a.numberInSurah, text: a.text }));
+              transList = idJson.data.ayahs.map(a => ({ surah: SURAH_NAMES_LATIN[a.surah.number] || a.surah.englishName, num: a.numberInSurah, text: a.text }));
             }
           }
           // Tokenisasi kata & bagi merata ke 15 baris (sisakan slot header surah)
@@ -1505,32 +1510,58 @@
         return { cls: 'is-centered', html: `<span class="opacity-0">.</span>` };
       }
 
-      const isBlur = state.displayMode === 'blur';
+      const mode = state.displayMode;
+      const isBlur = mode.startsWith('blur');
       const isLastShort = words.length <= 4 && ln >= 14;
       const cls = isLastShort ? 'is-centered' : '';
 
+      const fmtWord = (w, bold = false) =>
+        w.isEnd
+          ? `<span class="ayah-orn">${w.text}</span>`
+          : (bold ? `<span class="font-bold">${w.text}</span>` : `<span>${w.text}</span>`);
+
       if (!isBlur) {
-        const html = words.map(w =>
-          w.isEnd
-            ? `<span class="ayah-orn">${w.text}</span>`
-            : `<span>${w.text}</span>`
-        ).join(' ');
-        return { cls, html };
-      } else {
-        // Mode Tutup Mushaf: tampilkan 1–2 kata pertama di kanan, blur sisanya
-        const firstPart = words.slice(0, Math.min(2, words.length)).map(w =>
-          w.isEnd ? `<span class="ayah-orn">${w.text}</span>` : `<span class="font-bold">${w.text}</span>`
-        ).join(' ');
-        const restPart = words.slice(2).map(w =>
-          w.isEnd ? `<span class="ayah-orn">${w.text}</span>` : `<span>${w.text}</span>`
-        ).join(' ');
-        return {
-          cls,
-          html: restPart
-            ? `${firstPart} <span class="line-blur-rest flex-1 flex items-center justify-between gap-1" title="Klik baris untuk mengintip">${restPart}</span>`
-            : firstPart
-        };
+        return { cls, html: words.map(w => fmtWord(w)).join(' ') };
       }
+
+      const n = words.length;
+      const wrapBlur = (slice) =>
+        slice.length
+          ? `<span class="line-blur-part inline-flex items-center justify-between gap-1 flex-1" title="Klik baris untuk mengintip">${slice.map(w => fmtWord(w)).join(' ')}</span>`
+          : '';
+
+      if (mode === 'blur-end') {
+        // Tampilkan 1–2 kata awal di kanan, tutup sisanya hingga akhir
+        const keep = n <= 1 ? 0 : Math.min(2, Math.max(1, Math.floor(n * 0.35)));
+        const shown = words.slice(0, keep).map(w => fmtWord(w, true)).join(' ');
+        const hidden = words.slice(keep);
+        return { cls, html: `${shown}${shown && hidden.length ? ' ' : ''}${wrapBlur(hidden)}` };
+      }
+
+      if (mode === 'blur-start') {
+        // Tutup awal baris, tampilkan 1–2 kata akhir sebagai pancingan
+        const keep = n <= 1 ? 0 : Math.min(2, Math.max(1, Math.floor(n * 0.35)));
+        const splitAt = Math.max(0, n - keep);
+        const hidden = words.slice(0, splitAt);
+        const shown = words.slice(splitAt).map(w => fmtWord(w, true)).join(' ');
+        return { cls, html: `${wrapBlur(hidden)}${hidden.length && shown ? ' ' : ''}${shown}` };
+      }
+
+      // mode === 'blur-mid': tampilkan awal & akhir baris, tutup bagian tengah
+      if (n <= 1) {
+        return { cls, html: wrapBlur(words) };
+      }
+      if (n === 2) {
+        return { cls, html: `${fmtWord(words[0], true)} ${wrapBlur(words.slice(1))}` };
+      }
+      const edge = n >= 8 ? 2 : 1;
+      const startShown = words.slice(0, edge).map(w => fmtWord(w, true)).join(' ');
+      const midHidden = words.slice(edge, n - edge);
+      const endShown = words.slice(n - edge).map(w => fmtWord(w, true)).join(' ');
+      return {
+        cls,
+        html: `${startShown} ${wrapBlur(midHidden)} ${endShown}`
+      };
     }
 
     async function renderSpread() {
@@ -1613,7 +1644,7 @@
       container.querySelectorAll('[data-focus-trigger]').forEach(el => {
         el.addEventListener('click', (e) => {
           if (state.focusMode) return;
-          if (state.displayMode === 'blur') return; // jangan ganggu klik mengintip baris
+          if (state.displayMode.startsWith('blur')) return; // jangan ganggu klik mengintip baris
           if (e.target.closest('button')) return;
           setFocusMode(true);
         });
@@ -1697,7 +1728,7 @@
           }).join('');
 
           // Klik baris untuk mengintip di mode Tutup (Kata Awal)
-          if (state.displayMode === 'blur') {
+          if (state.displayMode.startsWith('blur')) {
             linesWrap.querySelectorAll('.mushaf-line').forEach(el => {
               el.addEventListener('click', () => el.classList.toggle('revealed'));
             });
@@ -2630,7 +2661,13 @@
       state.focusMode = Boolean(enable);
       document.body.classList.toggle('focus-mode', state.focusMode);
       const blurBtn = document.getElementById('focusBlurBtn');
-      if (blurBtn) blurBtn.textContent = state.displayMode === 'blur' ? 'Tampil Ayat' : 'Tutup Ayat';
+      const modeLabels = {
+        'full': 'Tutup Ayat',
+        'blur-start': 'Tutup: Awal',
+        'blur-mid': 'Tutup: Tengah',
+        'blur-end': 'Tutup: Akhir'
+      };
+      if (blurBtn) blurBtn.textContent = modeLabels[state.displayMode] || 'Tutup Ayat';
       if (state.focusMode) {
         try {
           if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
@@ -2689,9 +2726,14 @@
         btn.addEventListener('click', () => {
           state.displayMode = btn.getAttribute('data-mode');
           document.querySelectorAll('.mode-btn').forEach(b => {
-            if (b === btn) b.className = 'mode-btn px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-sm transition';
-            else b.className = 'mode-btn px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition';
+            if (b === btn) b.className = 'mode-btn px-2 py-1 rounded-md bg-white text-slate-900 shadow-sm transition';
+            else b.className = 'mode-btn px-2 py-1 rounded-md text-slate-600 hover:text-slate-900 transition';
           });
+          const fBtn = document.getElementById('focusBlurBtn');
+          if (fBtn) {
+            const labels = { full: 'Tutup Ayat', 'blur-start': 'Tutup: Awal', 'blur-mid': 'Tutup: Tengah', 'blur-end': 'Tutup: Akhir' };
+            fBtn.textContent = labels[state.displayMode] || 'Tutup Ayat';
+          }
           renderSpread();
         });
       });
@@ -2717,11 +2759,14 @@
         if (state.spreadIdx < SPREADS.length - 1) { state.spreadIdx++; saveState(); renderSpread(); }
       });
       document.getElementById('focusBlurBtn').addEventListener('click', () => {
-        state.displayMode = state.displayMode === 'blur' ? 'full' : 'blur';
-        document.getElementById('focusBlurBtn').textContent = state.displayMode === 'blur' ? 'Tampil Ayat' : 'Tutup Ayat';
+        const order = ['full', 'blur-start', 'blur-mid', 'blur-end'];
+        const labels = { full: 'Tutup Ayat', 'blur-start': 'Tutup: Awal', 'blur-mid': 'Tutup: Tengah', 'blur-end': 'Tutup: Akhir' };
+        const nextIdx = (order.indexOf(state.displayMode) + 1) % order.length;
+        state.displayMode = order[nextIdx];
+        document.getElementById('focusBlurBtn').textContent = labels[state.displayMode];
         document.querySelectorAll('.mode-btn').forEach(b => {
-          if (b.getAttribute('data-mode') === state.displayMode) b.className = 'mode-btn px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-sm transition';
-          else b.className = 'mode-btn px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition';
+          if (b.getAttribute('data-mode') === state.displayMode) b.className = 'mode-btn px-2 py-1 rounded-md bg-white text-slate-900 shadow-sm transition';
+          else b.className = 'mode-btn px-2 py-1 rounded-md text-slate-600 hover:text-slate-900 transition';
         });
         renderSpread();
       });
